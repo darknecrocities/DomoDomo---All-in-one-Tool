@@ -62,6 +62,11 @@ import {
   tokenizeRegexPattern,
 } from '../src/tools/dev/regexRailroadHelper.ts';
 
+import {
+  xnoToRaw,
+  buildNanoPaymentUri,
+} from '../src/tools/qr/nanoUriHelper.ts';
+
 describe('1. Secret Entropy Scanner & Redaction', () => {
   it('calculates Shannon entropy correctly for edge cases', () => {
     assert.equal(calculateShannonEntropy(''), 0);
@@ -608,5 +613,28 @@ describe('10. Regex Railroad Tokenizer & Classifier', () => {
     assert.equal(classes[1].detail, 'Word Char [a-zA-Z0-9_]');
     assert.equal(classes[2].detail, 'Whitespace');
     assert.equal(classes[3].detail, 'Word Boundary');
+  });
+});
+
+describe('11. Nano (XNO) Payment URI Builder', () => {
+  const genesis = 'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3';
+
+  it('converts decimal XNO amounts to raw (1 XNO = 10^30 raw)', () => {
+    assert.equal(xnoToRaw('1'), '1' + '0'.repeat(30));
+    assert.equal(xnoToRaw('10.00'), '1' + '0'.repeat(31));
+    assert.equal(xnoToRaw('0.000001'), '1' + '0'.repeat(24));
+    assert.equal(xnoToRaw('0.' + '0'.repeat(29) + '1'), '1');
+    assert.equal(xnoToRaw('0.' + '0'.repeat(30) + '1'), null);
+    assert.equal(xnoToRaw('-1'), null);
+    assert.equal(xnoToRaw('abc'), null);
+  });
+
+  it('builds a nano: URI with the amount in raw, label and message', () => {
+    assert.equal(
+      buildNanoPaymentUri(genesis, '10.00', 'DomoDomo Store', 'Utility invoice'),
+      `nano:${genesis}?amount=10000000000000000000000000000000&label=DomoDomo%20Store&message=Utility%20invoice`,
+    );
+    assert.equal(buildNanoPaymentUri(genesis), `nano:${genesis}`);
+    assert.equal(buildNanoPaymentUri(genesis, '0'), `nano:${genesis}`);
   });
 });

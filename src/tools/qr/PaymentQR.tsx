@@ -4,8 +4,9 @@ import DOMPurify from 'dompurify';
 import { CreditCard, Download, Sparkles, AlertCircle, Printer } from 'lucide-react';
 import { QRStylingPanel } from '../../components/QRStylingPanel';
 import type { QRStyleSettings } from '../../components/QRStylingPanel';
+import { buildNanoPaymentUri } from './nanoUriHelper';
 
-type PaymentGateway = 'upi' | 'paypal' | 'bitcoin' | 'ethereum' | 'venmo';
+type PaymentGateway = 'upi' | 'paypal' | 'bitcoin' | 'ethereum' | 'nano' | 'venmo';
 type Currency = 'USD' | 'EUR' | 'GBP' | 'INR';
 
 export const PaymentQRTool = () => {
@@ -58,6 +59,8 @@ export const PaymentQRTool = () => {
       return `bitcoin:${cleanAccount}?amount=${finalAmount}&label=${encodeURIComponent(name)}&message=${encodeURIComponent(note)}`;
     } else if (paymentType === 'ethereum') {
       return `ethereum:${cleanAccount}?value=${finalAmount}&label=${encodeURIComponent(name)}`;
+    } else if (paymentType === 'nano') {
+      return buildNanoPaymentUri(cleanAccount, finalAmount, name, note);
     } else { // venmo
       return `venmo://paycharge?txn=pay&recipients=${encodeURIComponent(cleanAccount)}&amount=${finalAmount}&note=${encodeURIComponent(note)}`;
     }
@@ -186,6 +189,7 @@ export const PaymentQRTool = () => {
                 <option value="paypal">PayPal Merchant Link</option>
                 <option value="bitcoin">Bitcoin Wallet Address</option>
                 <option value="ethereum">Ethereum ERC-20 Address</option>
+                <option value="nano">Nano (XNO) Wallet Address</option>
                 <option value="venmo">Venmo Username</option>
               </select>
             </div>
@@ -196,7 +200,7 @@ export const PaymentQRTool = () => {
               </label>
               <input
                 type="text"
-                placeholder={paymentType === 'upi' ? 'merchant@upi' : paymentType === 'paypal' ? 'sales@shop.com' : 'e.g. 0x... or bc1...'}
+                placeholder={paymentType === 'upi' ? 'merchant@upi' : paymentType === 'paypal' ? 'sales@shop.com' : paymentType === 'nano' ? 'nano_...' : 'e.g. 0x... or bc1...'}
                 value={account}
                 onChange={(e) => setAccount(e.target.value)}
                 className="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-[#4E8E5E]"
