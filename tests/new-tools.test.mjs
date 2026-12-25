@@ -655,6 +655,11 @@ describe('11. Nano (XNO) Payment URI Builder', () => {
     // Amounts below 0.005 XNO used to become "0.00" and drop out of the QR.
     assert.equal(nanoTotalRaw('0.001', 0), '1' + '0'.repeat(27));
     assert.equal(nanoTotalRaw('0.001', 15), '115' + '0'.repeat(25));
+    // The number field also takes exponent text; it is expanded exactly.
+    assert.equal(nanoTotalRaw('1e2', 0), '1' + '0'.repeat(32));
+    assert.equal(nanoTotalRaw('1.5E-3', 0), '15' + '0'.repeat(26));
+    assert.equal(nanoTotalRaw('1234567890123456789012345678901e-30', 0), '1234567890123456789012345678901');
+    assert.equal(nanoTotalRaw('1e-31', 0), null);
     assert.equal(nanoTotalRaw('abc', 0), null);
     assert.equal(nanoTotalRaw('1', -5), null);
     assert.equal(buildNanoPaymentUriFromRaw(genesis, null), `nano:${genesis}`);

@@ -16,12 +16,25 @@ export const xnoToRaw = (xno: string): string | null => {
   return raw.toString();
 };
 
+// The amount field is <input type="number">, which also accepts "1e2" or "5E-3".
+// Rewrite such text as a plain decimal by moving the point, with no float in
+// between; anything else is returned unchanged for xnoToRaw to judge.
+const expandExponent = (text: string): string => {
+  const m = text.trim().match(/^(\d*)(?:\.(\d*))?[eE]([+-]?\d{1,2})$/);
+  if (!m || (m[1] === '' && !m[2])) return text;
+  const digits = (m[1] || '') + (m[2] || '');
+  const point = (m[1] || '').length + Number(m[3]);
+  if (point <= 0) return '0.' + '0'.repeat(-point) + digits;
+  if (point >= digits.length) return digits + '0'.repeat(point - digits.length);
+  return digits.slice(0, point) + '.' + digits.slice(point);
+};
+
 // Total in raw for a typed XNO amount plus a whole-number tip percentage, computed
 // on the raw integer so no digit is lost (the form's 2-decimal total would turn
 // 0.001 XNO into "0.00"). A fraction of a raw in the tip is rounded up, so the
 // request is never below amount + tip. Returns null for an invalid amount or tip.
 export const nanoTotalRaw = (amountXno: string, tipPercent = 0): string | null => {
-  const raw = xnoToRaw(amountXno);
+  const raw = xnoToRaw(expandExponent(amountXno));
   if (raw === null || !Number.isInteger(tipPercent) || tipPercent < 0) return null;
   const base = BigInt(raw);
   const tip = (base * BigInt(tipPercent) + 99n) / 100n;
