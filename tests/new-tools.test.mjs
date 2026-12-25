@@ -65,6 +65,8 @@ import {
 import {
   xnoToRaw,
   buildNanoPaymentUri,
+  buildNanoPaymentUriFromRaw,
+  nanoTotalRaw,
 } from '../src/tools/qr/nanoUriHelper.ts';
 
 describe('1. Secret Entropy Scanner & Redaction', () => {
@@ -636,5 +638,25 @@ describe('11. Nano (XNO) Payment URI Builder', () => {
     );
     assert.equal(buildNanoPaymentUri(genesis), `nano:${genesis}`);
     assert.equal(buildNanoPaymentUri(genesis, '0'), `nano:${genesis}`);
+  });
+
+  it('keeps every raw digit of the typed amount and the tip in the QR', () => {
+    // The form total is rounded to 2 decimals for the fiat gateways; the Nano
+    // request is computed from the typed text instead, so nothing is lost.
+    const typed = '1.234567890123456789012345678901';
+    assert.equal(nanoTotalRaw(typed, 0), '1234567890123456789012345678901');
+    assert.equal(
+      buildNanoPaymentUriFromRaw(genesis, nanoTotalRaw(typed, 0), 'DomoDomo Store'),
+      `nano:${genesis}?amount=1234567890123456789012345678901&label=DomoDomo%20Store`,
+    );
+    // 10% tip on 1234567890123456789012345678901 raw is 123456789012345678901234567890.1 raw:
+    // rounded up, so the request is never below amount + tip.
+    assert.equal(nanoTotalRaw(typed, 10), '1358024679135802467913580246792');
+    // Amounts below 0.005 XNO used to become "0.00" and drop out of the QR.
+    assert.equal(nanoTotalRaw('0.001', 0), '1' + '0'.repeat(27));
+    assert.equal(nanoTotalRaw('0.001', 15), '115' + '0'.repeat(25));
+    assert.equal(nanoTotalRaw('abc', 0), null);
+    assert.equal(nanoTotalRaw('1', -5), null);
+    assert.equal(buildNanoPaymentUriFromRaw(genesis, null), `nano:${genesis}`);
   });
 });

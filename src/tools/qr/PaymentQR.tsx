@@ -4,7 +4,7 @@ import DOMPurify from 'dompurify';
 import { CreditCard, Download, Sparkles, AlertCircle, Printer } from 'lucide-react';
 import { QRStylingPanel } from '../../components/QRStylingPanel';
 import type { QRStyleSettings } from '../../components/QRStylingPanel';
-import { buildNanoPaymentUri } from './nanoUriHelper';
+import { buildNanoPaymentUriFromRaw, nanoTotalRaw } from './nanoUriHelper';
 
 type PaymentGateway = 'upi' | 'paypal' | 'bitcoin' | 'ethereum' | 'nano' | 'venmo';
 type Currency = 'USD' | 'EUR' | 'GBP' | 'INR';
@@ -60,7 +60,8 @@ export const PaymentQRTool = () => {
     } else if (paymentType === 'ethereum') {
       return `ethereum:${cleanAccount}?value=${finalAmount}&label=${encodeURIComponent(name)}`;
     } else if (paymentType === 'nano') {
-      return buildNanoPaymentUri(cleanAccount, finalAmount, name, note);
+      // Built from the typed text, not the 2-decimal total: XNO amounts go to 30 decimals.
+      return buildNanoPaymentUriFromRaw(cleanAccount, nanoTotalRaw(amount, tipRate), name, note);
     } else { // venmo
       return `venmo://paycharge?txn=pay&recipients=${encodeURIComponent(cleanAccount)}&amount=${finalAmount}&note=${encodeURIComponent(note)}`;
     }
