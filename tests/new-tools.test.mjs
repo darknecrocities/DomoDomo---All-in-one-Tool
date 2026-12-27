@@ -62,6 +62,13 @@ import {
   tokenizeRegexPattern,
 } from '../src/tools/dev/regexRailroadHelper.ts';
 
+import {
+  xnoToRaw,
+  buildNanoPaymentUri,
+  buildNanoPaymentUriFromRaw,
+  nanoTotalRaw,
+} from '../src/tools/qr/nanoUriHelper.ts';
+
 describe('1. Secret Entropy Scanner & Redaction', () => {
   it('calculates Shannon entropy correctly for edge cases', () => {
     assert.equal(calculateShannonEntropy(''), 0);
@@ -608,5 +615,53 @@ describe('10. Regex Railroad Tokenizer & Classifier', () => {
     assert.equal(classes[1].detail, 'Word Char [a-zA-Z0-9_]');
     assert.equal(classes[2].detail, 'Whitespace');
     assert.equal(classes[3].detail, 'Word Boundary');
+  });
+});
+
+describe('11. Nano (XNO) Payment URI Builder', () => {
+  const genesis = 'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3';
+
+  it('converts decimal XNO amounts to raw (1 XNO = 10^30 raw)', () => {
+    assert.equal(xnoToRaw('1'), '1' + '0'.repeat(30));
+    assert.equal(xnoToRaw('10.00'), '1' + '0'.repeat(31));
+    assert.equal(xnoToRaw('0.000001'), '1' + '0'.repeat(24));
+    assert.equal(xnoToRaw('0.' + '0'.repeat(29) + '1'), '1');
+    assert.equal(xnoToRaw('0.' + '0'.repeat(30) + '1'), null);
+    assert.equal(xnoToRaw('-1'), null);
+    assert.equal(xnoToRaw('abc'), null);
+  });
+
+  it('builds a nano: URI with the amount in raw, label and message', () => {
+    assert.equal(
+      buildNanoPaymentUri(genesis, '10.00', 'DomoDomo Store', 'Utility invoice'),
+      `nano:${genesis}?amount=10000000000000000000000000000000&label=DomoDomo%20Store&message=Utility%20invoice`,
+    );
+    assert.equal(buildNanoPaymentUri(genesis), `nano:${genesis}`);
+    assert.equal(buildNanoPaymentUri(genesis, '0'), `nano:${genesis}`);
+  });
+
+  it('keeps every raw digit of the typed amount and the tip in the QR', () => {
+    // The form total is rounded to 2 decimals for the fiat gateways; the Nano
+    // request is computed from the typed text instead, so nothing is lost.
+    const typed = '1.234567890123456789012345678901';
+    assert.equal(nanoTotalRaw(typed, 0), '1234567890123456789012345678901');
+    assert.equal(
+      buildNanoPaymentUriFromRaw(genesis, nanoTotalRaw(typed, 0), 'DomoDomo Store'),
+      `nano:${genesis}?amount=1234567890123456789012345678901&label=DomoDomo%20Store`,
+    );
+    // 10% tip on 1234567890123456789012345678901 raw is 123456789012345678901234567890.1 raw:
+    // rounded up, so the request is never below amount + tip.
+    assert.equal(nanoTotalRaw(typed, 10), '1358024679135802467913580246792');
+    // Amounts below 0.005 XNO used to become "0.00" and drop out of the QR.
+    assert.equal(nanoTotalRaw('0.001', 0), '1' + '0'.repeat(27));
+    assert.equal(nanoTotalRaw('0.001', 15), '115' + '0'.repeat(25));
+    // The number field also takes exponent text; it is expanded exactly.
+    assert.equal(nanoTotalRaw('1e2', 0), '1' + '0'.repeat(32));
+    assert.equal(nanoTotalRaw('1.5E-3', 0), '15' + '0'.repeat(26));
+    assert.equal(nanoTotalRaw('1234567890123456789012345678901e-30', 0), '1234567890123456789012345678901');
+    assert.equal(nanoTotalRaw('1e-31', 0), null);
+    assert.equal(nanoTotalRaw('abc', 0), null);
+    assert.equal(nanoTotalRaw('1', -5), null);
+    assert.equal(buildNanoPaymentUriFromRaw(genesis, null), `nano:${genesis}`);
   });
 });
