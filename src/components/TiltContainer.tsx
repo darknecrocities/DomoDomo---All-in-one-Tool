@@ -11,47 +11,53 @@ interface TiltContainerProps {
 export const TiltContainer = ({
   children,
   className = '',
-  maxTilt = 12,
+  maxTilt = 10,
   perspective = 1000,
   scale = 1.03,
 }: TiltContainerProps) => {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const outerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = containerRef.current;
-    if (!el) return;
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!outer || !inner) return;
 
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    // Measure the stationary outer container so 3D rotation never shifts the hit target or causes edge flicker
+    const rect = outer.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
 
-    const xc = rect.width / 2;
-    const yc = rect.height / 2;
+    const normX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) - rect.width / 2) / (rect.width / 2)));
+    const normY = Math.max(-1, Math.min(1, ((e.clientY - rect.top) - rect.height / 2) / (rect.height / 2)));
 
-    // Calculate rotation angles based on cursor position relative to center (scale between -1 and 1)
-    const rotateX = -((y - yc) / yc) * maxTilt;
-    const rotateY = ((x - xc) / xc) * maxTilt;
+    const rotateX = -normY * maxTilt;
+    const rotateY = normX * maxTilt;
 
-    // Apply the 3D transform dynamically
-    el.style.transform = `perspective(${perspective}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(${scale}, ${scale}, ${scale})`;
+    inner.style.transition = 'transform 75ms ease-out';
+    inner.style.transform = `perspective(${perspective}px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`;
   };
 
   const handleMouseLeave = () => {
-    const el = containerRef.current;
-    if (!el) return;
-    // Smoothly reset transformations back to initial state
-    el.style.transform = `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    const inner = innerRef.current;
+    if (!inner) return;
+    inner.style.transition = 'transform 250ms cubic-bezier(0.23, 1, 0.32, 1)';
+    inner.style.transform = `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
   };
 
   return (
     <div
-      ref={containerRef}
-      className={`transition-transform duration-200 ease-out will-change-transform ${className}`}
+      ref={outerRef}
+      className={className}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ transformStyle: 'preserve-3d' }}
     >
-      {children}
+      <div
+        ref={innerRef}
+        className="w-full h-full will-change-transform"
+        style={{ transformStyle: 'preserve-3d' }}
+      >
+        {children}
+      </div>
     </div>
   );
 };

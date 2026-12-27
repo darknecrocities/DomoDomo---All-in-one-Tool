@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Outlet, Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { Star, Menu, X, Zap, Download, Sun, Moon, MessageSquare, Coffee, Trash2, Bot, Settings, Trophy, Award, Volume2, VolumeX, Sparkles, ExternalLink, ChevronDown, Code, BookOpen, FileText, Terminal, Snowflake, NotebookPen, GitBranch, Video } from 'lucide-react';
+import { Star, Menu, X, Zap, Download, Sun, Moon, MessageSquare, Coffee, Trash2, Bot, Settings, Trophy, Award, Volume2, VolumeX, Sparkles, ExternalLink, ChevronDown, Code, BookOpen, FileText, Terminal, NotebookPen, GitBranch, Video } from 'lucide-react';
 import { GiSnake } from 'react-icons/gi';
 import { AdSenseUnit } from './AdSenseUnit';
 import { Logo } from './Logo';
@@ -10,8 +10,8 @@ import { TOOLS } from '../engine/registry';
 import betterGovLogo from '../assets/bettergovph.jpg';
 import upamateLogo from '../assets/upamate.png';
 import stageByAntLogo from '../assets/stagebyant.png';
+import domoFooterMascot from '../assets/domo-footer-mascot.webp';
 import { AppBuildersWidget } from './AppBuildersWidget';
-import { SnowfallBackground } from './SnowfallBackground';
 
 
 
@@ -107,18 +107,6 @@ export const Shell = () => {
   const [openDropdown, setOpenDropdown] = useState<'ecosystem' | 'resources' | null>(null);
   const ecosystemRef = useRef<HTMLDivElement>(null);
   const resourcesRef = useRef<HTMLDivElement>(null);
-
-  const [isSnowing, setIsSnowing] = useState<boolean>(() => {
-    const saved = localStorage.getItem('domodomo_snowfall_enabled');
-    return saved !== null ? saved === 'true' : true;
-  });
-
-  const toggleSnow = () => {
-    const next = !isSnowing;
-    setIsSnowing(next);
-    localStorage.setItem('domodomo_snowfall_enabled', String(next));
-    window.dispatchEvent(new CustomEvent('domodomo_toggle_snowfall', { detail: { enabled: next } }));
-  };
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -330,9 +318,7 @@ export const Shell = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#111213] relative overflow-x-hidden">
-      {/* Continuous Winter Snowfall Canvas */}
-      <SnowfallBackground />
+    <div className="min-h-screen flex flex-col justify-between bg-[#111213] relative overflow-x-clip">
       {/* Top Navbar */}
       <header className="bg-[#18191B] border-b border-[#2A2D30] sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
@@ -741,17 +727,6 @@ export const Shell = () => {
           {/* Right-side actions */}
           <div className="flex items-center gap-1.5 shrink-0">
 
-            {/* Winter Holiday Badge & Snowfall Toggle */}
-            <button
-              type="button"
-              onClick={toggleSnow}
-              className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/25 text-[11px] font-mono text-[#ECEBE9] transition-all cursor-pointer mr-1 select-none"
-              title={isSnowing ? 'Continuous Snowfall: Active (Click to pause)' : 'Continuous Snowfall: Paused (Click to activate)'}
-            >
-              <Snowflake size={11} className={`text-sky-300 ${isSnowing ? 'animate-spin-slow' : 'opacity-40'}`} />
-              <span>Winter Edition</span>
-            </button>
-
             {/* Feedback — desktop only */}
             <a
               href="https://forms.gle/ahQXtFoietABJZpg8"
@@ -1024,15 +999,6 @@ export const Shell = () => {
                 <MessageSquare size={14} />
                 <span>Feedback</span>
               </a>
-
-              <button
-                type="button"
-                onClick={() => toggleSnow()}
-                className="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-white/5 border border-white/15 text-[#ECEBE9] text-[12px] font-semibold hover:bg-white/10 transition-all col-span-2 select-none"
-              >
-                <Snowflake size={14} className={`text-sky-300 ${isSnowing ? 'animate-spin-slow' : 'opacity-40'}`} />
-                <span>Winter Snowfall: {isSnowing ? 'Active' : 'Paused'}</span>
-              </button>
 
               <a
                 href="https://ko-fi.com/domodomoo"
@@ -1390,7 +1356,7 @@ export const Shell = () => {
                       href="https://www.appbuildersph.com/blog/daily-top-apps-2026-08-06"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-2xl transition-all shadow-md group/appbuildersph w-fit border border-[#2A2D30] bg-[#18191B] hover:border-white/40"
+                      className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-2xl transition-all shadow-md group/appbuildersph w-fit border border-[#2A2D30] bg-transparent hover:border-white/40"
                       title="Featured on AppBuildersPH Daily Top Apps"
                     >
                       <div className="relative flex items-center justify-center shrink-0 w-7 h-7">
@@ -1533,8 +1499,8 @@ export const Shell = () => {
                 </div>
               </div>
 
-              {/* Right Link Columns */}
-              <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-6 text-left">
+              {/* Right Link Columns + Footer Mascot */}
+              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
                 {/* Column 1 */}
                 <div className="flex flex-col gap-4">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#72706C]">Quicklinks</span>
@@ -1602,54 +1568,72 @@ export const Shell = () => {
                   </ul>
                 </div>
 
-                {/* Column 2 */}
-                <div className="flex flex-col gap-4">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#72706C]">Resources</span>
-                  <ul className="flex flex-col gap-2.5 text-xs text-[#A3A09B] font-semibold">
-                    <li><Link to="/docs" className="hover:text-[#ECEBE9] transition-colors">Terms of Use</Link></li>
-                    <li><Link to="/docs" className="hover:text-[#ECEBE9] transition-colors">Privacy Policy</Link></li>
-                    <li>
-                      <a
-                        href="https://github.com/darknecrocities/DomoSkills"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-[#ECEBE9] transition-colors flex items-center gap-1"
-                      >
-                        <span>DomoSkills GitHub</span>
-                        <ExternalLink size={10} className="text-[#72706C]" />
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="https://github.com/darknecrocities/DomoDomo---All-in-one-Tool"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-[#ECEBE9] transition-colors"
-                      >
-                        Contribute on GitHub
-                      </a>
-                    </li>
-                  </ul>
-                </div>
+                {/* Columns 2 & 3 + Footer Mascot */}
+                <div className="sm:col-span-2 flex flex-col justify-between gap-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    {/* Column 2 */}
+                    <div className="flex flex-col gap-4">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#72706C]">Resources</span>
+                      <ul className="flex flex-col gap-2.5 text-xs text-[#A3A09B] font-semibold">
+                        <li><Link to="/docs" className="hover:text-[#ECEBE9] transition-colors">Terms of Use</Link></li>
+                        <li><Link to="/docs" className="hover:text-[#ECEBE9] transition-colors">Privacy Policy</Link></li>
+                        <li>
+                          <a
+                            href="https://github.com/darknecrocities/DomoSkills"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-[#ECEBE9] transition-colors flex items-center gap-1"
+                          >
+                            <span>DomoSkills GitHub</span>
+                            <ExternalLink size={10} className="text-[#72706C]" />
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            href="https://github.com/darknecrocities/DomoDomo---All-in-one-Tool"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-[#ECEBE9] transition-colors"
+                          >
+                            Contribute on GitHub
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
 
-                {/* Column 3 */}
-                <div className="flex flex-col gap-4">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#72706C]">DomoDomo</span>
-                  <ul className="flex flex-col gap-2.5 text-xs text-[#A3A09B] font-semibold">
-                    <li><Link to="/about" className="hover:text-[#ECEBE9] transition-colors">About</Link></li>
-                    <li><Link to="/about?tab=updates" className="hover:text-[#ECEBE9] transition-colors">Updates &amp; Patches</Link></li>
-                    <li><Link to="/about?tab=docs" className="hover:text-[#ECEBE9] transition-colors">Local Docs</Link></li>
-                    <li>
-                      <a
-                        href="https://github.com/darknecrocities/DomoDomo---All-in-one-Tool/issues"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-[#ECEBE9] transition-colors"
-                      >
-                        Contacts
-                      </a>
-                    </li>
-                  </ul>
+                    {/* Column 3 */}
+                    <div className="flex flex-col gap-4">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#72706C]">DomoDomo</span>
+                      <ul className="flex flex-col gap-2.5 text-xs text-[#A3A09B] font-semibold">
+                        <li><Link to="/about" className="hover:text-[#ECEBE9] transition-colors">About</Link></li>
+                        <li><Link to="/about?tab=updates" className="hover:text-[#ECEBE9] transition-colors">Updates &amp; Patches</Link></li>
+                        <li><Link to="/about?tab=docs" className="hover:text-[#ECEBE9] transition-colors">Local Docs</Link></li>
+                        <li>
+                          <a
+                            href="https://github.com/darknecrocities/DomoDomo---All-in-one-Tool/issues"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-[#ECEBE9] transition-colors"
+                          >
+                            Contacts
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Waving Domo Mascot */}
+                  <div className="flex items-end justify-center pt-2">
+                    <img
+                      src={domoFooterMascot}
+                      alt="DomoDomo Mascot"
+                      width={192}
+                      height={211}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-36 sm:w-44 md:w-48 h-auto object-contain select-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out hover:scale-105 hover:-rotate-2"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

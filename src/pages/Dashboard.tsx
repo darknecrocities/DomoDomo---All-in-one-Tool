@@ -15,8 +15,7 @@ import {
 	Bomb,
 	Hammer,
 	Sparkles,
-	Snowflake,
-	Gift,
+	Star,
 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { DynamicIcon } from "../components/DynamicIcon";
@@ -2296,6 +2295,34 @@ export const Dashboard = () => {
 
 	const searchInputRef = useRef<HTMLInputElement>(null);
 	const categoryScrollRef = useRef<HTMLDivElement>(null);
+	const commandBarRef = useRef<HTMLDivElement>(null);
+	const [isCommandBarSticky, setIsCommandBarSticky] = useState(false);
+
+	useEffect(() => {
+		let rafId = 0;
+		const checkSticky = () => {
+			rafId = 0;
+			const el = commandBarRef.current;
+			if (!el) return;
+			const stickyTop = window.innerWidth >= 640 ? 64 : 60;
+			const rect = el.getBoundingClientRect();
+			const stuck = rect.top <= stickyTop + 1;
+			setIsCommandBarSticky((prev) => (prev === stuck ? prev : stuck));
+		};
+		const onScrollOrResize = () => {
+			if (!rafId) {
+				rafId = window.requestAnimationFrame(checkSticky);
+			}
+		};
+		checkSticky();
+		window.addEventListener("scroll", onScrollOrResize, { passive: true });
+		window.addEventListener("resize", onScrollOrResize, { passive: true });
+		return () => {
+			if (rafId) window.cancelAnimationFrame(rafId);
+			window.removeEventListener("scroll", onScrollOrResize);
+			window.removeEventListener("resize", onScrollOrResize);
+		};
+	}, []);
 
 
 	useEffect(() => {
@@ -2518,126 +2545,108 @@ export const Dashboard = () => {
 					{/* Category Rankings Strip — all 4 badges together below App Builders PH */}
 					<div className="flex flex-wrap items-center gap-2">
 						{/* App Builders PH #1 All Time Overall Badge */}
-						<TiltContainer maxTilt={15} scale={1.05} className="inline-block">
-							<a
-								href="https://www.appbuildersph.com/apps/domodomo"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-300 hover:border-amber-500/60 transition-all text-xs font-bold shadow-sm"
-								title="#1 All Time Overall on App Builders PH"
-							>
-								<TrophyIcon size={14} className="text-amber-400 shrink-0" />
-								<span>#1 All Time</span>
-							</a>
-						</TiltContainer>
+						<a
+							href="https://www.appbuildersph.com/apps/domodomo"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-bold shadow-sm"
+							title="#1 All Time Overall on App Builders PH"
+						>
+							<TrophyIcon size={14} className="text-amber-400 shrink-0" />
+							<span>#1 All Time</span>
+						</a>
 
 						{/* #1 in Innovation Badge */}
-						<TiltContainer maxTilt={15} scale={1.05} className="inline-block">
-							<div
-								className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#2A2D30] bg-[#18191B] text-[#ECEBE9] hover:border-amber-400/40 text-xs font-bold shadow-sm"
-								title="#1 Product in Innovation & Local Tools Category"
-							>
-								<Sparkles size={13} className="text-amber-400 shrink-0" />
-								<span>#1 Innovation</span>
-							</div>
-						</TiltContainer>
+						<div
+							className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#2A2D30] bg-[#18191B] text-[#ECEBE9] text-xs font-bold shadow-sm cursor-default"
+							title="#1 Product in Innovation & Local Tools Category"
+						>
+							<Sparkles size={13} className="text-amber-400 shrink-0" />
+							<span>#1 Innovation</span>
+						</div>
 
 						{/* #1 in Productivity Badge */}
-						<TiltContainer maxTilt={15} scale={1.05} className="inline-block">
-							<div
-								className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#2A2D30] bg-[#18191B] text-[#ECEBE9] hover:border-amber-400/40 text-xs font-bold shadow-sm"
-								title="#1 Product in Productivity Category"
-							>
-								<TrophyIcon size={13} className="text-amber-400 shrink-0" />
-								<span>#1 Productivity</span>
-							</div>
-						</TiltContainer>
+						<div
+							className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#2A2D30] bg-[#18191B] text-[#ECEBE9] text-xs font-bold shadow-sm cursor-default"
+							title="#1 Product in Productivity Category"
+						>
+							<TrophyIcon size={13} className="text-amber-400 shrink-0" />
+							<span>#1 Productivity</span>
+						</div>
 
 						{/* #1 in Developer Tools Badge */}
-						<TiltContainer maxTilt={15} scale={1.05} className="inline-block">
-							<div
-								className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#2A2D30] bg-[#18191B] text-[#ECEBE9] hover:border-amber-400/40 text-xs font-bold shadow-sm"
-								title="#1 Product in Developer Tools Category"
-							>
-								<AwardIcon size={13} className="text-amber-400 shrink-0" />
-								<span>#1 Dev Tools</span>
-							</div>
-						</TiltContainer>
+						<div
+							className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#2A2D30] bg-[#18191B] text-[#ECEBE9] text-xs font-bold shadow-sm cursor-default"
+							title="#1 Product in Developer Tools Category"
+						>
+							<AwardIcon size={13} className="text-amber-400 shrink-0" />
+							<span>#1 Dev Tools</span>
+						</div>
 					</div>
 
 					{/* Group 2: Press & Platform Features */}
 					<div className="flex flex-wrap items-center gap-2">
 						<span className="text-[10px] font-bold uppercase tracking-wider text-[#72706C] mr-1">Featured On:</span>
-						
+
 						{/* Abakada.org */}
-						<TiltContainer maxTilt={15} scale={1.05} className="inline-block">
-							<a
-								href="https://www.facebook.com/share/p/19NcmGKzVJ/"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border border-[#2A2D30] bg-[#111213] hover:border-white/40 text-xs font-semibold text-[#ECEBE9] transition-all"
-								title="Featured on Abakada.org"
-							>
-								<img src="./abakada.jpg" alt="Abakada.org" className="w-4 h-4 object-cover rounded-sm" />
-								<span>Abakada.org</span>
-							</a>
-						</TiltContainer>
+						<a
+							href="https://www.facebook.com/share/p/19NcmGKzVJ/"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border border-[#2A2D30] bg-[#111213] text-xs font-semibold text-[#ECEBE9]"
+							title="Featured on Abakada.org"
+						>
+							<img src="./abakada.jpg" alt="Abakada.org" className="w-4 h-4 object-cover rounded-sm" />
+							<span>Abakada.org</span>
+						</a>
 
 						{/* BetterGov PH */}
-						<TiltContainer maxTilt={15} scale={1.05} className="inline-block">
-							<a
-								href="https://bettergov.ph"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border border-[#2A2D30] bg-[#111213] hover:border-white/40 text-xs font-semibold text-[#ECEBE9] transition-all"
-								title="Featured on BetterGov PH"
-							>
-								<img src={betterGovLogo} alt="BetterGov PH" className="w-4 h-4 object-contain rounded-sm" />
-								<span>BetterGov.ph</span>
-							</a>
-						</TiltContainer>
+						<a
+							href="https://bettergov.ph"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border border-[#2A2D30] bg-[#111213] text-xs font-semibold text-[#ECEBE9]"
+							title="Featured on BetterGov PH"
+						>
+							<img src={betterGovLogo} alt="BetterGov PH" className="w-4 h-4 object-contain rounded-sm" />
+							<span>BetterGov.ph</span>
+						</a>
 
 						{/* Upamate */}
-						<TiltContainer maxTilt={15} scale={1.05} className="inline-block">
-							<a
-								href="https://www.facebook.com/share/p/1G5PGJFuYE/"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border border-[#2A2D30] bg-[#111213] hover:border-white/40 text-xs font-semibold text-[#ECEBE9] transition-all"
-								title="Featured on Upamate"
-							>
-								<img src={upamateLogo} alt="Upamate" className="w-4 h-4 object-contain rounded-sm" />
-								<span>Upamate</span>
-							</a>
-						</TiltContainer>
+						<a
+							href="https://www.facebook.com/share/p/1G5PGJFuYE/"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border border-[#2A2D30] bg-[#111213] text-xs font-semibold text-[#ECEBE9]"
+							title="Featured on Upamate"
+						>
+							<img src={upamateLogo} alt="Upamate" className="w-4 h-4 object-contain rounded-sm" />
+							<span>Upamate</span>
+						</a>
 
 						{/* Stage by Ant */}
-						<TiltContainer maxTilt={15} scale={1.05} className="inline-block">
-							<a
-								href="https://stage.byant.dev/p/domodomo"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border border-[#2A2D30] bg-[#111213] hover:border-white/40 text-xs font-semibold text-[#ECEBE9] transition-all"
-								title="Featured Pick on Stage by Ant"
-							>
-								<img src={stageByAntLogo} alt="Stage by Ant" className="w-4 h-4 object-contain rounded-sm" />
-								<span>Stage by Ant</span>
-							</a>
-						</TiltContainer>
+						<a
+							href="https://stage.byant.dev/p/domodomo"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border border-[#2A2D30] bg-[#111213] text-xs font-semibold text-[#ECEBE9]"
+							title="Featured Pick on Stage by Ant"
+						>
+							<img src={stageByAntLogo} alt="Stage by Ant" className="w-4 h-4 object-contain rounded-sm" />
+							<span>Stage by Ant</span>
+						</a>
 
 						{/* AppBuildersPH */}
-						<TiltContainer maxTilt={15} scale={1.05} className="inline-block">
-							<a
-								href="https://www.appbuildersph.com/blog/daily-top-apps-2026-08-06"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border border-[#2A2D30] bg-[#111213] hover:border-white/40 text-xs font-semibold text-[#ECEBE9] transition-all"
-								title="Featured on AppBuildersPH Daily Top Apps"
-							>
-								<img src="./appbuildersph_logo.png" alt="AppBuildersPH" className="w-4 h-4 object-contain rounded-sm" />
-								<span>AppBuildersPH</span>
-							</a>
-						</TiltContainer>
+						<a
+							href="https://www.appbuildersph.com/blog/daily-top-apps-2026-08-06"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border border-[#2A2D30] bg-transparent text-xs font-semibold text-[#ECEBE9]"
+							title="Featured on AppBuildersPH Daily Top Apps"
+						>
+							<img src="./appbuildersph_logo.png" alt="AppBuildersPH" className="w-4 h-4 object-contain rounded-sm" />
+							<span>AppBuildersPH</span>
+						</a>
 					</div>
 
 					{/* Group 3: Core Privacy & Open Source Guarantees */}
@@ -2652,7 +2661,7 @@ export const Dashboard = () => {
 						</div>
 					</div>
 					<h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#ECEBE9] tracking-tight leading-tight mt-1 font-heading">
-						Winter Workshop ❄️{' '}<br className="hidden sm:inline" />
+						Your Local-First{' '}<br className="hidden sm:inline" />
 						<span className="text-white">Productivity Suite.</span>
 					</h1>
 					<p className="text-[#A3A09B] text-xs sm:text-sm md:text-base leading-relaxed max-w-xl">
@@ -2814,7 +2823,14 @@ export const Dashboard = () => {
 
 
 			{/* Unified Command Bar Panel */}
-			<div className="sticky top-[56px] sm:top-[60px] z-30 flex flex-col sm:flex-row gap-2 sm:gap-4 justify-between items-stretch sm:items-center bg-[#18191B] border border-[#2A2D30] p-2.5 sm:p-3 rounded-xl sm:rounded-2xl shadow-xl sm:shadow-2xl shadow-black/50">
+			<div
+				ref={commandBarRef}
+				className={`sticky top-[60px] sm:top-[64px] z-30 flex flex-col sm:flex-row gap-2 sm:gap-4 justify-between items-stretch sm:items-center p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border transition-all duration-200 ${
+					isCommandBarSticky
+						? "sticky-command-bar-stuck"
+						: "bg-[#18191B] border-[#2A2D30] shadow-md shadow-black/25"
+				}`}
+			>
 				{/* Categories Tabs */}
 				<div className="flex items-center gap-1.5 min-w-0 flex-1 relative overflow-hidden">
 					<button
@@ -3428,13 +3444,12 @@ npm run dev`}
 															<div className="flex flex-wrap items-center justify-end gap-1 sm:gap-1.5 shrink min-w-0">
 																{tool.popular && (
 																	<span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider sm:tracking-widest px-2 sm:px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 flex items-center gap-1 shrink-0">
-																		<Gift size={10} className="text-amber-300 shrink-0" />
-																		<span>Holiday Pick</span>
+																		<Star size={10} className="fill-amber-300 text-amber-300 shrink-0" />
+																		<span>Popular</span>
 																	</span>
 																)}
-																<span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider sm:tracking-widest px-2 sm:px-2.5 py-0.5 rounded bg-white/10 text-[#ECEBE9] border border-white/15 flex items-center gap-1 shrink-0">
-																	<Snowflake size={10} className="text-sky-300 shrink-0" />
-																	<span>Ready</span>
+																<span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider sm:tracking-widest px-2 sm:px-2.5 py-0.5 rounded bg-white/10 text-[#ECEBE9] border border-white/15 shrink-0">
+																	Ready
 																</span>
 															</div>
 														) : (
@@ -3519,13 +3534,12 @@ npm run dev`}
 														<div className="flex flex-wrap items-center justify-end gap-1 sm:gap-1.5 shrink min-w-0">
 															{tool.popular && (
 																<span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider sm:tracking-widest px-2 sm:px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 flex items-center gap-1 shrink-0">
-																	<Gift size={10} className="text-amber-300 shrink-0" />
-																	<span>Holiday Pick</span>
+																	<Star size={10} className="fill-amber-300 text-amber-300 shrink-0" />
+																	<span>Popular</span>
 																</span>
 															)}
-															<span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider sm:tracking-widest px-2 sm:px-2.5 py-0.5 rounded bg-white/10 text-[#ECEBE9] border border-white/15 flex items-center gap-1 shrink-0">
-																<Snowflake size={10} className="text-sky-300 shrink-0" />
-																<span>Ready</span>
+															<span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider sm:tracking-widest px-2 sm:px-2.5 py-0.5 rounded bg-white/10 text-[#ECEBE9] border border-white/15 shrink-0">
+																Ready
 															</span>
 														</div>
 													) : (
