@@ -11,7 +11,7 @@ We are incredibly grateful to everyone who has contributed to the growth and dev
         <sub><b>darknecrocities</b></sub>
       </a>
       <br />
-      <sub>678 commits</sub>
+      <sub>680 commits</sub>
     </td>
     <td align="center" valign="top" width="20%">
       <a href="https://github.com/kuraigu" target="_blank">
@@ -29,7 +29,16 @@ We are incredibly grateful to everyone who has contributed to the growth and dev
         <sub><b>Ram-Gold</b></sub>
       </a>
       <br />
-      <sub>14 commits</sub>
+      <sub>15 commits</sub>
+    </td>
+    <td align="center" valign="top" width="20%">
+      <a href="https://github.com/dhyabi2" target="_blank">
+        <img src="https://avatars.githubusercontent.com/u/32069256?v=4" width="80px;" style="border-radius: 50%; border: 2px solid #5c6bc0;" alt="dhyabi2"/>
+        <br />
+        <sub><b>dhyabi2</b></sub>
+      </a>
+      <br />
+      <sub>3 commits</sub>
     </td>
     <td align="center" valign="top" width="20%">
       <a href="https://github.com/itselinadev" target="_blank">
@@ -40,6 +49,8 @@ We are incredibly grateful to everyone who has contributed to the growth and dev
       <br />
       <sub>1 commit</sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" valign="top" width="20%">
       <a href="https://github.com/whyyoublamingmebro" target="_blank">
         <img src="https://avatars.githubusercontent.com/u/306612716?v=4" width="80px;" style="border-radius: 50%; border: 2px solid #5c6bc0;" alt="whyyoublamingmebro"/>
@@ -49,6 +60,10 @@ We are incredibly grateful to everyone who has contributed to the growth and dev
       <br />
       <sub>1 commit</sub>
     </td>
+    <td align="center" valign="top" width="20%"></td>
+    <td align="center" valign="top" width="20%"></td>
+    <td align="center" valign="top" width="20%"></td>
+    <td align="center" valign="top" width="20%"></td>
   </tr>
 </table>
 
@@ -58,4 +73,4 @@ We are incredibly grateful to everyone who has contributed to the growth and dev
 
 Want to see your name here? Check out our [CONTRIBUTING.md](CONTRIBUTING.md) to get started on your contribution journey!
 
-*Last updated on November 17, 2026 | Automated via GitHub Actions*
+*Last updated on December 27, 2026 | Automated via GitHub Actions*
