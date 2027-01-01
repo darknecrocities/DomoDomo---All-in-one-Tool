@@ -1143,8 +1143,9 @@ INSTRUCTIONS:
 
 							<div className="z-10 mt-8 pt-6 border-t border-[#2A2D30] flex flex-col sm:flex-row items-center gap-3">
 								<a
-									href="./DomoDomo-Universal.dmg"
+									href="https://github.com/darknecrocities/DomoDomo---All-in-one-Tool/releases/download/v2.5.0/DomoDomo-Universal.dmg"
 									download="DomoDomo-Universal.dmg"
+									rel="noopener noreferrer"
 									className="w-full sm:flex-1 py-3.5 px-4 rounded-2xl bg-white hover:bg-neutral-200 text-black font-black text-sm transition-all shadow-[0_0_25px_rgba(255,255,255,0.2)] active:scale-[0.98] flex items-center justify-center gap-2"
 								>
 									<Download size={16} />
@@ -1777,8 +1778,9 @@ INSTRUCTIONS:
 					</a>
 
 					<a
-						href="./DomoDomo-Universal.dmg"
+						href="https://github.com/darknecrocities/DomoDomo---All-in-one-Tool/releases/download/v2.5.0/DomoDomo-Universal.dmg"
 						download="DomoDomo-Universal.dmg"
+						rel="noopener noreferrer"
 						className="bg-[#111213] hover:bg-[#18191B] border border-[#2A2D30] hover:border-white/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 text-center transition-all group"
 					>
 						<div className="w-12 h-12 rounded-xl bg-[#18191B] group-hover:bg-white/20 border border-white/30 flex items-center justify-center text-white font-bold text-xs transition-all">
