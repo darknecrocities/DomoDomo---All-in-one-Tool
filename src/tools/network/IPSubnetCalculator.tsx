@@ -152,7 +152,7 @@ Provide VLAN subnetting hierarchy, BGP CIDR aggregation guidelines, and firewall
 
               <div className="bg-[#111213] p-3.5 rounded-xl border border-[#2A2D30]">
                 <p className="text-[10px] text-[#A3A09B]">Usable Host Capacity</p>
-                <p className="text-sm font-bold text-emerald-400 font-mono mt-1">{usableHosts.toLocaleString()} Hosts</p>
+                <p className="text-sm font-bold text-[#D4AF37] font-mono mt-1">{usableHosts.toLocaleString()} Hosts</p>
               </div>
             </div>
           </div>

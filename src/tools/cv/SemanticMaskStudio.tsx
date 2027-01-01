@@ -11,7 +11,7 @@ const DEFAULT_SEMANTIC_CLASSES: SemanticClass[] = [
   { id: 0, name: 'Background', color: '#000000' },
   { id: 1, name: 'Person', color: '#EF4444' },
   { id: 2, name: 'Vehicle', color: '#3B82F6' },
-  { id: 3, name: 'Road / Path', color: '#10B981' },
+  { id: 3, name: 'Road / Path', color: '#D4AF37' },
   { id: 4, name: 'Vegetation', color: '#F59E0B' },
 ];
 

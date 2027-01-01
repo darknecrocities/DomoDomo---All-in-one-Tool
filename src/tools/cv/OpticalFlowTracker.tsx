@@ -62,7 +62,7 @@ export const OpticalFlowTrackerTool: React.FC = () => {
           // Arrow tip
           ctx.beginPath();
           ctx.arc(x + dx, y + dy, 2, 0, Math.PI * 2);
-          ctx.fillStyle = '#10B981';
+          ctx.fillStyle = '#D4AF37';
           ctx.fill();
         }
       }
@@ -82,7 +82,7 @@ export const OpticalFlowTrackerTool: React.FC = () => {
     <div className="flex flex-col h-[calc(100vh-110px)] bg-[#111213] text-[#ECEBE9] rounded-2xl overflow-hidden border border-[#2A2D30]">
       <div className="flex items-center justify-between px-5 py-3.5 bg-[#18191B] border-b border-[#2A2D30]">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-[#10B981]/20 text-[#10B981] rounded-xl border border-[#10B981]/30">
+          <div className="p-2 bg-white/10 text-[#D4AF37] rounded-xl border border-white/20">
             <Activity size={20} />
           </div>
           <div>

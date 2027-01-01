@@ -186,7 +186,7 @@ Format cleanly with markdown tables and highlighted code blocks.`;
         </div>
         <div className="glass-card p-4 border-[#2A2D30] bg-[#18191B] rounded-2xl text-left">
           <p className="text-[10px] text-[#A3A09B]">Added Columns</p>
-          <p className="text-xl font-bold text-emerald-400 font-mono mt-1">+{addedCols.length}</p>
+          <p className="text-xl font-bold text-[#D4AF37] font-mono mt-1">+{addedCols.length}</p>
         </div>
         <div className="glass-card p-4 border-[#2A2D30] bg-[#18191B] rounded-2xl text-left">
           <p className="text-[10px] text-[#A3A09B]">Removed Columns</p>
@@ -239,10 +239,10 @@ Format cleanly with markdown tables and highlighted code blocks.`;
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="bg-[#111213] p-4 rounded-xl border border-[#2A2D30]">
-            <p className="text-xs font-bold text-emerald-400 mb-2">Added Columns (+)</p>
+            <p className="text-xs font-bold text-[#D4AF37] mb-2">Added Columns (+)</p>
             {addedCols.length > 0 ? (
               addedCols.map((c) => (
-                <span key={c} className="inline-block bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono text-xs px-2 py-1 rounded-md m-0.5">
+                <span key={c} className="inline-block bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/20 font-mono text-xs px-2 py-1 rounded-md m-0.5">
                   +{c}
                 </span>
               ))

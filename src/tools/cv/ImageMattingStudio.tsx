@@ -88,7 +88,7 @@ export const ImageMattingStudioTool: React.FC = () => {
     tCtx.beginPath();
     tCtx.arc(x, y, brushRadius, 0, Math.PI * 2);
 
-    if (trimapTool === 'fg') tCtx.fillStyle = '#10B981';
+    if (trimapTool === 'fg') tCtx.fillStyle = '#D4AF37';
     else if (trimapTool === 'bg') tCtx.fillStyle = '#EF4444';
     else tCtx.fillStyle = '#6B7280';
 
@@ -113,8 +113,8 @@ export const ImageMattingStudioTool: React.FC = () => {
         const r = tData.data[i];
         const g = tData.data[i + 1];
 
-        // Green scribble = FG (Alpha 255)
-        if (g > 150 && r < 100) {
+        // Gold scribble (#D4AF37) = FG (Alpha 255)
+        if (r > 150 && g > 140) {
           aData.data[i] = 255;
           aData.data[i + 1] = 255;
           aData.data[i + 2] = 255;
@@ -209,10 +209,10 @@ export const ImageMattingStudioTool: React.FC = () => {
             <button
               onClick={() => setTrimapTool('fg')}
               className={`w-full py-2 px-3 rounded-xl text-xs font-semibold flex items-center gap-2 border transition-all ${
-                trimapTool === 'fg' ? 'bg-[#10B981]/20 border-[#10B981] text-[#10B981]' : 'bg-[#18191B] border-[#2A2D30] text-[#72706C]'
+                trimapTool === 'fg' ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-[#D4AF37]' : 'bg-[#18191B] border-[#2A2D30] text-[#72706C]'
               }`}
             >
-              <span className="w-3 h-3 rounded-full bg-[#10B981]" /> Foreground Scribble
+              <span className="w-3 h-3 rounded-full bg-[#D4AF37]" /> Foreground Scribble
             </button>
             <button
               onClick={() => setTrimapTool('bg')}
@@ -285,7 +285,7 @@ export const ImageMattingStudioTool: React.FC = () => {
                 <Scissors size={32} />
               </div>
               <h3 className="text-base font-bold text-[#ECEBE9] mb-1">Image Matting Studio</h3>
-              <p className="text-xs text-[#72706C] mb-6">Scribble green for foreground and red for background to isolate fine details like hair.</p>
+              <p className="text-xs text-[#72706C] mb-6">Scribble gold for foreground and red for background to isolate fine details like hair.</p>
               <label className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#3C6B4D] hover:bg-[#3C6B4D]/80 text-[#ECEBE9] rounded-xl text-xs font-semibold cursor-pointer transition-all shadow-lg">
                 <Upload size={14} />
                 <span>Select Image</span>

@@ -77,7 +77,7 @@ export const MultilingualTranslationMatrix: React.FC<MultilingualTranslationMatr
                 </span>
                 <span className="text-xs font-bold text-[#ECEBE9]">{item.lang}</span>
               </div>
-              <span className="text-[10px] font-mono text-emerald-400 font-bold">BLEU: {item.bleuScore}</span>
+              <span className="text-[10px] font-mono text-[#D4AF37] font-bold">BLEU: {item.bleuScore}</span>
             </div>
 
             <p className="text-xs text-[#ECEBE9] font-mono leading-relaxed bg-[#111213] p-2.5 rounded-xl border border-[#2A2D30]">

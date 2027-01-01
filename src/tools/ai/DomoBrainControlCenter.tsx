@@ -677,7 +677,7 @@ export const DomoBrainControlCenter = () => {
               <h3 className="text-sm font-bold text-[#ECEBE9]">Local Execution Calibration</h3>
               <p className="text-xs text-[#A3A09B] mt-0.5">Optimize ONNX web runtimes, benchmark client-side vector latency, and configure WebGPU execution providers.</p>
             </div>
-            <span className="text-[9px] bg-[#3C6B4D]/10 text-emerald-400 border border-[#3C6B4D]/20 px-2 py-0.5 rounded-full font-bold uppercase">WebGPU Calibration</span>
+            <span className="text-[9px] bg-white/10 text-[#D4AF37] border border-white/20 px-2 py-0.5 rounded-full font-bold uppercase">WebGPU Calibration</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

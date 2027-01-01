@@ -224,7 +224,7 @@ export const AICodeExplainerTool = () => {
             <div className="flex gap-1.5">
               <button onClick={() => handleTextCopy(currentOutput, setCopied)}
                 className="flex items-center gap-1 px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs transition-all">
-                {copied ? <Check size={12} className="text-green-400" /> : <Copy size={12} />} Copy
+                {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />} Copy
               </button>
               <button onClick={() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([currentOutput], {type:'text/plain'})); a.download = 'code-analysis.md'; a.click(); }}
                 className="flex items-center gap-1 px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs transition-all">

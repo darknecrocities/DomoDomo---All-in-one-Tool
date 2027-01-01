@@ -132,9 +132,9 @@ export const MeshDecimator3DTool = () => {
         {/* Top Control Overlay */}
         <div className="flex justify-between items-center bg-[#18191B]/80 backdrop-blur p-3 rounded-xl border border-[#2A2D30] z-10">
           <div className="flex items-center gap-3">
-            <Scissors className="w-4 h-4 text-emerald-400" />
+            <Scissors className="w-4 h-4 text-white" />
             <span className="text-xs font-bold text-slate-200">3D Poly-Decimator Engine</span>
-            <span className="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full font-mono font-bold">
+            <span className="text-[10px] bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/40 px-2.5 py-0.5 rounded-full font-mono font-bold">
               -{vertexReductionPct}% Poly Reduction
             </span>
           </div>
@@ -143,7 +143,7 @@ export const MeshDecimator3DTool = () => {
             <button onClick={() => setZoom(z => Math.max(40, z - 15))} className="p-1.5 hover:bg-[#2A2D30] rounded text-slate-400 hover:text-white" title="Zoom Out">
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="text-[11px] font-mono font-semibold px-2 text-emerald-400">{zoom}%</span>
+            <span className="text-[11px] font-mono font-semibold px-2 text-white">{zoom}%</span>
             <button onClick={() => setZoom(z => Math.min(200, z + 15))} className="p-1.5 hover:bg-[#2A2D30] rounded text-slate-400 hover:text-white" title="Zoom In">
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
@@ -165,8 +165,8 @@ export const MeshDecimator3DTool = () => {
             <div className="text-sm font-bold text-slate-200 font-mono">{origMesh.vertices.length} Verts</div>
           </div>
           <div>
-            <div className="text-[10px] text-emerald-400 uppercase font-semibold">Decimated Target</div>
-            <div className="text-sm font-bold text-emerald-400 font-mono">{decimatedMesh.vertices.length} Verts</div>
+            <div className="text-[10px] text-[#D4AF37] uppercase font-semibold">Decimated Target</div>
+            <div className="text-sm font-bold text-[#D4AF37] font-mono">{decimatedMesh.vertices.length} Verts</div>
           </div>
           <div>
             <div className="text-[10px] text-amber-400 uppercase font-semibold">Bandwidth Saved</div>
@@ -178,14 +178,14 @@ export const MeshDecimator3DTool = () => {
       {/* Control Sidebar */}
       <div className="lg:col-span-4 flex flex-col gap-6">
         <div className="glass-card p-6 flex flex-col gap-5 rounded-2xl border border-[#2A2D30]">
-          <h3 className="text-emerald-400 font-bold border-b border-[#2A2D30] pb-2 flex items-center gap-2 text-sm uppercase tracking-wider">
+          <h3 className="text-white font-bold border-b border-[#2A2D30] pb-2 flex items-center gap-2 text-sm uppercase tracking-wider">
             <Sliders className="w-4 h-4" /> Decimation Controls
           </h3>
 
           <div className="flex flex-col gap-2">
             <div className="flex justify-between items-center text-xs">
               <span className="text-slate-300 font-semibold uppercase">Target Poly Density</span>
-              <span className="text-emerald-400 font-bold font-mono">{targetRatio}%</span>
+              <span className="text-[#D4AF37] font-bold font-mono">{targetRatio}%</span>
             </div>
             <input
               type="range"
@@ -193,7 +193,7 @@ export const MeshDecimator3DTool = () => {
               max="100"
               value={targetRatio}
               onChange={e => setTargetRatio(parseInt(e.target.value, 10))}
-              className="w-full accent-emerald-500"
+              className="w-full accent-[#D4AF37]"
             />
           </div>
 
@@ -203,7 +203,7 @@ export const MeshDecimator3DTool = () => {
               type="checkbox"
               checked={showHeatmap}
               onChange={e => setShowHeatmap(e.target.checked)}
-              className="w-4 h-4 accent-emerald-500 rounded cursor-pointer"
+              className="w-4 h-4 accent-[#D4AF37] rounded cursor-pointer"
             />
           </div>
 

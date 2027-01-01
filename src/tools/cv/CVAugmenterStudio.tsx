@@ -63,10 +63,10 @@ export const CVAugmenterStudioTool: React.FC = () => {
         x = 1 - (x + w);
       }
 
-      ctx.strokeStyle = '#10B981';
+      ctx.strokeStyle = '#D4AF37';
       ctx.lineWidth = 3;
       ctx.strokeRect(x * canvas.width, y * canvas.height, w * canvas.width, h * canvas.height);
-      ctx.fillStyle = '#10B981';
+      ctx.fillStyle = '#D4AF37';
       ctx.fillText('Augmented Label', x * canvas.width + 6, y * canvas.height + 16);
     };
   }, [image, rotation, flipH, brightness, contrast, bbox, zoom]);

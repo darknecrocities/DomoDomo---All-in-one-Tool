@@ -111,7 +111,7 @@ export const VideoThumbnailTool = () => {
           // Timestamp overlay
           ctx.fillStyle = 'rgba(0,0,0,0.6)';
           ctx.fillRect(col * frameW, row * frameH, frameW, 18);
-          ctx.fillStyle = '#4ade80';
+          ctx.fillStyle = '#D4AF37';
           ctx.font = '11px monospace';
           ctx.fillText(`${times[i].toFixed(1)}s`, col * frameW + 4, row * frameH + 13);
           setProgress(Math.round(((i + 1) / total) * 100));

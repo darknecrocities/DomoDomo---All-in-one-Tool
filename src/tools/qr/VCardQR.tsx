@@ -445,7 +445,7 @@ export const VCardQRTool = () => {
 
                 {/* Profile Header section */}
                 <div className={`p-3 rounded-2xl flex flex-col items-center text-center gap-1.5 ${
-                  profileTheme === 'creative' ? 'bg-emerald-950/20 text-emerald-400 border border-emerald-900/30' :
+                  profileTheme === 'creative' ? 'bg-white/10 text-white border border-white/20' :
                   profileTheme === 'corporate' ? 'bg-slate-900 text-slate-200 border border-slate-800' :
                   'bg-amber-950/20 text-amber-400 border border-amber-900/30'
                 }`}>
@@ -483,7 +483,7 @@ export const VCardQRTool = () => {
               <div className="w-full bg-slate-950/40 p-2.5 border border-slate-850 rounded-xl text-left flex flex-col gap-1.5">
                 <div className="flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-450">
                   <span>Data Density Weight</span>
-                  <span className={isHighDensity ? 'text-amber-400' : 'text-emerald-400'}>{payloadSize} / {maxSafeBytes} Bytes</span>
+                  <span className={isHighDensity ? 'text-amber-400' : 'text-[#D4AF37]'}>{payloadSize} / {maxSafeBytes} Bytes</span>
                 </div>
                 <div className="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
                   <div 

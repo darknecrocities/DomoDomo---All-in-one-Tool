@@ -307,9 +307,9 @@ export const QRScannerTool = () => {
     }
     if (clean.toLowerCase().startsWith('wifi:')) {
       return (
-        <div className="bg-emerald-950/20 border border-emerald-900/40 p-3.5 rounded-xl flex justify-between items-center gap-3">
+        <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 p-3.5 rounded-xl flex justify-between items-center gap-3">
           <div className="flex flex-col gap-0.5">
-            <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wide">WiFi Credentials Detected</span>
+            <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-wide">WiFi Credentials Detected</span>
             <span className="text-[11px] text-slate-350">Quick-Action standard credentials</span>
           </div>
           <button
@@ -377,7 +377,7 @@ export const QRScannerTool = () => {
               <button
                 onClick={() => setContinuousMode(!continuousMode)}
                 className={`py-1.5 px-3 rounded-xl border text-[11px] font-semibold transition-all ${
-                  continuousMode ? 'bg-emerald-950/40 text-emerald-400 border-emerald-900/60' : 'bg-slate-950/40 text-slate-400 border-slate-800'
+                  continuousMode ? 'bg-[#D4AF37]/15 text-[#D4AF37] border-[#D4AF37]/40' : 'bg-slate-950/40 text-slate-400 border-slate-800'
                 }`}
               >
                 Batch Scan: {continuousMode ? 'ON' : 'OFF'}
@@ -497,7 +497,7 @@ export const QRScannerTool = () => {
             <div className="flex flex-col gap-3 pt-3 border-t border-slate-800/80">
               <span className="text-xs text-slate-500 font-bold uppercase tracking-wider">Decoded Content Result</span>
               
-              <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-900 text-xs font-mono text-emerald-400 break-all leading-relaxed relative group">
+              <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-900 text-xs font-mono text-white break-all leading-relaxed relative group">
                 {result}
                 <button
                   onClick={() => {
@@ -508,7 +508,7 @@ export const QRScannerTool = () => {
                   className="absolute right-2 top-2 p-1.5 bg-slate-900 border border-slate-800 rounded hover:text-white transition-colors"
                   title="Copy payload"
                 >
-                  {copied ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
+                  {copied ? <Check size={11} className="text-[#D4AF37]" /> : <Copy size={11} />}
                 </button>
               </div>
 
@@ -546,7 +546,7 @@ export const QRScannerTool = () => {
             <div className="flex items-center gap-2">
               {history.length > 0 && (
                 <>
-                  <button onClick={exportHistoryToCSV} className="text-slate-500 hover:text-emerald-400 transition-colors" title="Export CSV">
+                  <button onClick={exportHistoryToCSV} className="text-slate-500 hover:text-white transition-colors" title="Export CSV">
                     <Download size={13} />
                   </button>
                   <button onClick={clearHistory} className="text-slate-500 hover:text-rose-450 transition-colors" title="Clear History">
@@ -568,7 +568,7 @@ export const QRScannerTool = () => {
                     <div className="flex gap-2">
                       <button
                         onClick={() => navigator.clipboard.writeText(item.value)}
-                        className="p-1 text-slate-500 hover:text-emerald-400 transition-colors"
+                        className="p-1 text-slate-500 hover:text-white transition-colors"
                         title="Copy Value"
                       >
                         <Copy size={11} />

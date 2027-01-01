@@ -677,7 +677,7 @@ export const VideoBgRemoverTool = () => {
                     }`}
                   />
                   {isEyedropperActive && (
-                    <div className="absolute top-3 left-3 bg-black/80 px-3 py-1 rounded-full text-[10px] font-bold text-emerald-400 border border-emerald-500/40 backdrop-blur-md pointer-events-none">
+                    <div className="absolute top-3 left-3 bg-black/80 px-3 py-1 rounded-full text-[10px] font-bold text-[#D4AF37] border border-[#D4AF37]/40 backdrop-blur-md pointer-events-none">
                       Click video frame to pick key color
                     </div>
                   )}

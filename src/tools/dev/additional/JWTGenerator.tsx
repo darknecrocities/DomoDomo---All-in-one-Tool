@@ -170,7 +170,7 @@ export const JWTGeneratorTool = () => {
         {/* Editor Inputs */}
         <div className="glass-card p-6 flex flex-col gap-5">
           <div className="flex justify-between items-center border-b border-slate-800 pb-3">
-            <h3 className="text-emerald-400 font-bold">JWT Generator & Signer</h3>
+            <h3 className="text-white font-bold">JWT Generator & Signer</h3>
             <div className="flex items-center gap-3">
               <span className="text-[10px] text-slate-500 font-bold uppercase">Algorithm</span>
               <select
@@ -198,7 +198,7 @@ export const JWTGeneratorTool = () => {
                 value={header}
                 onChange={(e) => setHeader(e.target.value)}
                 rows={6}
-                className="bg-slate-950 border border-slate-850 rounded-xl p-3 text-slate-200 text-xs font-mono focus:outline-none focus:border-emerald-500"
+                className="bg-slate-950 border border-slate-850 rounded-xl p-3 text-slate-200 text-xs font-mono focus:outline-none focus:border-white/40"
               />
             </div>
 
@@ -208,7 +208,7 @@ export const JWTGeneratorTool = () => {
                 value={payload}
                 onChange={(e) => setPayload(e.target.value)}
                 rows={6}
-                className="bg-slate-950 border border-slate-850 rounded-xl p-3 text-slate-200 text-xs font-mono focus:outline-none focus:border-emerald-500"
+                className="bg-slate-950 border border-slate-850 rounded-xl p-3 text-slate-200 text-xs font-mono focus:outline-none focus:border-white/40"
               />
             </div>
           </div>
@@ -253,7 +253,7 @@ export const JWTGeneratorTool = () => {
                 type={showSecret ? 'text' : 'password'}
                 value={secret}
                 onChange={(e) => setSecret(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-850 rounded-xl px-4 py-2 text-slate-200 text-xs font-mono focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-950 border border-slate-850 rounded-xl px-4 py-2 text-slate-200 text-xs font-mono focus:outline-none focus:border-white/40"
                 placeholder="HMAC secret key"
               />
               <button
@@ -276,11 +276,11 @@ export const JWTGeneratorTool = () => {
               onChange={(e) => setTokenToVerify(e.target.value)}
               placeholder="Paste raw JWT here to verify..."
               rows={3}
-              className="bg-slate-950 border border-slate-850 rounded-xl p-3 text-slate-300 text-xs font-mono focus:outline-none focus:border-emerald-500"
+              className="bg-slate-950 border border-slate-850 rounded-xl p-3 text-slate-300 text-xs font-mono focus:outline-none focus:border-white/40"
             />
             <button
               onClick={handleVerify}
-              className="py-2.5 bg-emerald-700 hover:bg-emerald-650 text-white rounded-xl text-xs font-bold transition-all"
+              className="py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-xl text-xs font-bold transition-all"
             >
               Decode & Verify Signature
             </button>
@@ -289,7 +289,7 @@ export const JWTGeneratorTool = () => {
           {verificationStatus !== 'idle' && (
             <div className={`p-4 rounded-xl border flex items-center gap-3 ${
               verificationStatus === 'valid' 
-                ? 'bg-emerald-950/20 border-emerald-800 text-emerald-400' 
+                ? 'bg-[#D4AF37]/15 border-[#D4AF37]/40 text-[#D4AF37]' 
                 : 'bg-rose-950/20 border-rose-950 text-rose-400'
             }`}>
               {verificationStatus === 'valid' ? <ShieldCheck size={20} /> : <ShieldAlert size={20} />}
@@ -333,7 +333,7 @@ export const JWTGeneratorTool = () => {
                   {encodedToken.split('.')[2] && (
                     <>
                       <span className="text-slate-500">.</span>
-                      <span className="text-emerald-400">{encodedToken.split('.')[2]}</span>
+                      <span className="text-[#D4AF37]">{encodedToken.split('.')[2]}</span>
                     </>
                   )}
                 </>
@@ -346,7 +346,7 @@ export const JWTGeneratorTool = () => {
             disabled={!encodedToken || encodedToken === 'INVALID_JSON_INPUT'}
             className="w-full py-3 px-4 bg-slate-900 border border-slate-800 hover:bg-slate-850 rounded-xl text-slate-300 hover:text-white transition-all flex items-center justify-center gap-2 text-xs font-semibold disabled:opacity-40"
           >
-            {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+            {copied ? <Check size={14} className="text-[#D4AF37]" /> : <Copy size={14} />}
             <span>{copied ? 'Copied Token!' : 'Copy to Clipboard'}</span>
           </button>
         </div>

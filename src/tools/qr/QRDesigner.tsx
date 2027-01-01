@@ -156,7 +156,7 @@ ${defs}${paths}</svg>`;
 
   const contrastRatio = getContrastRatio(settings.fgColor, settings.bgColor);
   const contrastStatus = contrastRatio >= 4.5 ? 'Good (W3C Pass)' : contrastRatio >= 3.0 ? 'Acceptable' : 'Low Contrast Warning';
-  const contrastColor = contrastRatio >= 4.5 ? 'text-emerald-400 border-emerald-950/40 bg-emerald-950/10' : contrastRatio >= 3.0 ? 'text-amber-400 border-amber-950/40 bg-amber-950/10' : 'text-rose-400 border-rose-950/40 bg-rose-950/10';
+  const contrastColor = contrastRatio >= 4.5 ? 'text-[#D4AF37] border-[#D4AF37]/30 bg-[#D4AF37]/10' : contrastRatio >= 3.0 ? 'text-amber-400 border-amber-950/40 bg-amber-950/10' : 'text-rose-400 border-rose-950/40 bg-rose-950/10';
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-left">

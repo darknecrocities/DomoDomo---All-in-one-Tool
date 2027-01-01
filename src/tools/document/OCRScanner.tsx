@@ -177,7 +177,7 @@ export const OCRScannerTool = () => {
                 {/* Scan animation line */}
                 {isScanning && (
                   <div
-                    className="absolute left-0 right-0 h-1 bg-[#4E8E5E] shadow-lg shadow-green-500/50 animate-bounce"
+                    className="absolute left-0 right-0 h-1 bg-[#D4AF37] shadow-lg shadow-[#D4AF37]/30 animate-bounce"
                     style={{ top: `${progress}%` }}
                   />
                 )}

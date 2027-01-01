@@ -192,7 +192,7 @@ export const RegexDataExtractorTool = () => {
                   onClick={handleCopy}
                   className="py-1 px-3 bg-[#111213] hover:bg-[#1E2022] text-[#A3A09B] hover:text-[#ECEBE9] rounded-lg text-xs font-bold border border-[#2A2D30] flex items-center gap-1.5 transition-colors"
                 >
-                  {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                   <span>Copy CSV</span>
                 </button>
                 <button
@@ -233,7 +233,7 @@ export const RegexDataExtractorTool = () => {
                       {groupHeaders.map((_, idx) => {
                         const cellVal = row[`group_${idx + 1}`];
                         return (
-                          <td key={idx} className="p-3 text-emerald-400 bg-emerald-500/5">
+                          <td key={idx} className="p-3 text-[#D4AF37] bg-[#D4AF37]/5">
                             {cellVal || <span className="text-[#72706C] italic">(empty)</span>}
                           </td>
                         );

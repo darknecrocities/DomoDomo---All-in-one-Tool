@@ -70,7 +70,7 @@ export const AIFlashcardMakerTool = () => {
     a.click();
   };
 
-  const diffColor = (d: string) => d === 'easy' ? 'text-green-400' : d === 'medium' ? 'text-amber-400' : 'text-red-400';
+  const diffColor = (d: string) => d === 'easy' ? 'text-[#D4AF37]' : d === 'medium' ? 'text-amber-400' : 'text-red-400';
   const knownCount = cards.filter(c => c.known).length;
 
   return (
@@ -148,7 +148,7 @@ export const AIFlashcardMakerTool = () => {
             </button>
             <div className="flex gap-2">
               <button onClick={() => toggleKnown(cards.indexOf(currentCard))}
-                className={`flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold transition-all border ${currentCard?.known ? 'bg-green-900/30 border-green-700 text-green-400' : 'bg-slate-800 border-slate-700 text-slate-400'}`}>
+                className={`flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold transition-all border ${currentCard?.known ? 'bg-[#D4AF37]/15 border-[#D4AF37]/40 text-[#D4AF37]' : 'bg-slate-800 border-slate-700 text-slate-400'}`}>
                 <Star size={12} fill={currentCard?.known ? 'currentColor' : 'none'} /> Known
               </button>
               <button onClick={shuffle}

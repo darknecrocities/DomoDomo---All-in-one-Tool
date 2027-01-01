@@ -139,7 +139,7 @@ export const ROCPRAnalyzerTool: React.FC = () => {
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#72706C]">Summary Specs</h3>
             <div className="p-3 bg-[#18191B] border border-[#2A2D30] rounded-xl flex justify-between items-center">
               <span className="text-xs text-[#A3A09B]">ROC AUC Score</span>
-              <span className="text-base font-bold text-[#10B981] font-mono">{curveData.rocauc.toFixed(3)}</span>
+              <span className="text-base font-bold text-[#D4AF37] font-mono">{curveData.rocauc.toFixed(3)}</span>
             </div>
           </div>
 
@@ -163,7 +163,7 @@ export const ROCPRAnalyzerTool: React.FC = () => {
           </div>
 
           <div className="space-y-2 pt-3 border-t border-[#2A2D30] text-xs font-mono">
-            <div className="flex justify-between"><span className="text-[#72706C]">True Positives (TP)</span><span className="text-[#10B981] font-bold">{activeMetrics.tp}</span></div>
+            <div className="flex justify-between"><span className="text-[#72706C]">True Positives (TP)</span><span className="text-[#D4AF37] font-bold">{activeMetrics.tp}</span></div>
             <div className="flex justify-between"><span className="text-[#72706C]">False Positives (FP)</span><span className="text-[#EF4444] font-bold">{activeMetrics.fp}</span></div>
             <div className="flex justify-between"><span className="text-[#72706C]">True Rate (TPR)</span><span className="text-[#ECEBE9]">{activeMetrics.tpr.toFixed(2)}</span></div>
             <div className="flex justify-between"><span className="text-[#72706C]">False Rate (FPR)</span><span className="text-[#ECEBE9]">{activeMetrics.fpr.toFixed(2)}</span></div>
@@ -189,7 +189,7 @@ export const ROCPRAnalyzerTool: React.FC = () => {
               {/* Curve path */}
               <polyline
                 fill="none"
-                stroke="#10B981"
+                stroke="#D4AF37"
                 strokeWidth="3"
                 points={`40,260 ${curveData.points.map((p) => `${40 + p.fpr * 340},${260 - p.tpr * 240}`).join(' ')}`}
               />

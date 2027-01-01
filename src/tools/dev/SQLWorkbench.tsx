@@ -670,7 +670,7 @@ export const SQLWorkbenchTool = () => {
                               fill="#4E8E5E"
                               stroke="#111213"
                               strokeWidth="1.5"
-                              className="cursor-pointer hover:r-6 hover:fill-emerald-400 transition-all"
+                              className="cursor-pointer hover:r-6 hover:fill-[#D4AF37] transition-all"
                             />
                             {/* Value label */}
                             <text

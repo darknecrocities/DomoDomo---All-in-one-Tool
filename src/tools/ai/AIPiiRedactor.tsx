@@ -96,7 +96,7 @@ Do not add any conversational filler, just return the redacted text. Format the 
         <button
           onClick={analyzeContent}
           disabled={isAnalyzing || !content.trim() || models.length === 0}
-          className="bg-emerald-600 hover:bg-emerald-500 text-white w-full py-3 font-bold text-sm flex items-center justify-center gap-2 rounded-xl transition-all shadow-lg shadow-emerald-500/20 disabled:opacity-50"
+          className="bg-white/10 hover:bg-white/20 border border-white/20 text-white w-full py-3 font-bold text-sm flex items-center justify-center gap-2 rounded-xl transition-all disabled:opacity-50"
         >
           {isAnalyzing ? (
             <>

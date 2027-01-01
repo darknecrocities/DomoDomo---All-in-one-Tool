@@ -306,7 +306,7 @@ word3: translation3`;
                   onClick={() => handleTextCopy(translatedText, setCopied)}
                   className="text-slate-400 hover:text-slate-200 p-1"
                 >
-                  {copied ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
+                  {copied ? <Check size={14} className="text-[#D4AF37]" /> : <Copy size={14} />}
                 </button>
               </div>
             </div>
@@ -338,7 +338,7 @@ word3: translation3`;
                 })}
                 className="text-slate-450 hover:text-slate-250 p-1 text-[10px] flex items-center gap-1"
               >
-                {copiedMulti[idx] ? <Check size={11} className="text-green-400" /> : <Copy size={11} />}
+                {copiedMulti[idx] ? <Check size={11} className="text-[#D4AF37]" /> : <Copy size={11} />}
                 <span>Copy</span>
               </button>
             </div>
@@ -372,7 +372,7 @@ word3: translation3`;
             <div className="grid grid-cols-2 gap-4 text-center mt-1">
               <div className="bg-slate-900/40 p-2 rounded border border-slate-850">
                 <div className="text-[9px] text-slate-500">FLUENCY CONFIDENCE</div>
-                <span className="text-sm font-bold text-green-400">96% Accuracy</span>
+                <span className="text-sm font-bold text-[#D4AF37]">96% Accuracy</span>
               </div>
               <div className="bg-slate-900/40 p-2 rounded border border-slate-850">
                 <div className="text-[9px] text-slate-500">CONTEXT MATCH</div>

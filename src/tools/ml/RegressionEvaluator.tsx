@@ -132,7 +132,7 @@ export const RegressionEvaluatorTool: React.FC = () => {
           <div className="grid grid-cols-2 gap-2">
             <div className="p-3 bg-[#18191B] border border-[#2A2D30] rounded-xl">
               <span className="text-[10px] text-[#72706C] block">R² Score</span>
-              <span className="text-base font-bold text-[#10B981] font-mono">{metrics.r2.toFixed(3)}</span>
+              <span className="text-base font-bold text-[#D4AF37] font-mono">{metrics.r2.toFixed(3)}</span>
             </div>
             <div className="p-3 bg-[#18191B] border border-[#2A2D30] rounded-xl">
               <span className="text-[10px] text-[#72706C] block">RMSE</span>

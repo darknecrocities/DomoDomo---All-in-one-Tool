@@ -27,7 +27,7 @@ export const ColorBlindnessSimulatorTool: React.FC = () => {
     '#D4AF37',
     '#EF4444',
     '#3B82F6',
-    '#10B981',
+    '#06B6D4',
     '#8B5CF6',
   ]);
   const [imageFile, setImageFile] = useState<File | null>(null);

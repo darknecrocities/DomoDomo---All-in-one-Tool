@@ -309,7 +309,7 @@ Format with clean markdown tables and code blocks.`;
             </div>
             <div className="bg-[#111213] p-3 rounded-xl border border-[#2A2D30]">
               <p className="text-[10px] text-[#A3A09B]">Payload Reduction</p>
-              <p className="text-base font-bold text-emerald-400 font-mono mt-1">~78% Saved</p>
+              <p className="text-base font-bold text-[#D4AF37] font-mono mt-1">~78% Saved</p>
             </div>
           </div>
         </div>

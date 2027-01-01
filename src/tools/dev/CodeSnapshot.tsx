@@ -63,8 +63,8 @@ const THEMES = [
 	},
 	{
 		id: "gradient-4",
-		name: "Emerald",
-		class: "bg-gradient-to-br from-emerald-400 to-cyan-400",
+		name: "Panda Gold",
+		class: "bg-gradient-to-br from-[#D4AF37] to-amber-500",
 	},
 	{ id: "solid-1", name: "Dark Slate", class: "bg-slate-800" },
 	{ id: "solid-2", name: "Pitch Black", class: "bg-black" },

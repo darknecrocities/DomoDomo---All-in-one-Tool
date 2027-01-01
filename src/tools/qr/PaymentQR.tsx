@@ -395,7 +395,7 @@ export const PaymentQRTool = () => {
                   standeeTheme === 'gold' ? 'bg-zinc-950 text-amber-500 border-amber-600' :
                   standeeTheme === 'neon' ? 'bg-purple-950/20 text-fuchsia-400 border-fuchsia-700/60' :
                   standeeTheme === 'light' ? 'bg-white text-slate-900 border-slate-200' :
-                  'bg-emerald-950/10 text-emerald-400 border-emerald-900/40'
+                  'bg-white/10 text-white border-white/20'
                 }`}
               >
                 <span className="text-[10px] font-black tracking-widest uppercase">SCAN TO PAY CHECKOUT</span>

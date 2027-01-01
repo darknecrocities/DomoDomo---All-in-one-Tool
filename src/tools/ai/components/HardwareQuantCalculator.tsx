@@ -305,7 +305,7 @@ export const HardwareQuantCalculator: React.FC<HardwareQuantCalculatorProps> = (
           <div className="bg-[#111213] border border-[#2A2D30] p-4 rounded-xl space-y-3 font-mono text-xs">
             <div className="flex items-center justify-between">
               <span className="text-[#A3A09B]">Total VRAM Required:</span>
-              <span className="text-emerald-400 font-extrabold text-sm">{totalVramGb} GB</span>
+              <span className="text-[#D4AF37] font-extrabold text-sm">{totalVramGb} GB</span>
             </div>
 
             <div className="flex items-center justify-between text-[#ECEBE9] pt-2 border-t border-[#2A2D30]">
@@ -315,7 +315,7 @@ export const HardwareQuantCalculator: React.FC<HardwareQuantCalculatorProps> = (
 
             <div className={`p-3 rounded-xl border text-xs font-sans flex items-center gap-2 mt-2 ${
               isCompatible
-                ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                ? 'bg-[#D4AF37]/10 text-[#D4AF37] border-[#D4AF37]/30'
                 : 'bg-rose-500/10 text-rose-400 border-rose-500/30'
             }`}>
               {isCompatible ? <CheckCircle2 size={16} className="shrink-0" /> : <AlertTriangle size={16} className="shrink-0" />}

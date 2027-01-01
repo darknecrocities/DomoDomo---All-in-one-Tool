@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus, Play, FileCode, DollarSign, Sparkles } from 'lucide-react';
+import { Plus, Play, FileCode, DollarSign, Sparkles, X } from 'lucide-react';
 import type { SkillDef } from '../data/premadeSkills';
 
 interface AgentConfig {
@@ -79,18 +79,18 @@ export const MultiIdeDashboard: React.FC<MultiIdeDashboardProps> = ({
       <div className="glass-card bg-[#18191B] p-5 border border-[#2A2D30]">
         <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
           <div className="space-y-1 w-full lg:max-w-xl">
-            <span className="text-[10px] bg-[#3C6B4D]/10 text-emerald-500 border border-[#3C6B4D]/20 px-2 py-0.5 rounded-full font-bold uppercase">Multi-Agent Pipeline</span>
+            <span className="text-[10px] bg-white/10 text-[#D4AF37] border border-white/20 px-2 py-0.5 rounded-full font-bold uppercase">Multi-Agent Pipeline</span>
             <h3 className="text-sm font-bold text-[#ECEBE9] mt-1">Multi-IDE Execution strategy</h3>
             <p className="text-xs text-[#A3A09B]">Collaborate sequential or parallel code builders with distinct sandboxed workspace terminals.</p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               {mcpConnected ? (
-                <div className="flex items-center gap-1.5 text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 rounded-full font-mono">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <div className="flex items-center gap-1.5 text-[10px] bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 px-2.5 py-0.5 rounded-full font-mono">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></span>
                   <span>Workspace Connected: Local MCP (Host filesystem auto-mounted)</span>
                 </div>
               ) : dirHandle ? (
-                <div className="flex items-center gap-1.5 text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 rounded-full font-mono">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <div className="flex items-center gap-1.5 text-[10px] bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 px-2.5 py-0.5 rounded-full font-mono">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></span>
                   <span>Workspace Mounted: {dirHandle.name}</span>
                 </div>
               ) : (
@@ -175,14 +175,14 @@ export const MultiIdeDashboard: React.FC<MultiIdeDashboardProps> = ({
           <div
             key={agent.id}
             className={`glass-card bg-[#18191B] p-4 flex flex-col justify-between border transition-all ${
-              agent.isExecuting ? 'border-emerald-500/40 shadow-emerald-500/5 shadow-lg scale-[1.01]' : 'border-[#2A2D30]'
+              agent.isExecuting ? 'border-[#D4AF37]/40 shadow-lg scale-[1.01]' : 'border-[#2A2D30]'
             }`}
           >
             {/* Agent Header (Inline Editable) */}
             <div className="flex justify-between items-start pb-2.5 border-b border-[#2A2D30] gap-2">
               <div className="space-y-1 w-full text-left">
                 <div className="flex items-center gap-1.5">
-                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${agent.isExecuting ? 'bg-emerald-500 animate-pulse' : 'bg-[#72706C]'}`} />
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${agent.isExecuting ? 'bg-[#D4AF37] animate-pulse' : 'bg-[#72706C]'}`} />
                   <input
                     type="text"
                     value={agent.name}
@@ -201,10 +201,10 @@ export const MultiIdeDashboard: React.FC<MultiIdeDashboardProps> = ({
               </div>
               <button
                 onClick={() => handleRemoveAgent(agent.id)}
-                className="text-[#72706C] hover:text-rose-500 text-[10px] shrink-0 p-1"
+                className="text-[#72706C] hover:text-rose-500 shrink-0 p-1"
                 title="Remove Agent"
               >
-                ✕
+                <X size={12} />
               </button>
             </div>
 
@@ -234,7 +234,7 @@ export const MultiIdeDashboard: React.FC<MultiIdeDashboardProps> = ({
                           handleUpdateAgent(agent.id, 'permissions', nextPerms);
                         }}
                         className={`px-1.5 py-0.5 rounded text-[8px] font-bold border transition-colors ${
-                          active ? 'bg-[#3C6B4D]/10 text-emerald-400 border-[#3C6B4D]/35' : 'bg-[#111213] text-[#72706C] border-[#2A2D30]'
+                          active ? 'bg-white/10 text-[#D4AF37] border-[#D4AF37]/40' : 'bg-[#111213] text-[#72706C] border-[#2A2D30]'
                         }`}
                         title={`Toggle ${p}`}
                       >
@@ -302,7 +302,7 @@ export const MultiIdeDashboard: React.FC<MultiIdeDashboardProps> = ({
               </div>
               <div>
                 <span className="block uppercase text-[8px] font-bold">Estimated Cost</span>
-                <span className="text-emerald-500 font-bold flex items-center"><DollarSign size={8} />{agent.estimatedCost.toFixed(5)}</span>
+                <span className="text-[#D4AF37] font-bold flex items-center"><DollarSign size={8} />{agent.estimatedCost.toFixed(5)}</span>
               </div>
               <div>
                 <span className="block uppercase text-[8px] font-bold">Tokens</span>
@@ -317,7 +317,7 @@ export const MultiIdeDashboard: React.FC<MultiIdeDashboardProps> = ({
         <div className="lg:col-span-4 glass-card bg-[#18191B] p-4 flex flex-col justify-between min-h-[300px]">
           <div className="pb-2 border-b border-[#2A2D30] flex justify-between items-center">
             <h4 className="text-xs font-bold text-[#ECEBE9]">Unified Memory</h4>
-            <span className="text-[8px] bg-[#3C6B4D]/10 text-emerald-400 px-1.5 py-0.5 rounded font-mono font-bold uppercase">Shared Team Context</span>
+            <span className="text-[8px] bg-white/10 text-[#D4AF37] px-1.5 py-0.5 rounded font-mono font-bold uppercase">Shared Team Context</span>
           </div>
           <div className="flex-1 flex flex-col gap-2 mt-3 text-left">
             <label className="text-[9px] uppercase font-bold text-[#72706C] block">Write facts/context to keep in memory:</label>
@@ -358,7 +358,7 @@ export const MultiIdeDashboard: React.FC<MultiIdeDashboardProps> = ({
                   key={art.id}
                   onClick={() => setActiveArtifact(art)}
                   className={`text-left p-2 rounded-lg border text-[11px] flex justify-between items-center ${
-                    activeArtifact?.id === art.id ? 'bg-[#3C6B4D]/10 border-[#3C6B4D] text-emerald-500 font-bold' : 'bg-[#111213] border-[#2A2D30] text-[#A3A09B]'
+                    activeArtifact?.id === art.id ? 'bg-white/10 border-[#D4AF37] text-[#D4AF37] font-bold' : 'bg-[#111213] border-[#2A2D30] text-[#A3A09B]'
                   }`}
                 >
                   <span className="truncate">{art.name}</span>

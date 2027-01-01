@@ -90,7 +90,7 @@ export const SQLFormatterTool = () => {
             
             <div className="flex flex-col gap-1.5 h-full">
               <label className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Formatted Output</label>
-              <pre className="w-full h-full bg-slate-950/40 border border-slate-850 rounded-2xl p-4 text-xs font-mono text-emerald-400 overflow-auto whitespace-pre-wrap select-all leading-relaxed">
+              <pre className="w-full h-full bg-slate-950/40 border border-slate-850 rounded-2xl p-4 text-xs font-mono text-white overflow-auto whitespace-pre-wrap select-all leading-relaxed">
                 <code>{formattedSql || 'Click Format to generate beautified output...'}</code>
               </pre>
             </div>

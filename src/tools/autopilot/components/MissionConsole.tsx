@@ -63,7 +63,7 @@ export const MissionConsole = ({ mission, permissionLevel, approvalRequest }: Pr
               mission.steps.map((step, idx) => (
                 <div key={step.id} className={`flex items-start gap-2 p-2.5 rounded-xl border border-transparent ${idx === mission.currentStepIndex ? 'bg-[#3C6B4D]/10 border-[#3C6B4D]/25' : ''}`}>
                   {idx < mission.currentStepIndex || step.status === 'completed' ? (
-                    <CheckCircle2 size={14} className="text-emerald-500 mt-0.5 shrink-0" />
+                    <CheckCircle2 size={14} className="text-[#D4AF37] mt-0.5 shrink-0" />
                   ) : step.status === 'failed' ? (
                     <XCircle size={14} className="text-red-500 mt-0.5 shrink-0" />
                   ) : idx === mission.currentStepIndex && mission.status === 'running' ? (
@@ -90,8 +90,8 @@ export const MissionConsole = ({ mission, permissionLevel, approvalRequest }: Pr
               color = 'text-red-400 font-semibold'; 
               icon = <XCircle size={11} className="text-red-400 mt-0.5 shrink-0" />; 
             } else if (log.type === 'success') { 
-              color = 'text-emerald-400 font-semibold'; 
-              icon = <CheckCircle2 size={11} className="text-emerald-400 mt-0.5 shrink-0" />; 
+              color = 'text-[#D4AF37] font-semibold'; 
+              icon = <CheckCircle2 size={11} className="text-[#D4AF37] mt-0.5 shrink-0" />; 
             } else if (log.type === 'reasoning') { 
               color = 'text-purple-300 italic'; 
               icon = <Loader2 size={11} className="text-purple-400 animate-spin mt-0.5 shrink-0" />; 

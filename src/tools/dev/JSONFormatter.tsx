@@ -83,7 +83,7 @@ export const JSONFormatterTool = () => {
             <textarea
               readOnly
               value={output}
-              className="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono h-80 text-emerald-400 resize-none w-full focus:outline-none"
+              className="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono h-80 text-white resize-none w-full focus:outline-none"
             />
           ) : (
             <div className="bg-slate-950 border border-slate-800 rounded-xl h-80 flex flex-col items-center justify-center text-slate-600 text-xs text-center p-4">

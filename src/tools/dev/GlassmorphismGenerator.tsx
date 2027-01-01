@@ -42,7 +42,7 @@ border-radius: 16px;`;
         <div className="glass-card p-6 flex flex-col items-center justify-center min-h-[350px] relative overflow-hidden bg-slate-950">
           {/* Colorful abstract blobs in background to make glassmorphism pop */}
           <div className="absolute top-1/4 left-1/4 w-32 h-32 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 blur-xl opacity-60 animate-bounce" style={{ animationDuration: '6s' }} />
-          <div className="absolute bottom-1/4 right-1/4 w-40 h-40 rounded-full bg-gradient-to-tr from-teal-400 to-emerald-600 blur-xl opacity-60 animate-pulse" style={{ animationDuration: '4s' }} />
+          <div className="absolute bottom-1/4 right-1/4 w-40 h-40 rounded-full bg-gradient-to-tr from-amber-300 to-[#D4AF37] blur-xl opacity-60 animate-pulse" style={{ animationDuration: '4s' }} />
           
           <div
             className="w-72 h-44 z-10 p-6 flex flex-col justify-between transition-all"
@@ -104,12 +104,12 @@ border-radius: 16px;`;
 
           <div className="flex flex-col gap-2 mt-2 border-t border-slate-800 pt-3">
             <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">CSS Spec Code</span>
-            <pre className="bg-slate-950 p-2.5 rounded-lg border border-slate-850 font-mono text-[9px] text-emerald-400 overflow-x-auto whitespace-pre-wrap select-all leading-relaxed">
+            <pre className="bg-slate-950 p-2.5 rounded-lg border border-slate-850 font-mono text-[9px] text-white overflow-x-auto whitespace-pre-wrap select-all leading-relaxed">
               <code>{cssOutput}</code>
             </pre>
             <button onClick={handleCopy} className="btn-primary w-full py-2.5 text-xs flex items-center justify-center gap-1.5 mt-1">
               {copied ? <Check size={14} /> : <Copy size={14} />}
-              <span>{copied ? 'Copied CSS ✓' : 'Copy Glass Styles'}</span>
+              <span>{copied ? 'Copied CSS' : 'Copy Glass Styles'}</span>
             </button>
           </div>
         </div>

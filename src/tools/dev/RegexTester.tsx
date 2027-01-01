@@ -225,7 +225,7 @@ export const RegexTesterTool = () => {
 
           {/* Match statistics summary */}
           <div className="grid grid-cols-2 gap-2 text-center text-[10px] font-mono">
-            <div className={`p-2.5 rounded-lg border font-bold ${isMatch ? 'bg-emerald-950/20 border-emerald-800/30 text-emerald-400' : 'bg-rose-950/20 border-rose-800/30 text-rose-450'}`}>
+            <div className={`p-2.5 rounded-lg border font-bold ${isMatch ? 'bg-[#D4AF37]/15 border-[#D4AF37]/30 text-[#D4AF37]' : 'bg-rose-950/20 border-rose-800/30 text-rose-450'}`}>
               STATUS: {isMatch ? 'MATCHES FOUND' : 'NO MATCHES'}
             </div>
             <div className="bg-slate-950/40 border border-slate-850 p-2.5 rounded-lg flex items-center justify-center font-bold text-slate-350">

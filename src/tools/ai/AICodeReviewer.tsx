@@ -79,12 +79,12 @@ export const AICodeReviewerTool = () => {
   };
 
   const modeConfig: { key: ReviewMode; label: string; icon: React.ReactNode; color: string }[] = [
-    { key: 'bugs', label: '🐛 Bugs', icon: <AlertTriangle size={12} />, color: 'bg-red-700 border-red-600' },
-    { key: 'security', label: '🔒 Security', icon: <Shield size={12} />, color: 'bg-orange-700 border-orange-600' },
-    { key: 'practices', label: '✅ Practices', icon: <CheckCircle size={12} />, color: 'bg-green-700 border-green-600' },
-    { key: 'performance', label: '⚡ Performance', icon: <Sparkles size={12} />, color: 'bg-yellow-700 border-yellow-600' },
-    { key: 'tests', label: '🧪 Tests', icon: <Code size={12} />, color: 'bg-blue-700 border-blue-600' },
-    { key: 'docs', label: '📄 Docs', icon: <Copy size={12} />, color: 'bg-purple-700 border-purple-600' },
+    { key: 'bugs', label: 'Bugs', icon: <AlertTriangle size={12} />, color: 'bg-red-700 border-red-600' },
+    { key: 'security', label: 'Security', icon: <Shield size={12} />, color: 'bg-orange-700 border-orange-600' },
+    { key: 'practices', label: 'Practices', icon: <CheckCircle size={12} />, color: 'bg-white/15 border-white/30' },
+    { key: 'performance', label: 'Performance', icon: <Sparkles size={12} />, color: 'bg-yellow-700 border-yellow-600' },
+    { key: 'tests', label: 'Tests', icon: <Code size={12} />, color: 'bg-blue-700 border-blue-600' },
+    { key: 'docs', label: 'Docs', icon: <Copy size={12} />, color: 'bg-purple-700 border-purple-600' },
   ];
 
   const completedModes = modeConfig.filter(m => results[m.key]);
@@ -102,10 +102,10 @@ export const AICodeReviewerTool = () => {
         {/* Input */}
         <div className="flex flex-col gap-3">
           <label className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
-            <Code size={13} className="text-emerald-400" /> Code to Review
+            <Code size={13} className="text-[#D4AF37]" /> Code to Review
           </label>
           <textarea value={code} onChange={e => setCode(e.target.value)}
-            className="w-full h-72 bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 font-mono focus:outline-none focus:border-emerald-500 resize-none leading-relaxed"
+            className="w-full h-72 bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 font-mono focus:outline-none focus:border-white/40 resize-none leading-relaxed"
             placeholder="Paste your code here..."
             spellCheck={false} />
 
@@ -113,7 +113,7 @@ export const AICodeReviewerTool = () => {
           {completedModes.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {modeConfig.map(m => (
-                <span key={m.key} className={`px-2 py-0.5 rounded-full text-[9px] font-bold border ${results[m.key] ? 'bg-emerald-900/40 border-emerald-700 text-emerald-400' : 'bg-slate-900 border-slate-700 text-slate-600'}`}>
+                <span key={m.key} className={`px-2 py-0.5 rounded-full text-[9px] font-bold border ${results[m.key] ? 'bg-[#D4AF37]/15 border-[#D4AF37]/40 text-[#D4AF37]' : 'bg-slate-900 border-slate-700 text-slate-600'}`}>
                   {results[m.key] ? '✓' : '○'} {m.key}
                 </span>
               ))}
@@ -122,7 +122,7 @@ export const AICodeReviewerTool = () => {
 
           <div className="flex gap-2">
             <button onClick={reviewAll} disabled={loading || !code.trim()}
-              className="flex-1 flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 disabled:opacity-50 text-white font-bold py-2.5 rounded-xl text-xs transition-all active:scale-95">
+              className="flex-1 flex items-center justify-center gap-2 bg-[#D4AF37] hover:bg-[#D4AF37]/90 disabled:opacity-50 text-[#0D0D0D] font-bold py-2.5 rounded-xl text-xs transition-all active:scale-95">
               {loading && runAll ? <><Loader2 size={13} className="animate-spin" /><span>{statusMsg}</span></> : <><Sparkles size={13} /><span>Review All (6)</span></>}
             </button>
             {(Object.keys(results).length > 0) && (
@@ -134,7 +134,7 @@ export const AICodeReviewerTool = () => {
           </div>
 
           <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={showAnnotations} onChange={e => setShowAnnotations(e.target.checked)} className="accent-emerald-500" />
+            <input type="checkbox" checked={showAnnotations} onChange={e => setShowAnnotations(e.target.checked)} className="accent-[#D4AF37]" />
             <span className="text-xs text-slate-400">Show line-by-line annotation view</span>
           </label>
         </div>
@@ -145,8 +145,8 @@ export const AICodeReviewerTool = () => {
           <div className="grid grid-cols-3 gap-1.5">
             {modeConfig.map(m => (
               <button key={m.key} onClick={() => { setActiveMode(m.key); if (!results[m.key]) reviewSingle(m.key); }}
-                className={`flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-[10px] font-bold transition-all border ${activeMode === m.key ? `${m.color} text-white` : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'} ${results[m.key] ? 'ring-1 ring-emerald-600/30' : ''}`}>
-                {m.icon} {m.label.split(' ')[1]}
+                className={`flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-[10px] font-bold transition-all border ${activeMode === m.key ? `${m.color} text-white` : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'} ${results[m.key] ? 'ring-1 ring-[#D4AF37]/40' : ''}`}>
+                {m.icon} {m.label}
                 {loading && !runAll && activeMode === m.key && <Loader2 size={10} className="animate-spin ml-auto" />}
               </button>
             ))}
@@ -155,7 +155,7 @@ export const AICodeReviewerTool = () => {
           <div className="flex-1 min-h-72 max-h-96 bg-slate-950/60 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 font-mono leading-relaxed whitespace-pre-wrap overflow-auto">
             {results[activeMode] || (
               <div className="h-full flex flex-col items-center justify-center gap-2 text-slate-600">
-                {loading && activeMode ? <Loader2 size={20} className="animate-spin text-emerald-500" /> : null}
+                {loading && activeMode ? <Loader2 size={20} className="animate-spin text-[#D4AF37]" /> : null}
                 <span>{loading && statusMsg ? statusMsg : 'Select a review type to analyze your code...'}</span>
               </div>
             )}
@@ -165,7 +165,7 @@ export const AICodeReviewerTool = () => {
             <div className="flex gap-2">
               <button onClick={() => handleTextCopy(results[activeMode]!, setCopied)}
                 className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all">
-                {copied ? <Check size={12} className="text-green-400" /> : <Copy size={12} />} Copy
+                {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />} Copy
               </button>
               <button onClick={() => reviewSingle(activeMode)} disabled={loading}
                 className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all disabled:opacity-50">

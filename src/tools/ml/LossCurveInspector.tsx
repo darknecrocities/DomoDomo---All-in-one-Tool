@@ -103,7 +103,7 @@ export const LossCurveInspectorTool: React.FC = () => {
           <h3 className="text-xs font-bold uppercase tracking-wider text-[#72706C]">Training Health</h3>
           <div className="p-4 bg-[#18191B] border border-[#2A2D30] rounded-xl space-y-2">
             <span className="text-xs text-[#72706C]">Recommended Early Stopping Epoch</span>
-            <span className="text-2xl font-extrabold text-[#10B981] font-mono block">Epoch {diagnostics.bestEpoch}</span>
+            <span className="text-2xl font-extrabold text-[#D4AF37] font-mono block">Epoch {diagnostics.bestEpoch}</span>
             <span className="text-[10px] text-[#A3A09B] block">Min Val Loss: {diagnostics.minValLoss.toFixed(4)}</span>
           </div>
 

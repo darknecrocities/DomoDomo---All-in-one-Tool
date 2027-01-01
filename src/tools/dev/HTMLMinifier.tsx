@@ -102,7 +102,7 @@ export const HTMLMinifierTool = () => {
             <textarea
               readOnly
               value={outputCode}
-              className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs font-mono h-80 text-emerald-400 resize-none w-full focus:outline-none"
+              className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs font-mono h-80 text-white resize-none w-full focus:outline-none"
             />
           ) : (
             <div className="bg-slate-950 border border-slate-800 rounded-xl h-80 flex flex-col items-center justify-center text-slate-650 text-xs">

@@ -387,7 +387,7 @@ Generate only the caption text. Do not write placeholders or explanations.`;
                   onClick={() => handleTextCopy(caption, () => setCopied(true))}
                   className="text-slate-400 hover:text-slate-200 p-1"
                 >
-                  {copied ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
+                  {copied ? <Check size={14} className="text-[#D4AF37]" /> : <Copy size={14} />}
                 </button>
               </div>
             </div>

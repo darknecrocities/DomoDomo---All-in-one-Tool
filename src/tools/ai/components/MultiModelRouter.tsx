@@ -190,7 +190,7 @@ export const MultiModelRouter: React.FC<MultiModelRouterProps> = ({
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {routingRules.map(rule => (
             <div key={rule.id} className="p-3 bg-[#111213] border border-[#2A2D30] rounded-xl space-y-1.5 font-mono text-xs">
-              <span className="text-emerald-400 font-bold block">{rule.intentCategory}</span>
+              <span className="text-[#D4AF37] font-bold block">{rule.intentCategory}</span>
               <p className="text-[10px] text-[#A3A09B]">Target: {rule.targetModel}</p>
               <div className="flex flex-wrap gap-1 pt-1">
                 {rule.keywords.map((k, i) => (
@@ -218,7 +218,7 @@ export const MultiModelRouter: React.FC<MultiModelRouterProps> = ({
         {routedResult && (
           <div className="lg:col-span-5 bg-[#18191B] border border-[#2A2D30] p-4 rounded-2xl space-y-3">
             <span className="text-xs font-extrabold text-[#ECEBE9] flex items-center gap-2 border-b border-[#2A2D30] pb-2">
-              <CheckCircle2 size={14} className="text-emerald-400" /> Optimal Model Routing Decision
+              <CheckCircle2 size={14} className="text-[#D4AF37]" /> Optimal Model Routing Decision
             </span>
             <div className="p-4 bg-[#111213] border border-[#2A2D30] rounded-xl space-y-2 font-mono text-xs">
               <div className="text-[#3C6B4D] font-bold">Selected Model: {routedResult.selectedModel}</div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MessageSquare, Loader2, Copy, Check, Download, Sparkles, Shield, Swords } from 'lucide-react';
+import { MessageSquare, Loader2, Copy, Check, Download, Sparkles, Shield, Swords, CheckCircle2, XCircle, Save } from 'lucide-react';
 import { aiService } from '../../utils/aiService';
 import { handleTextCopy } from '../../utils/sharedHelpers';
 import { LocalAIConfigPanel } from '../../components/LocalAIConfigPanel';
@@ -154,11 +154,11 @@ export const AIDebateAssistantTool = () => {
     : steelman;
 
   const modeConfig = [
-    { key: 'arguments', label: '⚔️ Arguments', icon: <Swords size={12} /> },
-    { key: 'rebuttal', label: '🛡️ Rebuttal', icon: <Shield size={12} /> },
-    { key: 'opening', label: '🎙️ Opening', icon: <MessageSquare size={12} /> },
-    { key: 'closing', label: '🏁 Closing', icon: <MessageSquare size={12} /> },
-    { key: 'steelman', label: '💪 Steelman', icon: <Sparkles size={12} /> },
+    { key: 'arguments', label: 'Arguments', icon: <Swords size={12} /> },
+    { key: 'rebuttal', label: 'Rebuttal', icon: <Shield size={12} /> },
+    { key: 'opening', label: 'Opening', icon: <MessageSquare size={12} /> },
+    { key: 'closing', label: 'Closing', icon: <MessageSquare size={12} /> },
+    { key: 'steelman', label: 'Steelman', icon: <Sparkles size={12} /> },
   ] as const;
 
   return (
@@ -184,14 +184,14 @@ export const AIDebateAssistantTool = () => {
         <div className="flex gap-2">
           {(['pro', 'con'] as const).map(s => (
             <button key={s} onClick={() => setSide(s)}
-              className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all border ${side === s ? (s === 'pro' ? 'bg-green-700 border-green-600 text-white' : 'bg-red-700 border-red-600 text-white') : 'bg-slate-900 border-slate-700 text-slate-400'}`}>
-              {s === 'pro' ? '✅ FOR' : '❌ AGAINST'}
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-bold transition-all border ${side === s ? (s === 'pro' ? 'bg-white/10 border-[#D4AF37] text-[#D4AF37]' : 'bg-red-700 border-red-600 text-white') : 'bg-slate-900 border-slate-700 text-slate-400'}`}>
+              {s === 'pro' ? <><CheckCircle2 size={12} /><span>FOR</span></> : <><XCircle size={12} /><span>AGAINST</span></>}
             </button>
           ))}
         </div>
         {strengthScore && (
           <div className="ml-auto flex gap-3 text-[11px]">
-            <span className="text-green-400 font-mono font-bold">PRO: {strengthScore.pro}%</span>
+            <span className="text-[#D4AF37] font-mono font-bold">PRO: {strengthScore.pro}%</span>
             <span className="text-red-400 font-mono font-bold">CON: {strengthScore.con}%</span>
           </div>
         )}
@@ -201,8 +201,9 @@ export const AIDebateAssistantTool = () => {
       <div className="flex gap-1.5 flex-wrap">
         {modeConfig.map(m => (
           <button key={m.key} onClick={() => setMode(m.key as DebateMode)}
-            className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${mode === m.key ? 'bg-rose-700 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'}`}>
-            {m.label}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${mode === m.key ? 'bg-rose-700 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'}`}>
+            {m.icon}
+            <span>{m.label}</span>
           </button>
         ))}
       </div>
@@ -215,13 +216,13 @@ export const AIDebateAssistantTool = () => {
 
       <button onClick={handleGenerate} disabled={loading}
         className="flex items-center justify-center gap-2 bg-rose-700 hover:bg-rose-600 disabled:opacity-50 text-white font-bold py-2.5 rounded-xl text-sm transition-all active:scale-95">
-        {loading ? <><Loader2 size={15} className="animate-spin" /><span>{statusMsg}</span></> : <><Swords size={15} /><span>Generate {modeConfig.find(m => m.key === mode)?.label.split(' ')[1]}</span></>}
+        {loading ? <><Loader2 size={15} className="animate-spin" /><span>{statusMsg}</span></> : <><Swords size={15} /><span>Generate {modeConfig.find(m => m.key === mode)?.label}</span></>}
       </button>
 
       {/* Output */}
       {mode === 'arguments' && (proArgs || conArgs) ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {[{ label: '✅ PRO', content: proArgs, color: 'border-green-800/40 bg-green-950/20' }, { label: '❌ CON', content: conArgs, color: 'border-red-800/40 bg-red-950/20' }].map(col => (
+          {[{ label: 'PRO', content: proArgs, color: 'border-[#D4AF37]/30 bg-white/5' }, { label: 'CON', content: conArgs, color: 'border-red-800/40 bg-red-950/20' }].map(col => (
             <div key={col.label} className={`border rounded-xl p-3 text-xs text-slate-300 leading-relaxed whitespace-pre-wrap max-h-72 overflow-y-auto ${col.color}`}>
               <div className="text-[10px] font-bold text-slate-400 mb-2 uppercase">{col.label}</div>
               {col.content}
@@ -238,13 +239,13 @@ export const AIDebateAssistantTool = () => {
         {currentOutput && (
           <button onClick={() => handleTextCopy(currentOutput, setCopied)}
             className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all">
-            {copied ? <Check size={12} className="text-green-400" /> : <Copy size={12} />} Copy
+            {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />} Copy
           </button>
         )}
         {(proArgs || conArgs) && (
           <>
             <button onClick={saveDebate} className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all">
-              💾 Save Session
+              <Save size={12} /> Save Session
             </button>
             <button onClick={exportBrief} className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all">
               <Download size={12} /> Export Brief

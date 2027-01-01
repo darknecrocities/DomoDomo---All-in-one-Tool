@@ -210,7 +210,7 @@ Format with clean markdown tables and actionable recommendations.`;
         </div>
         <div className="glass-card p-4 border-[#2A2D30] bg-[#18191B] rounded-2xl text-left">
           <p className="text-[10px] text-[#A3A09B]">Failed / Error Requests</p>
-          <p className={`text-xl font-bold font-mono mt-1 ${errorCount > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
+          <p className={`text-xl font-bold font-mono mt-1 ${errorCount > 0 ? 'text-rose-400' : 'text-[#D4AF37]'}`}>
             {errorCount} {errorCount > 0 ? 'Errors' : 'Clean'}
           </p>
         </div>
@@ -313,7 +313,7 @@ Format with clean markdown tables and actionable recommendations.`;
                           ? 'bg-purple-500/20 text-purple-400'
                           : entry.method === 'PUT'
                           ? 'bg-amber-500/20 text-amber-400'
-                          : 'bg-emerald-500/20 text-emerald-400'
+                          : 'bg-white/10 text-white'
                       }`}
                     >
                       {entry.method}
@@ -326,7 +326,7 @@ Format with clean markdown tables and actionable recommendations.`;
                   <div className="w-1/6 text-center">
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                        isError ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-400'
+                        isError ? 'bg-rose-500/20 text-rose-400' : 'bg-[#D4AF37]/15 text-[#D4AF37]'
                       }`}
                     >
                       {entry.status}

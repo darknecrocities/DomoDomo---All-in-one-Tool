@@ -288,7 +288,7 @@ export const Base64Tool = () => {
                     }}
                     className="btn-secondary w-full py-2.5 text-xs flex items-center justify-center gap-1.5"
                   >
-                    {copied ? <Check size={14} className="text-green-400" /> : null}
+                    {copied ? <Check size={14} className="text-[#D4AF37]" /> : null}
                     <span>{copied ? 'Copied URL!' : 'Copy Data URL'}</span>
                   </button>
                 )}

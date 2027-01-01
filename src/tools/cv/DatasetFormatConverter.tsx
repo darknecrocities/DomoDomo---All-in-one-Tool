@@ -121,7 +121,7 @@ export const DatasetFormatConverterTool: React.FC = () => {
           <textarea
             readOnly
             value={convertedText}
-            className="flex-1 bg-[#141517] border border-[#2A2D30] rounded-2xl p-4 font-mono text-xs text-[#10B981] focus:outline-none resize-none"
+            className="flex-1 bg-[#141517] border border-[#2A2D30] rounded-2xl p-4 font-mono text-xs text-white focus:outline-none resize-none"
             placeholder="Converted format will appear here..."
           />
         </div>

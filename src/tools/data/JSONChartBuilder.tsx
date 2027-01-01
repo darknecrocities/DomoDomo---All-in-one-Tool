@@ -16,7 +16,7 @@ export const JSONChartBuilderTool = () => {
   const [xAxisKey, setXAxisKey] = useState<string>('');
   const [yAxisKeys, setYAxisKeys] = useState<string[]>([]);
   const [chartType, setChartType] = useState<'bar' | 'line' | 'pie' | 'radar'>('bar');
-  const [colorPalette, setColorPalette] = useState<string>('emerald');
+  const [colorPalette, setColorPalette] = useState<string>('gold');
   const [showGrid, setShowGrid] = useState<boolean>(true);
   const [isSmooth, setIsSmooth] = useState<boolean>(true);
   const [chartTitle, setChartTitle] = useState<string>('Local Analytics Chart');
@@ -24,13 +24,13 @@ export const JSONChartBuilderTool = () => {
 
   // Palettes mapping
   const palettes: Record<string, string[]> = {
-    emerald: ['#10B981', '#34D399', '#6EE7B7', '#A7F3D0', '#D1FAE5'],
+    gold: ['#D4AF37', '#E5C158', '#F3D77E', '#FFFFFF', '#A3A09B'],
     blue: ['#3B82F6', '#60A5FA', '#93C5FD', '#BFDBFE', '#DBEAFE'],
     purple: ['#8B5CF6', '#A78BFA', '#C4B5FD', '#DDD6FE', '#EDE9FE'],
     sunset: ['#F59E0B', '#EF4444', '#EC4899', '#8B5CF6', '#3B82F6'],
   };
 
-  const activeColors = palettes[colorPalette] || palettes.emerald;
+  const activeColors = palettes[colorPalette] || palettes.gold;
 
   const handleParse = () => {
     try {
@@ -195,7 +195,7 @@ export const JSONChartBuilderTool = () => {
                   {availableKeys.map(k => {
                     const isChecked = yAxisKeys.includes(k);
                     return (
-                      <label key={k} className="flex items-center gap-1.5 text-xs text-[#ECEBE9] cursor-pointer hover:text-emerald-400 transition-colors">
+                      <label key={k} className="flex items-center gap-1.5 text-xs text-[#ECEBE9] cursor-pointer hover:text-[#D4AF37] transition-colors">
                         <input
                           type="checkbox"
                           checked={isChecked}
@@ -236,7 +236,7 @@ export const JSONChartBuilderTool = () => {
                     onChange={(e) => setColorPalette(e.target.value)}
                     className="bg-[#111213] border border-[#2A2D30] rounded-xl px-3 py-2 text-xs text-[#ECEBE9] focus:outline-none"
                   >
-                    <option value="emerald">Emerald Forest</option>
+                    <option value="gold">Panda Gold</option>
                     <option value="blue">Blue Lagoon</option>
                     <option value="purple">Vibrant Violet</option>
                     <option value="sunset">Tropical Sunset</option>
@@ -282,7 +282,7 @@ export const JSONChartBuilderTool = () => {
                   onClick={handleCopySvg}
                   className="py-1 px-3 bg-[#111213] hover:bg-[#1E2022] text-[#A3A09B] hover:text-[#ECEBE9] rounded-lg text-xs font-bold border border-[#2A2D30] flex items-center gap-1.5 transition-colors"
                 >
-                  {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                   <span>Copy SVG</span>
                 </button>
                 <button

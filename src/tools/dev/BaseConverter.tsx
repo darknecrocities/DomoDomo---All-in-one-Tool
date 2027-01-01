@@ -113,7 +113,7 @@ export const BaseConverterTool = () => {
                   className="btn-secondary self-start py-1 px-2.5 text-[10px] flex items-center gap-1.5 disabled:opacity-30"
                 >
                   {copiedText === res.label ? <Check size={12} className="text-teal-400" /> : <Copy size={12} />}
-                  <span>{copiedText === res.label ? 'Copied ✓' : 'Copy'}</span>
+                  <span>{copiedText === res.label ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
             ))}

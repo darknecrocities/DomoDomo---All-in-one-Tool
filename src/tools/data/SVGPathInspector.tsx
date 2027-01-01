@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useRef } from 'react';
-import { Sliders, Copy, Check, RefreshCw, PenTool } from 'lucide-react';
+import { Sliders, Copy, Check, RefreshCw, PenTool, Plus } from 'lucide-react';
 
 interface PathNode {
   id: string;
@@ -229,7 +229,7 @@ export const SVGPathInspectorTool = () => {
             {activeNode && (
               <div className="border-t border-[#2A2D30] pt-3.5 space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] text-emerald-450 font-bold uppercase">Node Config: {activeNodeId}</span>
+                  <span className="text-[10px] text-[#D4AF37] font-bold uppercase">Node Config: {activeNodeId}</span>
                   {nodes.length > 1 && (
                     <button
                       onClick={() => handleRemoveNode(activeNode.id)}
@@ -266,13 +266,17 @@ export const SVGPathInspectorTool = () => {
                     <label className="text-[10px] text-[#A3A09B] font-bold uppercase">Segment Type</label>
                     <button
                       onClick={() => handleToggleType(activeNode.id)}
-                      className={`py-1.5 px-3 rounded-xl border text-xs font-bold transition-all ${
+                      className={`py-1.5 px-3 rounded-xl border text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
                         activeNode.type === 'curve' 
-                          ? 'bg-[#3C6B4D]/10 border-[#3C6B4D] text-emerald-400 font-extrabold' 
+                          ? 'bg-[#D4AF37]/10 border-[#D4AF37]/40 text-[#D4AF37] font-extrabold' 
                           : 'bg-[#111213] border-[#2A2D30] text-[#A3A09B] hover:border-[#2A2D30]/80'
                       }`}
                     >
-                      {activeNode.type === 'curve' ? '✓ Quadratic Curve (Q)' : '+ Set as Curve'}
+                      {activeNode.type === 'curve' ? (
+                        <><Check size={12} aria-hidden="true" /><span>Quadratic Curve (Q)</span></>
+                      ) : (
+                        <><Plus size={12} aria-hidden="true" /><span>Set as Curve</span></>
+                      )}
                     </button>
                   </div>
                 )}
@@ -348,7 +352,7 @@ export const SVGPathInspectorTool = () => {
                   cx={n.x}
                   cy={n.y}
                   r={isActive ? '5.5' : '4.5'}
-                  fill={isActive ? '#10B981' : '#3C6B4D'}
+                  fill={isActive ? '#D4AF37' : '#3C6B4D'}
                   stroke="#111213"
                   strokeWidth="1.5"
                   className="cursor-move hover:scale-125 transition-transform"
@@ -367,7 +371,7 @@ export const SVGPathInspectorTool = () => {
               onClick={handleCopy}
               className="py-1 px-3 bg-[#111213] hover:bg-[#1E2022] text-[#A3A09B] hover:text-[#ECEBE9] rounded-lg text-xs font-bold border border-[#2A2D30] flex items-center gap-1.5 transition-colors"
             >
-              {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+              {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
               <span>Copy SVG</span>
             </button>
           </div>

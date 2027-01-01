@@ -171,7 +171,7 @@ export const ViewportTesterTool = () => {
             ].map((bp, idx) => (
               <div key={idx} className={`p-3 border rounded-xl flex flex-col gap-1 transition-all ${
                 bp.active 
-                  ? 'bg-emerald-950/15 border-emerald-900/60 text-emerald-400' 
+                  ? 'bg-[#D4AF37]/15 border-[#D4AF37]/40 text-[#D4AF37]' 
                   : 'bg-slate-950/40 border-slate-850 text-slate-600'
               }`}>
                 <span>{bp.name}</span>

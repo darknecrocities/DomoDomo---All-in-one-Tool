@@ -382,7 +382,7 @@ export const BulkQRTool = () => {
                 <span>{progress}%</span>
               </div>
               <div className="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-emerald-500 to-[#4E8E5E]" style={{ width: `${progress}%` }} />
+                <div className="h-full bg-[#D4AF37]" style={{ width: `${progress}%` }} />
               </div>
             </div>
           )}
@@ -409,7 +409,7 @@ export const BulkQRTool = () => {
               <div className="flex items-center gap-2">
                 <button
                   onClick={handlePrintLabels}
-                  className="text-slate-500 hover:text-emerald-400 transition-all"
+                  className="text-slate-500 hover:text-white transition-all"
                   title="Print Sticker Sheets"
                 >
                   <Table size={13} />
@@ -418,11 +418,11 @@ export const BulkQRTool = () => {
                 <button
                   onClick={handleZipDownload}
                   disabled={zipDownloading}
-                  className="text-slate-500 hover:text-emerald-400 transition-all flex items-center gap-1"
+                  className="text-slate-500 hover:text-white transition-all flex items-center gap-1"
                   title="Download ZIP"
                 >
                   {zipDownloading ? (
-                    <div className="w-3.5 h-3.5 border border-t-transparent border-emerald-400 rounded-full animate-spin" />
+                    <div className="w-3.5 h-3.5 border border-t-transparent border-[#D4AF37] rounded-full animate-spin" />
                   ) : (
                     <Download size={13} />
                   )}

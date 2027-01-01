@@ -65,7 +65,7 @@ export const LLMRAGEvaluatorTool: React.FC = () => {
     <div className="flex flex-col h-[calc(100vh-110px)] bg-[#111213] text-[#ECEBE9] rounded-2xl overflow-hidden border border-[#2A2D30]">
       <div className="flex items-center justify-between px-5 py-3.5 bg-[#18191B] border-b border-[#2A2D30]">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-[#10B981]/20 text-[#10B981] rounded-xl border border-[#10B981]/30">
+          <div className="p-2 bg-[#D4AF37]/15 text-[#D4AF37] rounded-xl border border-[#D4AF37]/30">
             <Bot size={20} />
           </div>
           <div>
@@ -99,7 +99,7 @@ export const LLMRAGEvaluatorTool: React.FC = () => {
               }`}
             >
               <span className="text-xs font-bold line-clamp-1 block">{s.query}</span>
-              <span className="text-[10px] font-mono text-[#10B981]">Faithfulness: {(s.faithfulness * 100).toFixed(0)}%</span>
+              <span className="text-[10px] font-mono text-[#D4AF37]">Faithfulness: {(s.faithfulness * 100).toFixed(0)}%</span>
             </button>
           ))}
         </div>
@@ -110,7 +110,7 @@ export const LLMRAGEvaluatorTool: React.FC = () => {
             <div className="grid grid-cols-3 gap-4">
               <div className="p-4 bg-[#141517] border border-[#2A2D30] rounded-2xl">
                 <span className="text-xs text-[#72706C] block">Faithfulness Score</span>
-                <span className="text-2xl font-extrabold text-[#10B981] font-mono">{(activeSample.faithfulness * 100).toFixed(1)}%</span>
+                <span className="text-2xl font-extrabold text-[#D4AF37] font-mono">{(activeSample.faithfulness * 100).toFixed(1)}%</span>
               </div>
               <div className="p-4 bg-[#141517] border border-[#2A2D30] rounded-2xl">
                 <span className="text-xs text-[#72706C] block">Answer Relevance</span>

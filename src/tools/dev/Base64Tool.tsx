@@ -112,10 +112,14 @@ export const Base64Tool = () => {
       <div className="flex gap-2">
         {(['text', 'file'] as const).map(m => (
           <button key={m} onClick={() => setMode(m)}
-            className={`flex-1 py-1.5 text-xs font-bold rounded-lg border capitalize transition-all ${
+            className={`flex-1 py-1.5 text-xs font-bold rounded-lg border capitalize transition-all flex items-center justify-center gap-1.5 ${
               mode === m ? 'border-teal-500 bg-teal-500/10 text-teal-400' : 'border-slate-800 bg-slate-900 text-slate-400'
             }`}>
-            {m === 'text' ? '📝 String Text Mode' : '📂 Binary File Mode'}
+            {m === 'text' ? (
+              <><FileText size={13} aria-hidden="true" /><span>String Text Mode</span></>
+            ) : (
+              <><FileUp size={13} aria-hidden="true" /><span>Binary File Mode</span></>
+            )}
           </button>
         ))}
       </div>
@@ -141,7 +145,7 @@ export const Base64Tool = () => {
                 <textarea
                   readOnly
                   value={outputText}
-                  className="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono h-60 text-emerald-400 resize-none w-full focus:outline-none"
+                  className="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono h-60 text-white resize-none w-full focus:outline-none"
                 />
               ) : (
                 <div className="bg-slate-950 border border-slate-800 rounded-xl h-60 flex flex-col items-center justify-center text-slate-600 text-xs text-center p-4">

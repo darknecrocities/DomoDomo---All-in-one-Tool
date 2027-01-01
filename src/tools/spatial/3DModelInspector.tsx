@@ -253,7 +253,7 @@ export const ModelInspector3DTool = () => {
             <button onClick={() => setZoom(z => Math.max(30, z - 15))} className="p-1.5 hover:bg-[#2A2D30] rounded text-slate-400 hover:text-white" title="Zoom Out">
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="text-[11px] font-mono font-semibold px-2 text-emerald-400">{zoom}%</span>
+            <span className="text-[11px] font-mono font-semibold px-2 text-white">{zoom}%</span>
             <button onClick={() => setZoom(z => Math.min(250, z + 15))} className="p-1.5 hover:bg-[#2A2D30] rounded text-slate-400 hover:text-white" title="Zoom In">
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
@@ -281,7 +281,7 @@ export const ModelInspector3DTool = () => {
             onClick={() => setIsRotating(!isRotating)}
             className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#18191B] border border-[#2A2D30] hover:text-white"
           >
-            {isRotating ? <Pause className="w-3.5 h-3.5 text-amber-400" /> : <Play className="w-3.5 h-3.5 text-emerald-400" />}
+            {isRotating ? <Pause className="w-3.5 h-3.5 text-amber-400" /> : <Play className="w-3.5 h-3.5 text-[#D4AF37]" />}
             {isRotating ? 'Pause Orbit' : 'Auto Rotate'}
           </button>
         </div>
@@ -290,7 +290,7 @@ export const ModelInspector3DTool = () => {
       {/* Right Control Sidebar */}
       <div className="lg:col-span-4 flex flex-col gap-6">
         <div className="glass-card p-6 flex flex-col gap-5 rounded-2xl border border-[#2A2D30]">
-          <h3 className="text-emerald-400 font-bold border-b border-[#2A2D30] pb-2 flex items-center gap-2 text-sm uppercase tracking-wider">
+          <h3 className="text-white font-bold border-b border-[#2A2D30] pb-2 flex items-center gap-2 text-sm uppercase tracking-wider">
             <Eye className="w-4 h-4" /> 3D Viewport Shader Controls
           </h3>
 
@@ -334,7 +334,7 @@ export const ModelInspector3DTool = () => {
             </div>
             <div className="flex flex-col gap-1.5">
               <span className="text-xs text-slate-400 font-semibold">Sun Angle</span>
-              <input type="range" min="-3" max="3" step="0.5" value={lightPos.x} onChange={e => setLightPos(p => ({ ...p, x: parseFloat(e.target.value) }))} className="w-full accent-emerald-500" />
+              <input type="range" min="-3" max="3" step="0.5" value={lightPos.x} onChange={e => setLightPos(p => ({ ...p, x: parseFloat(e.target.value) }))} className="w-full accent-[#D4AF37]" />
             </div>
           </div>
 

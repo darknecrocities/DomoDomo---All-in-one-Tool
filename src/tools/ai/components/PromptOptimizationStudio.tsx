@@ -179,7 +179,7 @@ export const PromptOptimizationStudio: React.FC<PromptOptimizationStudioProps> =
                       <span
                         className={`text-xs font-mono font-extrabold px-2 py-0.5 rounded-md ${
                           cand.score >= 90
-                            ? 'bg-emerald-500/20 text-emerald-400'
+                            ? 'bg-[#D4AF37]/15 text-[#D4AF37]'
                             : cand.score >= 75
                             ? 'bg-amber-500/20 text-amber-400'
                             : 'bg-zinc-500/20 text-zinc-400'

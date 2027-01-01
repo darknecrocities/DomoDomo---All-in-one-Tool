@@ -312,7 +312,7 @@ ${contextText}
               >
                 {copied ? (
                   <>
-                    <Check size={14} className="text-emerald-500" />
+                    <Check size={14} className="text-[#D4AF37]" />
                     <span>Copied!</span>
                   </>
                 ) : (

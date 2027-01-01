@@ -107,7 +107,7 @@ export const KeycodeFinderTool = () => {
                     <span className="text-slate-300 font-bold">{log.key}</span>
                   </div>
                   <div className="flex flex-col items-end gap-0.5">
-                    <span className="text-emerald-400 font-bold">Code: {log.keyCode}</span>
+                    <span className="text-[#D4AF37] font-bold">Code: {log.keyCode}</span>
                     <span className="text-[9px] text-slate-500">{log.time}</span>
                   </div>
                 </div>

@@ -347,7 +347,7 @@ Coffee Maker,Appliances,South,150,1`);
                   onClick={handleCopy}
                   className="py-1 px-3 bg-[#111213] hover:bg-[#1E2022] text-[#A3A09B] hover:text-[#ECEBE9] rounded-lg text-xs font-bold border border-[#2A2D30] flex items-center gap-1.5 transition-colors"
                 >
-                  {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                   <span>Copy CSV</span>
                 </button>
                 <button
@@ -390,7 +390,7 @@ Coffee Maker,Appliances,South,150,1`);
                           </td>
                         );
                       })}
-                      <td className="p-3 font-mono font-bold text-emerald-450 bg-[#3C6B4D]/5">
+                      <td className="p-3 font-mono font-bold text-white bg-white/5">
                         {pivotTableData.rowTotals[rVal].toLocaleString(undefined, { maximumFractionDigits: 2 })}
                       </td>
                     </tr>
@@ -399,11 +399,11 @@ Coffee Maker,Appliances,South,150,1`);
                   <tr className="bg-[#18191B]/80 font-bold border-t border-[#2A2D30]">
                     <td className="p-3 text-[#A3A09B]">Grand Total</td>
                     {pivotTableData.uniqueCols.map(cVal => (
-                      <td key={cVal} className="p-3 font-mono text-emerald-450">
+                      <td key={cVal} className="p-3 font-mono text-white">
                         {pivotTableData.grandTotals[cVal].toLocaleString(undefined, { maximumFractionDigits: 2 })}
                       </td>
                     ))}
-                    <td className="p-3 font-mono text-emerald-400 bg-[#3C6B4D]/10">
+                    <td className="p-3 font-mono text-[#D4AF37] bg-white/10">
                       {pivotTableData.finalGrandTotal.toLocaleString(undefined, { maximumFractionDigits: 2 })}
                     </td>
                   </tr>

@@ -74,7 +74,7 @@ export const ModelQuantizationBenchmark: React.FC<ModelQuantizationBenchmarkProp
             <div className="space-y-2 pt-2 border-t border-[#2A2D30]">
               <div className="flex justify-between text-xs">
                 <span className="text-[#72706C]">Speed:</span>
-                <span className="font-mono font-bold text-emerald-400">{item.tokensPerSec} tok/s</span>
+                <span className="font-mono font-bold text-[#D4AF37]">{item.tokensPerSec} tok/s</span>
               </div>
               <div className="flex justify-between text-xs">
                 <span className="text-[#72706C]">TTFT Latency:</span>

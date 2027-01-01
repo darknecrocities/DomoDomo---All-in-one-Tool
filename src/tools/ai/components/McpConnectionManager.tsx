@@ -96,7 +96,7 @@ export const McpConnectionManager: React.FC<McpConnectionManagerProps> = ({
               <span>MCP Server Config</span>
             </h3>
             <span className={`text-[9px] px-2 py-0.5 rounded-full font-bold uppercase ${
-              mcpConnected ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+              mcpConnected ? 'bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30' : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
             }`}>
               {mcpConnected ? 'Connected' : 'Offline'}
             </span>
@@ -138,7 +138,7 @@ export const McpConnectionManager: React.FC<McpConnectionManagerProps> = ({
             ) : (
               mcpTools.map((tool) => (
                 <div key={tool.name} className="bg-[#111213] border border-[#2A2D30] p-2.5 rounded-lg space-y-1">
-                  <span className="text-[11px] font-mono font-bold text-emerald-400">{tool.name}</span>
+                  <span className="text-[11px] font-mono font-bold text-[#D4AF37]">{tool.name}</span>
                   <p className="text-[9px] text-[#A3A09B] leading-relaxed">{tool.description}</p>
                 </div>
               ))

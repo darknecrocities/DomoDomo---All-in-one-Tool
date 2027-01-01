@@ -340,7 +340,7 @@ export const AISemanticSearchTool = () => {
                     <div className="flex gap-2 items-center">
                       <span className="text-[8px] bg-slate-950 text-slate-500 px-1.5 py-0.5 rounded font-mono uppercase tracking-wider">{r.tag}</span>
                       <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
-                        r.score > 0.65 ? 'bg-green-950/60 text-green-400 border border-green-900/30' :
+                        r.score > 0.65 ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30' :
                         r.score > 0.4 ? 'bg-yellow-950/60 text-yellow-400 border border-yellow-900/30' :
                         'bg-slate-850 text-slate-450'
                       }`}>

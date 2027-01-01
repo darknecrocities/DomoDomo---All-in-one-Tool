@@ -165,13 +165,13 @@ export const MarkdownTableGeneratorTool = () => {
       <div className="lg:col-span-4 flex flex-col gap-6">
         <div className="glass-card p-6 flex flex-col gap-4">
           <h3 className="text-sm font-bold text-slate-350 uppercase tracking-wider border-b border-slate-800 pb-3">Markdown Code</h3>
-          <pre className="w-full h-[250px] bg-slate-950/40 border border-slate-850 rounded-2xl p-4 text-xs font-mono text-emerald-400 overflow-auto whitespace-pre-wrap select-all leading-relaxed">
+          <pre className="w-full h-[250px] bg-slate-950/40 border border-slate-850 rounded-2xl p-4 text-xs font-mono text-white overflow-auto whitespace-pre-wrap select-all leading-relaxed">
             <code>{output}</code>
           </pre>
           <div className="flex gap-2 mt-2">
             <button onClick={handleCopy} className="btn-primary py-2 px-4 text-xs flex-1 flex items-center justify-center gap-1.5">
               {copied ? <Check size={14} /> : <Copy size={14} />}
-              <span>{copied ? 'Copied ✓' : 'Copy Table'}</span>
+              <span>{copied ? 'Copied' : 'Copy Table'}</span>
             </button>
             <button onClick={() => triggerTextDownload(output, 'table.md')} className="btn-secondary py-2 px-3 text-xs" title="Download file"><Download size={14} /></button>
           </div>

@@ -354,7 +354,7 @@ Provide ONLY valid JSON. Do not write markdown tags or preambles.`;
         {/* Text metrics & Confidence Rating */}
         {ocrConfidence !== null && (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-900/40 p-3 rounded-lg border border-slate-850 text-xs text-slate-400">
-            <div className="flex justify-between sm:flex-col"><span className="text-[10px] uppercase font-bold text-slate-500">Confidence</span> <span className={`font-bold ${ocrConfidence > 80 ? 'text-green-400' : ocrConfidence > 50 ? 'text-amber-400' : 'text-red-400'}`}>{ocrConfidence}%</span></div>
+            <div className="flex justify-between sm:flex-col"><span className="text-[10px] uppercase font-bold text-slate-500">Confidence</span> <span className={`font-bold ${ocrConfidence > 80 ? 'text-[#D4AF37]' : ocrConfidence > 50 ? 'text-amber-400' : 'text-red-400'}`}>{ocrConfidence}%</span></div>
             {metrics && (
               <>
                 <div className="flex justify-between sm:flex-col"><span className="text-[10px] uppercase font-bold text-slate-500">Words count</span> <span className="text-slate-200 font-semibold">{metrics.words}</span></div>
@@ -390,7 +390,7 @@ Provide ONLY valid JSON. Do not write markdown tags or preambles.`;
                     onClick={() => handleTextCopy(extractedText, setCopiedRaw)}
                     className="text-slate-400 hover:text-slate-200 p-1 flex items-center gap-1 text-[10px]"
                   >
-                    {copiedRaw ? <Check size={12} className="text-green-400" /> : <Copy size={12} />}
+                    {copiedRaw ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                     <span>Copy</span>
                   </button>
                   <button
@@ -440,7 +440,7 @@ Provide ONLY valid JSON. Do not write markdown tags or preambles.`;
                     onClick={() => handleTextCopy(refinedText, setCopiedRefined)}
                     className="text-slate-400 hover:text-slate-200 p-1 flex items-center gap-1 text-[10px]"
                   >
-                    {copiedRefined ? <Check size={12} className="text-green-400" /> : <Copy size={12} />}
+                    {copiedRefined ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                     <span>Copy Cleaned</span>
                   </button>
                 </div>

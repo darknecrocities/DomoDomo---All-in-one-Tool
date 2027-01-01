@@ -6,7 +6,7 @@ import { parseMarkdown } from '../../utils/markdownParser';
 const MESH_PRESETS = [
   { name: 'Cyberpunk', c1: '#FF0055', c2: '#05050A', c3: '#00F0FF', c4: '#7000FF' },
   { name: 'Sunset Glow', c1: '#FF5E36', c2: '#111213', c3: '#FFAE33', c4: '#E60067' },
-  { name: 'Emerald Forest', c1: '#3C6B4D', c2: '#0B140E', c3: '#10B981', c4: '#064E3B' },
+  { name: 'Obsidian Gold', c1: '#D4AF37', c2: '#0D0D0D', c3: '#A3A09B', c4: '#2A2D30' },
   { name: 'Glassmorphism', c1: '#6366F1', c2: '#0F172A', c3: '#EC4899', c4: '#8B5CF6' },
   { name: 'Aurora Borealis', c1: '#00FF87', c2: '#010A15', c3: '#60EFFF', c4: '#0061FF' },
   { name: 'Deep Space', c1: '#1E1B4B', c2: '#030712', c3: '#312E81', c4: '#4C1D95' },

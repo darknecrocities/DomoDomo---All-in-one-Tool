@@ -262,7 +262,7 @@ export const PDFToImageTool = () => {
 
                           <div className="flex items-center justify-between">
                             <span className="font-semibold text-slate-350 truncate max-w-[150px]">{img.name}</span>
-                            <span className="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            <span className="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-white/10 text-[#D4AF37] border border-white/20">
                               {img.type}
                             </span>
                           </div>

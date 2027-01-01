@@ -99,12 +99,12 @@ export const BoxShadowGeneratorTool = () => {
 
           <div className="flex flex-col gap-2 mt-2 border-t border-slate-800 pt-3">
             <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">CSS Code Output</span>
-            <pre className="bg-slate-950 p-2.5 rounded-lg border border-slate-850 font-mono text-[10px] text-emerald-400 overflow-x-auto whitespace-pre-wrap select-all leading-normal">
+            <pre className="bg-slate-950 p-2.5 rounded-lg border border-slate-850 font-mono text-[10px] text-white overflow-x-auto whitespace-pre-wrap select-all leading-normal">
               <code>{`box-shadow: ${boxShadowCss};`}</code>
             </pre>
             <button onClick={handleCopy} className="btn-primary w-full py-2.5 text-xs flex items-center justify-center gap-1.5 mt-1">
               {copied ? <Check size={14} /> : <Copy size={14} />}
-              <span>{copied ? 'Copied ✓' : 'Copy CSS Box Shadow'}</span>
+              <span>{copied ? 'Copied' : 'Copy CSS Box Shadow'}</span>
             </button>
           </div>
         </div>

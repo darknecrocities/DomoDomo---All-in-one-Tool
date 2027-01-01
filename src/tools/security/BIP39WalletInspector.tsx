@@ -256,7 +256,7 @@ Format cleanly with markdown tables and bullet points.`;
           <div>
             <div className="flex items-center justify-between mb-4">
               <h4 className="text-sm font-semibold text-[#ECEBE9]">Derivation Spec & Verification</h4>
-              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${isValidCount ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}`}>
+              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${isValidCount ? 'bg-[#D4AF37]/20 text-[#D4AF37]' : 'bg-rose-500/20 text-rose-400'}`}>
                 {isValidCount ? `Valid (${wordCount} Words)` : `Invalid (${wordCount} Words)`}
               </span>
             </div>
@@ -283,7 +283,7 @@ Format cleanly with markdown tables and bullet points.`;
               </div>
               <div className="bg-[#111213] p-3 rounded-xl border border-[#2A2D30]">
                 <p className="text-[10px] text-[#A3A09B]">Storage Spec</p>
-                <p className="text-sm font-bold text-emerald-400 font-mono mt-1">BIP-39 / BIP-44</p>
+                <p className="text-sm font-bold text-[#D4AF37] font-mono mt-1">BIP-39 / BIP-44</p>
               </div>
             </div>
           </div>

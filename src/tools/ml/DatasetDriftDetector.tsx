@@ -81,12 +81,12 @@ export const DatasetDriftDetectorTool: React.FC = () => {
 
       <div className="flex-1 p-6 overflow-auto space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 bg-[#141517] border border-[#10B981]/30 rounded-2xl flex items-center justify-between">
+          <div className="p-4 bg-[#141517] border border-[#D4AF37]/30 rounded-2xl flex items-center justify-between">
             <div>
               <span className="text-xs text-[#72706C] block">Normal Features</span>
-              <span className="text-2xl font-extrabold text-[#10B981] font-mono">{summary.normal}</span>
+              <span className="text-2xl font-extrabold text-[#D4AF37] font-mono">{summary.normal}</span>
             </div>
-            <CheckCircle size={24} className="text-[#10B981]" />
+            <CheckCircle size={24} className="text-[#D4AF37]" />
           </div>
           <div className="p-4 bg-[#141517] border border-[#F59E0B]/30 rounded-2xl flex items-center justify-between">
             <div>
@@ -122,7 +122,7 @@ export const DatasetDriftDetectorTool: React.FC = () => {
                   <td className="p-4 text-[#A3A09B]">{d.ksStat.toFixed(3)}</td>
                   <td className="p-4">
                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold border ${
-                      d.status === 'Normal' ? 'bg-[#10B981]/15 text-[#10B981] border-[#10B981]/30' :
+                      d.status === 'Normal' ? 'bg-[#D4AF37]/15 text-[#D4AF37] border-[#D4AF37]/30' :
                       d.status === 'Moderate' ? 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/30' :
                       'bg-[#EF4444]/15 text-[#EF4444] border-[#EF4444]/30 animate-pulse'
                     }`}>

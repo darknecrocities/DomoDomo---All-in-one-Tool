@@ -57,7 +57,7 @@ export const FeatureImportanceExplainerTool: React.FC = () => {
     <div className="flex flex-col h-[calc(100vh-110px)] bg-[#111213] text-[#ECEBE9] rounded-2xl overflow-hidden border border-[#2A2D30]">
       <div className="flex items-center justify-between px-5 py-3.5 bg-[#18191B] border-b border-[#2A2D30]">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-[#10B981]/20 text-[#10B981] rounded-xl border border-[#10B981]/30">
+          <div className="p-2 bg-[#D4AF37]/15 text-[#D4AF37] rounded-xl border border-[#D4AF37]/30">
             <Cpu size={20} />
           </div>
           <div>
@@ -81,7 +81,7 @@ export const FeatureImportanceExplainerTool: React.FC = () => {
       <div className="flex-1 p-6 overflow-auto space-y-6">
         <div className="bg-[#141517] border border-[#2A2D30] rounded-2xl p-6 shadow-2xl space-y-4 max-w-2xl mx-auto">
           <h3 className="text-sm font-bold text-[#ECEBE9] flex items-center gap-2">
-            <BarChart size={16} className="text-[#10B981]" />
+            <BarChart size={16} className="text-[#D4AF37]" />
             <span>Global Feature Importance Breakdown</span>
           </h3>
 
@@ -90,11 +90,11 @@ export const FeatureImportanceExplainerTool: React.FC = () => {
               <div key={f.name} className="space-y-1">
                 <div className="flex justify-between text-xs font-mono">
                   <span className="font-bold text-[#ECEBE9]">{f.name}</span>
-                  <span className="text-[#10B981]">{(f.importance * 100).toFixed(1)}%</span>
+                  <span className="text-[#D4AF37]">{(f.importance * 100).toFixed(1)}%</span>
                 </div>
                 <div className="w-full h-3 bg-[#18191B] border border-[#2A2D30] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#3C6B4D] to-[#10B981] rounded-full transition-all duration-300"
+                    className="h-full bg-gradient-to-r from-[#D4AF37]/70 to-[#D4AF37] rounded-full transition-all duration-300"
                     style={{ width: `${Math.min(100, f.importance * 100)}%` }}
                   />
                 </div>

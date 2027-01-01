@@ -274,7 +274,7 @@ Write only the descriptive prompt. Do not output tags like 'Prompt:' or preamble
                 onClick={() => handleTextCopy(enhanced, setCopiedEnhanced)}
                 className="text-slate-400 hover:text-slate-200 p-1 flex items-center gap-1 text-[10px]"
               >
-                {copiedEnhanced ? <Check size={12} className="text-green-400" /> : <Copy size={12} />}
+                {copiedEnhanced ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                 <span>Copy Prompt</span>
               </button>
             </div>
@@ -291,7 +291,7 @@ Write only the descriptive prompt. Do not output tags like 'Prompt:' or preamble
                     onClick={() => handleTextCopy(negativePrompt, setCopiedNegative)}
                     className="text-slate-450 hover:text-slate-255 p-1 flex items-center gap-1 text-[9px]"
                   >
-                    {copiedNegative ? <Check size={11} className="text-green-400" /> : <Copy size={11} />}
+                    {copiedNegative ? <Check size={11} className="text-[#D4AF37]" /> : <Copy size={11} />}
                     <span>Copy Negative</span>
                   </button>
                 </div>

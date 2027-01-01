@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChefHat, Loader2, Copy, Check, Download, Sparkles, ShoppingCart, Plus, X } from 'lucide-react';
+import { ChefHat, Loader2, Copy, Check, Download, Sparkles, ShoppingCart, Plus, X, Save, BookOpen } from 'lucide-react';
 import { aiService } from '../../utils/aiService';
 import { handleTextCopy } from '../../utils/sharedHelpers';
 import { LocalAIConfigPanel } from '../../components/LocalAIConfigPanel';
@@ -141,8 +141,6 @@ export const AIRecipeGeneratorTool = () => {
 
   const tabContent = { recipe: generatedRecipe, nutrition, shopping: shoppingList, variants };
 
-  const cuisineEmoji: Record<Cuisine, string> = { any: '🌍', italian: '🍝', asian: '🍜', mexican: '🌮', mediterranean: '🫒', indian: '🍛', american: '🍔', french: '🥐' };
-
   return (
     <div className="flex flex-col gap-5 max-w-3xl mx-auto">
       <LocalAIConfigPanel
@@ -181,8 +179,8 @@ export const AIRecipeGeneratorTool = () => {
             <div className="grid grid-cols-4 gap-1">
               {(['any', 'italian', 'asian', 'mexican', 'mediterranean', 'indian', 'american', 'french'] as Cuisine[]).map(c => (
                 <button key={c} onClick={() => setCuisine(c)}
-                  className={`py-2 rounded-lg text-[10px] font-semibold text-center transition-all border ${cuisine === c ? 'bg-orange-700 border-orange-600 text-white' : 'bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-600'}`}>
-                  {cuisineEmoji[c]} {c}
+                  className={`py-2 rounded-lg text-[10px] font-semibold text-center capitalize transition-all border ${cuisine === c ? 'bg-orange-700 border-orange-600 text-white' : 'bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-600'}`}>
+                  {c}
                 </button>
               ))}
             </div>
@@ -227,7 +225,9 @@ export const AIRecipeGeneratorTool = () => {
                 </button>
               </div>
               <div className="flex gap-1.5">
-                <button onClick={saveRecipe} className="flex-1 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-[10px] font-bold transition-all">💾 Save</button>
+                <button onClick={saveRecipe} className="flex-1 flex items-center justify-center gap-1 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-[10px] font-bold transition-all">
+                  <Save size={11} /> Save
+                </button>
                 <button onClick={exportRecipe} className="flex-1 flex items-center justify-center gap-1 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-[10px] font-bold transition-all">
                   <Download size={11} /> Export
                 </button>
@@ -253,15 +253,15 @@ export const AIRecipeGeneratorTool = () => {
               </div>
               <button onClick={() => handleTextCopy(tabContent[activeTab], setCopied)}
                 className="flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all">
-                {copied ? <Check size={12} className="text-green-400" /> : <Copy size={12} />} Copy
+                {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />} Copy
               </button>
             </>
           )}
 
           {savedRecipes.length > 0 && (
             <div className="flex flex-col gap-1.5">
-              <button onClick={() => setShowSaved(!showSaved)} className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider text-left hover:text-slate-400">
-                📚 Saved Recipes ({savedRecipes.length})
+              <button onClick={() => setShowSaved(!showSaved)} className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-500 uppercase tracking-wider text-left hover:text-slate-400">
+                <BookOpen size={11} /> Saved Recipes ({savedRecipes.length})
               </button>
               {showSaved && savedRecipes.map((r, i) => (
                 <button key={i} onClick={() => { setGeneratedRecipe(r.recipe); setRecipeName(r.name); setActiveTab('recipe'); }}

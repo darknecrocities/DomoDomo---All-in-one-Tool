@@ -200,8 +200,8 @@ export const AutoPilotWorkspace = () => {
 
           <div className="flex items-center gap-2 bg-slate-950/60 border border-slate-900 p-2.5 rounded-xl">
             <span className={`relative flex h-2 w-2`}>
-              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${mcpOnline ? 'bg-green-400' : 'bg-red-400'} opacity-75`}></span>
-              <span className={`relative inline-flex rounded-full h-2 w-2 ${mcpOnline ? 'bg-green-500' : 'bg-red-500'}`}></span>
+              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${mcpOnline ? 'bg-[#D4AF37]' : 'bg-red-400'} opacity-75`}></span>
+              <span className={`relative inline-flex rounded-full h-2 w-2 ${mcpOnline ? 'bg-[#D4AF37]' : 'bg-red-500'}`}></span>
             </span>
             <span className="text-[11px] font-bold text-slate-300">
               {mcpOnline ? 'Local Server Connected (3001)' : 'Offline / Simulated Mode'}
@@ -279,7 +279,7 @@ export const AutoPilotWorkspace = () => {
         {/* Security & Guardrails Panel */}
         <div className="glass-card p-4 flex flex-col gap-2">
           <h3 className="font-bold text-slate-300 text-xs uppercase tracking-wider flex items-center gap-1.5">
-            <ShieldCheck size={14} className="text-emerald-500" /> Security Guardrails
+            <ShieldCheck size={14} className="text-[#D4AF37]" /> Security Guardrails
           </h3>
           <div className="flex flex-col gap-1.5 text-[10px] text-slate-400">
             <div className="flex justify-between border-b border-slate-900 pb-1">

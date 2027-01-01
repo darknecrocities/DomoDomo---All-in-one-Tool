@@ -3,7 +3,7 @@ import {
   Play, Download, Wand2, FileText,
   Cpu, Lock, X, Check, ChevronDown, ChevronUp,
   Settings, Loader2, Terminal,
-  Archive, Code
+  Archive, Code, Zap, Wrench, Cpu as CpuIcon, Sparkles, Plug, Target
 } from 'lucide-react';
 import { triggerBlobDownload } from '../../../utils/sharedHelpers';
 
@@ -40,7 +40,7 @@ interface Props {
 
 const METHODS: Record<FineTuneMethod, {
   label: string;
-  icon: string;
+  icon: React.ReactNode;
   desc: string;
   pros: string[];
   cons: string[];
@@ -49,7 +49,7 @@ const METHODS: Record<FineTuneMethod, {
 }> = {
   qlora: {
     label: 'QLoRA (4-bit)',
-    icon: '⚡',
+    icon: <Zap size={14} className="text-[#D4AF37]" />,
     desc: 'Quantized Low-Rank Adaptation. Trains in 4-bit precision for minimal VRAM usage with near-full accuracy.',
     pros: ['Lowest VRAM usage', '2.5x faster than full fine-tune', 'Compatible with consumer GPUs'],
     cons: ['Slight accuracy loss from quantization', 'Limited to supported quantization formats'],
@@ -58,7 +58,7 @@ const METHODS: Record<FineTuneMethod, {
   },
   lora: {
     label: 'LoRA (Full Precision)',
-    icon: '🔧',
+    icon: <Wrench size={14} className="text-[#D4AF37]" />,
     desc: 'Standard Low-Rank Adaptation without quantization. Higher quality adapters at the cost of more memory.',
     pros: ['Higher adapter quality', 'More stable training', 'Easy to merge with base model'],
     cons: ['More VRAM than QLoRA', 'Slightly slower training'],
@@ -67,7 +67,7 @@ const METHODS: Record<FineTuneMethod, {
   },
   full: {
     label: 'Full Fine-Tune',
-    icon: '🏋️',
+    icon: <CpuIcon size={14} className="text-[#D4AF37]" />,
     desc: 'Updates all model weights. Maximum quality but requires significant compute resources.',
     pros: ['Highest possible quality', 'Full weight updates', 'No adapter overhead at inference'],
     cons: ['Very high VRAM requirement', 'Slowest training', 'Risk of catastrophic forgetting'],
@@ -76,7 +76,7 @@ const METHODS: Record<FineTuneMethod, {
   },
   prefix: {
     label: 'Prefix Tuning',
-    icon: '🔮',
+    icon: <Sparkles size={14} className="text-[#D4AF37]" />,
     desc: 'Prepends tunable virtual tokens to the input. Extremely parameter-efficient.',
     pros: ['Smallest trainable parameter count', 'Very fast training', 'Minimal storage per task'],
     cons: ['May underperform on complex tasks', 'Less flexible than LoRA'],
@@ -85,7 +85,7 @@ const METHODS: Record<FineTuneMethod, {
   },
   adapter: {
     label: 'Adapter (BottleNeck)',
-    icon: '🔌',
+    icon: <Plug size={14} className="text-[#D4AF37]" />,
     desc: 'Inserts small bottleneck adapter layers between transformer blocks. Modular and stackable.',
     pros: ['Modular — swap adapters per task', 'Good quality/efficiency trade-off', 'Stackable adapters'],
     cons: ['Adds inference latency', 'More complex architecture'],
@@ -94,7 +94,7 @@ const METHODS: Record<FineTuneMethod, {
   },
   dpo: {
     label: 'DPO / RLHF Alignment',
-    icon: '🎯',
+    icon: <Target size={14} className="text-[#D4AF37]" />,
     desc: 'Direct Preference Optimization for aligning model outputs with human preferences without reward models.',
     pros: ['No reward model needed', 'Simpler than RLHF', 'Effective alignment'],
     cons: ['Requires preference dataset', 'Moderate VRAM', 'Slower convergence'],
@@ -570,8 +570,8 @@ SYSTEM """${systemPrompt}"""
             <button onClick={handleDownloadGGUF} className="px-3 py-2 rounded-xl bg-[#111213] border border-[#2A2D30] text-[#ECEBE9] hover:border-[#3C6B4D]/50 text-xs font-bold transition-all flex items-center gap-1.5">
               <Terminal size={13} className="text-purple-400" /> GGUF Script
             </button>
-            <button onClick={handleDownloadPackage} className="px-3 py-2 rounded-xl bg-[#111213] border border-[#2A2D30] text-[#ECEBE9] hover:border-emerald-500/50 text-xs font-bold transition-all flex items-center gap-1.5">
-              <Archive size={13} className="text-emerald-400" /> Full Package
+            <button onClick={handleDownloadPackage} className="px-3 py-2 rounded-xl bg-[#111213] border border-[#2A2D30] text-[#ECEBE9] hover:border-[#D4AF37]/50 text-xs font-bold transition-all flex items-center gap-1.5">
+              <Archive size={13} className="text-[#D4AF37]" /> Full Package
             </button>
           </div>
         </div>
@@ -984,7 +984,7 @@ SYSTEM """${systemPrompt}"""
                   <Terminal size={12} /> GGUF Conversion
                 </button>
                 <button onClick={handleDownloadPackage}
-                  className="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold hover:bg-emerald-500/20 transition-all">
+                  className="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] text-[10px] font-bold hover:bg-[#D4AF37]/20 transition-all">
                   <Archive size={12} /> Full Package (.json)
                 </button>
               </div>

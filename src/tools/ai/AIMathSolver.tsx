@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calculator, Loader2, Copy, Check, Download, RefreshCw, Sparkles } from 'lucide-react';
+import { Calculator, Loader2, Copy, Check, Download, RefreshCw, BookOpen, CheckCircle2, Ruler, Sparkles } from 'lucide-react';
 import { aiService } from '../../utils/aiService';
 import { handleTextCopy } from '../../utils/sharedHelpers';
 import { LocalAIConfigPanel } from '../../components/LocalAIConfigPanel';
@@ -119,10 +119,10 @@ export const AIMathSolverTool = () => {
   };
 
   const modeConfig = [
-    { key: 'solve', label: '🧮 Solve', desc: 'Step-by-step solution' },
-    { key: 'wordproblem', label: '📖 Word Problem', desc: 'Parse & solve' },
-    { key: 'verify', label: '✅ Verify', desc: 'Check your work' },
-    { key: 'convert', label: '📐 Units', desc: 'Unit conversion' },
+    { key: 'solve', label: 'Solve', desc: 'Step-by-step solution', icon: <Calculator size={13} /> },
+    { key: 'wordproblem', label: 'Word Problem', desc: 'Parse & solve', icon: <BookOpen size={13} /> },
+    { key: 'verify', label: 'Verify', desc: 'Check your work', icon: <CheckCircle2 size={13} /> },
+    { key: 'convert', label: 'Units', desc: 'Unit conversion', icon: <Ruler size={13} /> },
   ] as const;
 
   return (
@@ -139,7 +139,7 @@ export const AIMathSolverTool = () => {
         {modeConfig.map(m => (
           <button key={m.key} onClick={() => setMode(m.key as MathMode)}
             className={`flex flex-col items-center gap-0.5 py-3 rounded-xl text-xs font-bold transition-all border ${mode === m.key ? 'bg-cyan-700 border-cyan-600 text-white' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'}`}>
-            <span>{m.label}</span>
+            <span className="flex items-center gap-1.5">{m.icon}<span>{m.label}</span></span>
             <span className={`text-[9px] font-normal ${mode === m.key ? 'text-cyan-200' : 'text-slate-600'}`}>{m.desc}</span>
           </button>
         ))}
@@ -198,7 +198,7 @@ export const AIMathSolverTool = () => {
           <div className="flex gap-2">
             <button onClick={() => handleTextCopy(currentOutput, setCopied)}
               className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all">
-              {copied ? <Check size={12} className="text-green-400" /> : <Copy size={12} />} Copy with LaTeX
+              {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />} Copy with LaTeX
             </button>
             <button onClick={exportSolution}
               className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all">

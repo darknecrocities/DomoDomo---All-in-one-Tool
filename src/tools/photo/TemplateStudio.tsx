@@ -5,7 +5,7 @@ import { PropertiesPanel } from './template-studio/components/TextPropertiesPane
 import { CanvasEditor } from './template-studio/components/CanvasEditor';
 import { parseCSV, generateBatchZIP } from './template-studio/utils';
 import { PRESET_TEMPLATES } from './template-studio/templates';
-import { Upload, Download, Plus, Save, LayoutTemplate, Undo, Redo, ZoomIn, ZoomOut, Maximize, Loader2, Hand, MousePointer2, QrCode, Barcode, Image as ImageIcon, Library, X } from 'lucide-react';
+import { Upload, Download, Plus, Save, LayoutTemplate, Undo, Redo, ZoomIn, ZoomOut, Maximize, Loader2, Hand, MousePointer2, QrCode, Barcode, Image as ImageIcon, Library, X, Folder } from 'lucide-react';
 import { triggerBlobDownload } from '../../utils/sharedHelpers';
 
 export const TemplateStudioTool = () => {
@@ -487,9 +487,10 @@ export const TemplateStudioTool = () => {
                               loadTemplateJSON(data);
                               alert(`Loaded local design "${name}"!`);
                             }}
-                            className="font-semibold text-[#ECEBE9] hover:text-white text-left truncate flex-1"
+                            className="font-semibold text-[#ECEBE9] hover:text-white text-left truncate flex-1 flex items-center gap-1.5"
                           >
-                            📁 {name}
+                            <Folder size={12} className="shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                            <span className="truncate">{name}</span>
                           </button>
                           <button
                             onClick={() => deleteTemplateFromLibrary(name)}

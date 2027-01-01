@@ -101,7 +101,7 @@ export const ImageCompressorTool = () => {
               {ratio > 0 && (
                 <div className="flex justify-between text-xs font-mono py-1.5">
                   <span className="text-slate-400">Space Saved:</span>
-                  <span className="text-emerald-400 font-extrabold">{ratio}% saved</span>
+                  <span className="text-[#D4AF37] font-extrabold">{ratio}% saved</span>
                 </div>
               )}
               <button onClick={handleDownload} className="btn-primary w-full text-xs mt-3 flex items-center justify-center gap-1.5">

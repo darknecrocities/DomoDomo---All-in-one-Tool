@@ -471,7 +471,7 @@ export const ColorConverterTool = () => {
                   onClick={() => copyToClipboard(colorState.hex, 'hex')}
                   className="p-2 rounded bg-slate-850 hover:bg-slate-800 border border-slate-800 text-slate-300 transition-colors"
                 >
-                  {copiedField === 'hex' ? <Check size={16} className="text-green-400" /> : <Clipboard size={16} />}
+                  {copiedField === 'hex' ? <Check size={16} className="text-[#D4AF37]" /> : <Clipboard size={16} />}
                 </button>
               </div>
             </div>
@@ -490,7 +490,7 @@ export const ColorConverterTool = () => {
                   onClick={() => copyToClipboard(`rgb(${colorState.rgb.r}, ${colorState.rgb.g}, ${colorState.rgb.b})`, 'rgb')}
                   className="p-2 rounded bg-slate-850 hover:bg-slate-800 border border-slate-800 text-slate-300 transition-colors"
                 >
-                  {copiedField === 'rgb' ? <Check size={16} className="text-green-400" /> : <Clipboard size={16} />}
+                  {copiedField === 'rgb' ? <Check size={16} className="text-[#D4AF37]" /> : <Clipboard size={16} />}
                 </button>
               </div>
             </div>
@@ -509,7 +509,7 @@ export const ColorConverterTool = () => {
                   onClick={() => copyToClipboard(`hsl(${colorState.hsl.h}, ${colorState.hsl.s}%, ${colorState.hsl.l}%)`, 'hsl')}
                   className="p-2 rounded bg-slate-850 hover:bg-slate-800 border border-slate-800 text-slate-300 transition-colors"
                 >
-                  {copiedField === 'hsl' ? <Check size={16} className="text-green-400" /> : <Clipboard size={16} />}
+                  {copiedField === 'hsl' ? <Check size={16} className="text-[#D4AF37]" /> : <Clipboard size={16} />}
                 </button>
               </div>
             </div>
@@ -528,7 +528,7 @@ export const ColorConverterTool = () => {
                   onClick={() => copyToClipboard(`hsv(${colorState.hsv.h}, ${colorState.hsv.s}%, ${colorState.hsv.v}%)`, 'hsv')}
                   className="p-2 rounded bg-slate-850 hover:bg-slate-800 border border-slate-800 text-slate-300 transition-colors"
                 >
-                  {copiedField === 'hsv' ? <Check size={16} className="text-green-400" /> : <Clipboard size={16} />}
+                  {copiedField === 'hsv' ? <Check size={16} className="text-[#D4AF37]" /> : <Clipboard size={16} />}
                 </button>
               </div>
             </div>
@@ -547,7 +547,7 @@ export const ColorConverterTool = () => {
                   onClick={() => copyToClipboard(`cmyk(${colorState.cmyk.c}%, ${colorState.cmyk.m}%, ${colorState.cmyk.y}%, ${colorState.cmyk.k}%)`, 'cmyk')}
                   className="p-2 rounded bg-slate-850 hover:bg-slate-800 border border-slate-800 text-slate-300 transition-colors"
                 >
-                  {copiedField === 'cmyk' ? <Check size={16} className="text-green-400" /> : <Clipboard size={16} />}
+                  {copiedField === 'cmyk' ? <Check size={16} className="text-[#D4AF37]" /> : <Clipboard size={16} />}
                 </button>
               </div>
             </div>
@@ -615,25 +615,25 @@ export const ColorConverterTool = () => {
             <div className="bg-slate-950/80 border border-slate-850 rounded-lg p-3 flex flex-col gap-1.5 text-xs">
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">AA (Normal Text)</span>
-                <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${wcagAA ? 'bg-green-950 text-green-400' : 'bg-red-950 text-red-400'}`}>
+                <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${wcagAA ? 'bg-[#D4AF37]/15 text-[#D4AF37]' : 'bg-red-950 text-red-400'}`}>
                   {wcagAA ? 'PASS' : 'FAIL'}
                 </span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">AAA (Normal Text)</span>
-                <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${wcagAAA ? 'bg-green-950 text-green-400' : 'bg-red-950 text-red-400'}`}>
+                <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${wcagAAA ? 'bg-[#D4AF37]/15 text-[#D4AF37]' : 'bg-red-950 text-red-400'}`}>
                   {wcagAAA ? 'PASS' : 'FAIL'}
                 </span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">AA (Large Text)</span>
-                <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${wcagAALarge ? 'bg-green-950 text-green-400' : 'bg-red-950 text-red-400'}`}>
+                <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${wcagAALarge ? 'bg-[#D4AF37]/15 text-[#D4AF37]' : 'bg-red-950 text-red-400'}`}>
                   {wcagAALarge ? 'PASS' : 'FAIL'}
                 </span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">AAA (Large Text)</span>
-                <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${wcagAAALarge ? 'bg-green-950 text-green-400' : 'bg-red-950 text-red-400'}`}>
+                <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${wcagAAALarge ? 'bg-[#D4AF37]/15 text-[#D4AF37]' : 'bg-red-950 text-red-400'}`}>
                   {wcagAAALarge ? 'PASS' : 'FAIL'}
                 </span>
               </div>

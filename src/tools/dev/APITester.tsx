@@ -210,7 +210,7 @@ export const APITesterTool = () => {
                 <textarea
                   readOnly
                   value={responseBody}
-                  className="bg-slate-950 border border-slate-850 rounded-xl p-3 text-xs font-mono h-56 text-emerald-400 w-full resize-none focus:outline-none"
+                  className="bg-slate-950 border border-slate-850 rounded-xl p-3 text-xs font-mono h-56 text-white w-full resize-none focus:outline-none"
                 />
                 <button onClick={() => handleTextCopy(responseBody, setCopied)}
                   className="absolute right-3.5 bottom-3.5 p-1 rounded-md bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">

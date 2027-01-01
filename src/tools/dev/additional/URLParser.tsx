@@ -174,7 +174,7 @@ export const URLParserTool = () => {
 
           <div className={`p-4 rounded-xl border flex items-center gap-3 ${
             isValid 
-              ? 'bg-emerald-950/10 border-emerald-900/60 text-emerald-400' 
+              ? 'bg-[#D4AF37]/10 border-[#D4AF37]/30 text-[#D4AF37]' 
               : 'bg-rose-950/20 border-rose-950 text-rose-400'
           }`}>
             {isValid ? <ShieldCheck size={18} /> : <ShieldAlert size={18} />}
@@ -258,7 +258,7 @@ export const URLParserTool = () => {
             onClick={() => handleCopy('rebuilt', fullRebuiltUrl)}
             className="w-full py-2.5 bg-slate-900 border border-slate-800 hover:bg-slate-850 rounded-xl text-slate-300 hover:text-white transition-all flex items-center justify-center gap-2 text-xs font-semibold"
           >
-            {copiedKey === 'rebuilt' ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+            {copiedKey === 'rebuilt' ? <Check size={14} className="text-[#D4AF37]" /> : <Copy size={14} />}
             <span>{copiedKey === 'rebuilt' ? 'Copied Rebuilt URL!' : 'Copy Rebuilt URL'}</span>
           </button>
         </div>

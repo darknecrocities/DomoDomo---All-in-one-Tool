@@ -13,7 +13,7 @@ interface GridChildItem {
 }
 
 const COLOR_PRESETS = [
-  'bg-emerald-500/20 border-emerald-500/40 text-emerald-400',
+  'bg-[#D4AF37]/15 border-[#D4AF37]/30 text-[#D4AF37]',
   'bg-teal-500/20 border-teal-500/40 text-teal-400',
   'bg-cyan-500/20 border-cyan-500/40 text-cyan-400',
   'bg-amber-500/20 border-amber-500/40 text-amber-400',
@@ -58,7 +58,7 @@ export const FlexboxGridPlaygroundTool = () => {
       setAlignItems('center');
       setGap(20);
       setItems([
-        { id: 1, label: 'Logo 🚀', flexGrow: 0, flexShrink: 1, alignSelf: 'auto', gridColumnSpan: 1, gridRowSpan: 1, colorPreset: COLOR_PRESETS[0] },
+        { id: 1, label: 'Logo', flexGrow: 0, flexShrink: 1, alignSelf: 'auto', gridColumnSpan: 1, gridRowSpan: 1, colorPreset: COLOR_PRESETS[0] },
         { id: 2, label: 'Home', flexGrow: 0, flexShrink: 1, alignSelf: 'auto', gridColumnSpan: 1, gridRowSpan: 1, colorPreset: COLOR_PRESETS[1] },
         { id: 3, label: 'Products', flexGrow: 0, flexShrink: 1, alignSelf: 'auto', gridColumnSpan: 1, gridRowSpan: 1, colorPreset: COLOR_PRESETS[2] },
         { id: 4, label: 'Contact Us', flexGrow: 0, flexShrink: 1, alignSelf: 'auto', gridColumnSpan: 1, gridRowSpan: 1, colorPreset: COLOR_PRESETS[3] },
@@ -80,7 +80,7 @@ export const FlexboxGridPlaygroundTool = () => {
       setAlignItems('center');
       setGap(10);
       setItems([
-        { id: 1, label: '🎯 Centered Content Block', flexGrow: 0, flexShrink: 1, alignSelf: 'auto', gridColumnSpan: 1, gridRowSpan: 1, colorPreset: COLOR_PRESETS[4] }
+        { id: 1, label: 'Centered Content Block', flexGrow: 0, flexShrink: 1, alignSelf: 'auto', gridColumnSpan: 1, gridRowSpan: 1, colorPreset: COLOR_PRESETS[4] }
       ]);
     } else if (preset === 'split') {
       setLayoutMode('flex');
@@ -260,7 +260,7 @@ export const FlexboxGridPlaygroundTool = () => {
               onClick={handleCopyCSS}
               className="py-1 px-3 bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white rounded-lg text-xs font-semibold flex items-center gap-1.5"
             >
-              {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+              {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
               <span>{copied ? 'Copied CSS!' : 'Copy Code'}</span>
             </button>
           </div>

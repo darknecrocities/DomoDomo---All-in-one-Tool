@@ -166,7 +166,7 @@ ${defs}${paths}</svg>`;
   const contrastRatio = getContrastRatio(settings.fgColor, settings.bgColor);
   const contrastText = contrastRatio.toFixed(1);
   const contrastStatus = contrastRatio >= 4.5 ? 'Good (W3C Pass)' : contrastRatio >= 3.0 ? 'Acceptable' : 'Low Contrast (Scanning may fail)';
-  const contrastColor = contrastRatio >= 4.5 ? 'text-emerald-400 border-emerald-950/40 bg-emerald-950/10' : contrastRatio >= 3.0 ? 'text-amber-400 border-amber-950/40 bg-amber-950/10' : 'text-rose-400 border-rose-950/40 bg-rose-950/10';
+  const contrastColor = contrastRatio >= 4.5 ? 'text-[#D4AF37] border-[#D4AF37]/30 bg-[#D4AF37]/10' : contrastRatio >= 3.0 ? 'text-amber-400 border-amber-950/40 bg-amber-950/10' : 'text-rose-400 border-rose-950/40 bg-rose-950/10';
 
   // Error correction visual density capacity tracker
   const eccPercentage = settings.errorCorrection === 'L' ? '7%' : settings.errorCorrection === 'M' ? '15%' : settings.errorCorrection === 'Q' ? '25%' : '30%';
@@ -378,7 +378,7 @@ ${defs}${paths}</svg>`;
                       />
                     </label>
                     {settings.customLogoUrl ? (
-                      <span className="text-[10px] text-emerald-400 font-medium">Custom logo uploaded</span>
+                      <span className="text-[10px] text-[#D4AF37] font-medium">Custom logo uploaded</span>
                     ) : (
                       <span className="text-[10px] text-slate-500">Or use center emoji presets below</span>
                     )}
@@ -514,10 +514,10 @@ ${defs}${paths}</svg>`;
               <div className="w-full bg-slate-950/40 p-2.5 border border-slate-850 rounded-xl text-left flex flex-col gap-1.5">
                 <div className="flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-450">
                   <span>Data Recovery Margin</span>
-                  <span className="text-emerald-400">{eccPercentage}</span>
+                  <span className="text-[#D4AF37]">{eccPercentage}</span>
                 </div>
                 <div className="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                  <div className={`h-full bg-gradient-to-r from-emerald-500 to-lime-400 ${eccBarWidth} transition-all`} />
+                  <div className={`h-full bg-[#D4AF37] ${eccBarWidth} transition-all`} />
                 </div>
               </div>
 
@@ -531,7 +531,7 @@ ${defs}${paths}</svg>`;
                   }}
                   className="btn-secondary w-full py-2 text-xs flex items-center justify-center gap-1.5"
                 >
-                  {copied ? <Check size={13} className="text-emerald-400" /> : null}
+                  {copied ? <Check size={13} className="text-[#D4AF37]" /> : null}
                   <span>{copied ? 'Payload Copied!' : 'Copy Raw Payload'}</span>
                 </button>
 

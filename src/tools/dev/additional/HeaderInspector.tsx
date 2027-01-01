@@ -185,7 +185,7 @@ export const HeaderInspectorTool = () => {
                   <span className="font-mono font-bold text-slate-250 break-all">{h.key}</span>
                   <span className={`text-[8px] font-bold px-2 py-0.5 rounded-full uppercase ${
                     h.category === 'security' 
-                      ? 'bg-emerald-550/15 text-emerald-400 border border-emerald-900/30' 
+                      ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30' 
                       : h.category === 'cors'
                         ? 'bg-amber-500/10 text-amber-400 border border-amber-900/30'
                         : 'bg-slate-950 text-slate-400 border border-slate-850'
@@ -211,7 +211,7 @@ export const HeaderInspectorTool = () => {
               onClick={handleCopyCORS}
               className="py-1 px-3 bg-slate-900 border border-slate-800 text-slate-300 hover:text-white rounded-lg text-xs font-semibold flex items-center gap-1.5"
             >
-              {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+              {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
               <span>{copied ? 'Copied CORS!' : 'Copy Rules'}</span>
             </button>
           </div>
@@ -291,7 +291,7 @@ export const HeaderInspectorTool = () => {
             {securityReport.map((rep, idx) => (
               <div key={idx} className="flex gap-2.5 items-start text-xs">
                 {rep.present ? (
-                  <ShieldCheck size={16} className="text-emerald-400 shrink-0 mt-0.5" />
+                  <ShieldCheck size={16} className="text-[#D4AF37] shrink-0 mt-0.5" />
                 ) : (
                   <ShieldAlert size={16} className="text-rose-400 shrink-0 mt-0.5" />
                 )}

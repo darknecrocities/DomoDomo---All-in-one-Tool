@@ -118,7 +118,7 @@ export const ColorPaletteExtractorTool = () => {
               </div>
 
               {copyFeedback && (
-                <div className="text-center text-xs text-emerald-400 font-bold bg-emerald-950/20 border border-emerald-800/30 py-1 rounded">
+                <div className="text-center text-xs text-[#D4AF37] font-bold bg-white/10 border border-white/20 py-1 rounded">
                   {copyFeedback}
                 </div>
               )}

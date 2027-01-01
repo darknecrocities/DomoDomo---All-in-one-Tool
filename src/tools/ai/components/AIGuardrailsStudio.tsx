@@ -268,7 +268,7 @@ export const AIGuardrailsStudio: React.FC<AIGuardrailsStudioProps> = ({
                 <AlertTriangle size={14} className="text-amber-400" /> Detected PII Tokens ({matches.length})
               </span>
               <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
-                injectionRisk.risk === 'HIGH' ? 'bg-rose-500/10 text-rose-400 border border-rose-500/30' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
+                injectionRisk.risk === 'HIGH' ? 'bg-rose-500/10 text-rose-400 border border-rose-500/30' : 'bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30'
               }`}>
                 Risk: {injectionRisk.risk}
               </span>
@@ -285,9 +285,9 @@ export const AIGuardrailsStudio: React.FC<AIGuardrailsStudioProps> = ({
 
           <div className="lg:col-span-7 bg-[#18191B] border border-[#2A2D30] p-4 rounded-2xl space-y-3">
             <span className="text-xs font-extrabold text-[#ECEBE9] flex items-center gap-2 border-b border-[#2A2D30] pb-2">
-              <CheckCircle2 size={14} className="text-emerald-400" /> Sanitized Output Payload
+              <CheckCircle2 size={14} className="text-[#D4AF37]" /> Sanitized Output Payload
             </span>
-            <pre className="p-3 bg-[#111213] border border-[#2A2D30] rounded-xl text-xs text-emerald-400 font-mono leading-relaxed overflow-x-auto whitespace-pre-wrap">
+            <pre className="p-3 bg-[#111213] border border-[#2A2D30] rounded-xl text-xs text-[#ECEBE9] font-mono leading-relaxed overflow-x-auto whitespace-pre-wrap">
               {getCleanedText()}
             </pre>
           </div>

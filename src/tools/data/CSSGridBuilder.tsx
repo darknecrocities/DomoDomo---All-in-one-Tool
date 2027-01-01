@@ -22,7 +22,7 @@ export const CSSGridBuilderTool = () => {
 
   const [gridAreas, setGridAreas] = useState<GridArea[]>([
     { name: 'header', startCol: 1, endCol: 5, startRow: 1, endRow: 2, color: '#3C6B4D' },
-    { name: 'sidebar', startCol: 1, endCol: 2, startRow: 2, endRow: 4, color: '#10B981' },
+    { name: 'sidebar', startCol: 1, endCol: 2, startRow: 2, endRow: 4, color: '#D4AF37' },
     { name: 'content', startCol: 2, endCol: 5, startRow: 2, endRow: 4, color: '#D97706' }
   ]);
 
@@ -31,7 +31,7 @@ export const CSSGridBuilderTool = () => {
 
   const [selection, setSelection] = useState<{ startX: number; startY: number; curX: number; curY: number } | null>(null);
 
-  const colors = ['#8B5CF6', '#EC4899', '#EF4444', '#3B82F6', '#10B981', '#F59E0B', '#3C6B4D'];
+  const colors = ['#8B5CF6', '#EC4899', '#EF4444', '#3B82F6', '#D4AF37', '#F59E0B', '#3C6B4D'];
 
   const handleUpdateColsCount = (count: number) => {
     setCols(count);
@@ -204,7 +204,7 @@ export const CSSGridBuilderTool = () => {
             {/* Area creator */}
             {selection && (
               <div className="border-t border-[#2A2D30] pt-4 space-y-3 bg-[#3C6B4D]/5 p-3 rounded-xl border border-[#3C6B4D]/25">
-                <span className="text-[10px] text-emerald-450 font-bold uppercase">Create Grid Area</span>
+                <span className="text-[10px] text-[#D4AF37] font-bold uppercase">Create Grid Area</span>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -302,7 +302,7 @@ export const CSSGridBuilderTool = () => {
               onClick={handleCopy}
               className="py-1 px-3 bg-[#111213] hover:bg-[#1E2022] text-[#A3A09B] hover:text-[#ECEBE9] rounded-lg text-xs font-bold border border-[#2A2D30] flex items-center gap-1.5 transition-colors"
             >
-              {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+              {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
               <span>Copy Code</span>
             </button>
           </div>

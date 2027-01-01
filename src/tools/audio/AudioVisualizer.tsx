@@ -195,7 +195,7 @@ export const AudioVisualizerTool = () => {
           const isActiveSeg = j < activeSegments;
 
           if (isActiveSeg) {
-            ctx.fillStyle = j > 9 ? '#EF4444' : j > 6 ? '#F59E0B' : '#10B981'; // Green -> Orange -> Red stack
+            ctx.fillStyle = j > 9 ? '#EF4444' : j > 6 ? '#F59E0B' : '#D4AF37'; // Gold -> Orange -> Red stack
           } else {
             ctx.fillStyle = '#1e293b22'; // Dim segments
           }

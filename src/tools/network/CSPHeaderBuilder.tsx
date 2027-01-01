@@ -220,7 +220,7 @@ Format with clean markdown tables and bullet points.`;
 
         {/* Security Score Badge */}
         <div className="flex items-center gap-2 bg-[#111213] px-3 py-1.5 rounded-xl border border-[#2A2D30]">
-          <Shield size={14} className={securityScore >= 80 ? 'text-emerald-400' : 'text-amber-400'} />
+          <Shield size={14} className={securityScore >= 80 ? 'text-[#D4AF37]' : 'text-amber-400'} />
           <span className="text-xs font-bold text-[#ECEBE9] font-mono">Score: {securityScore} / 100</span>
         </div>
       </div>
@@ -356,7 +356,7 @@ Format with clean markdown tables and bullet points.`;
                   </div>
                 ))
               ) : (
-                <div className="flex items-center gap-2 text-[11px] text-emerald-400 bg-emerald-500/10 p-2 rounded-lg border border-emerald-500/20">
+                <div className="flex items-center gap-2 text-[11px] text-[#D4AF37] bg-[#D4AF37]/10 p-2 rounded-lg border border-[#D4AF37]/20">
                   <CheckCircle2 size={14} className="shrink-0" />
                   <span>No obvious inline XSS vulnerabilities detected in policy!</span>
                 </div>

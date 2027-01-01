@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Loader2, Smile, Frown, Meh, Download, Search, Tag, Sparkles, Trash2 } from 'lucide-react';
+import { Loader2, Smile, Frown, Meh, Download, Search, Tag, Sparkles, Trash2, PenLine, BookOpen } from 'lucide-react';
 import { aiService } from '../../utils/aiService';
 import { LocalAIConfigPanel } from '../../components/LocalAIConfigPanel';
 
@@ -117,7 +117,7 @@ export const AISentimentJournalTool = () => {
   });
 
   const allTags = [...new Set(entries.flatMap(e => e.tags))];
-  const sentimentIcon = (s: string) => s === 'positive' ? <Smile size={14} className="text-green-400" /> : s === 'negative' ? <Frown size={14} className="text-red-400" /> : <Meh size={14} className="text-amber-400" />;
+  const sentimentIcon = (s: string) => s === 'positive' ? <Smile size={14} className="text-[#D4AF37]" /> : s === 'negative' ? <Frown size={14} className="text-red-400" /> : <Meh size={14} className="text-amber-400" />;
   const avgScore = entries.length ? entries.reduce((a, e) => a + e.score, 0) / entries.length : 0;
   const positiveCount = entries.filter(e => e.sentiment === 'positive').length;
 
@@ -135,7 +135,7 @@ export const AISentimentJournalTool = () => {
         <div className="grid grid-cols-3 gap-3">
           {[
             { label: 'Total Entries', value: entries.length, color: 'text-violet-400' },
-            { label: 'Avg Mood Score', value: `${Math.round(avgScore * 100)}%`, color: avgScore > 0.6 ? 'text-green-400' : avgScore > 0.4 ? 'text-amber-400' : 'text-red-400' },
+            { label: 'Avg Mood Score', value: `${Math.round(avgScore * 100)}%`, color: avgScore > 0.6 ? 'text-[#D4AF37]' : avgScore > 0.4 ? 'text-amber-400' : 'text-red-400' },
             { label: 'Positive Days', value: `${positiveCount}/${entries.length}`, color: 'text-teal-400' },
           ].map(s => (
             <div key={s.label} className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
@@ -150,8 +150,8 @@ export const AISentimentJournalTool = () => {
       <div className="flex gap-2">
         {(['write', 'history'] as const).map(v => (
           <button key={v} onClick={() => setView(v)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all capitalize ${view === v ? 'bg-violet-600 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'}`}>
-            {v === 'write' ? '✍️ Write Entry' : `📖 History (${entries.length})`}
+            className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all capitalize ${view === v ? 'bg-violet-600 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'}`}>
+            {v === 'write' ? <><PenLine size={12} /><span>Write Entry</span></> : <><BookOpen size={12} /><span>History ({entries.length})</span></>}
           </button>
         ))}
       </div>
@@ -249,7 +249,7 @@ export const AISentimentJournalTool = () => {
           <div className="flex items-end gap-1 h-12">
             {entries.slice(0, 14).reverse().map((e, i) => (
               <div key={i} title={`${e.date}: ${Math.round(e.score * 100)}%`}
-                className={`flex-1 rounded-sm transition-all ${e.sentiment === 'positive' ? 'bg-green-500/60' : e.sentiment === 'negative' ? 'bg-red-500/60' : 'bg-amber-500/60'}`}
+                className={`flex-1 rounded-sm transition-all ${e.sentiment === 'positive' ? 'bg-[#D4AF37]/60' : e.sentiment === 'negative' ? 'bg-red-500/60' : 'bg-amber-500/60'}`}
                 style={{ height: `${e.score * 100}%` }} />
             ))}
           </div>

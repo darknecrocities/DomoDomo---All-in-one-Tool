@@ -166,8 +166,8 @@ GRAND TOTAL (${targetCurrencyCode}): ${targetCurrency.symbol}${convGrandTotal.to
       labelText: 'text-slate-400',
       border: 'border-slate-100',
       divide: 'divide-slate-50',
-      badge: 'bg-emerald-50/50 border-emerald-100/50 text-emerald-800',
-      badgeBorder: 'border-emerald-100/40',
+      badge: 'bg-[#D4AF37]/10 border-[#D4AF37]/30 text-slate-900',
+      badgeBorder: 'border-[#D4AF37]/25',
       badgeTotal: 'text-[#3C6B4D]',
       fallbackLogo: 'bg-slate-50 border-slate-300 text-slate-400',
       highlightTotal: 'text-[#3C6B4D]'

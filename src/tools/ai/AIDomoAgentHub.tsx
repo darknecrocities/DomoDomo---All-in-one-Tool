@@ -13,7 +13,8 @@ import {
   Plus,
   Terminal,
   FileText,
-  Eye
+  Eye,
+  X
 } from 'lucide-react';
 import { aiService, PROVIDERS } from '../../utils/aiService';
 
@@ -1401,10 +1402,10 @@ file_content
             key={node.path}
             onClick={() => handleSelectFile(node)}
             className={`w-full flex items-center gap-2 py-1 px-2 rounded-lg transition-colors text-xs text-left truncate ${
-              isActive ? 'bg-[#3C6B4D]/10 text-emerald-500 font-bold border-l-2 border-[#3C6B4D]' : 'hover:bg-[#1E2022] text-[#A3A09B]'
+              isActive ? 'bg-white/10 text-[#D4AF37] font-bold border-l-2 border-[#D4AF37]' : 'hover:bg-[#1E2022] text-[#A3A09B]'
             }`}
           >
-            <FileCode size={14} className={isActive ? 'text-emerald-500' : 'text-[#72706C]'} />
+            <FileCode size={14} className={isActive ? 'text-[#D4AF37]' : 'text-[#72706C]'} />
             <span className="truncate">{node.name}</span>
           </button>
         );
@@ -1538,7 +1539,7 @@ file_content
                   <span className="text-xs font-bold text-[#ECEBE9] truncate max-w-[150px]">{activeFile ? activeFile.path : 'No file open'}</span>
                 </div>
                 {activeFile && (
-                  <button onClick={handleSaveFile} className="p-1 px-2.5 rounded bg-[#111213] border border-[#2A2D30] text-[#A3A09B] hover:text-emerald-500 text-[10px] font-semibold flex items-center gap-1">
+                  <button onClick={handleSaveFile} className="p-1 px-2.5 rounded bg-[#111213] border border-[#2A2D30] text-[#A3A09B] hover:text-[#D4AF37] text-[10px] font-semibold flex items-center gap-1">
                     <Save size={12} />
                     <span>Save File</span>
                   </button>
@@ -1571,7 +1572,7 @@ file_content
             <div className="mt-4 border-t border-[#2A2D30]/60 pt-4">
               <div className="flex justify-between text-[10px] font-mono text-[#72706C]">
                 <div className="flex items-center gap-1"><Terminal size={12} className="text-[#3C6B4D]" /><span>Domo Agent Terminal</span></div>
-                <span className="text-emerald-500/80 animate-pulse">● Live Tracking</span>
+                <span className="text-[#D4AF37] animate-pulse">● Live Tracking</span>
               </div>
               <div className="bg-[#0A0B0C] border border-[#2A2D30]/75 rounded-xl p-3 h-24 overflow-y-auto font-mono text-[10px] text-[#A3A09B] mt-2 text-left">
                 {agentActivity.length === 0 ? <span className="text-[#72706C] italic">No active events logged yet.</span> : agentActivity.map((log) => (
@@ -1880,13 +1881,14 @@ file_content
               </button>
               <button
                 onClick={() => setShowTerminal(false)}
-                className="text-[10px] text-[#72706C] hover:text-[#ECEBE9] font-bold font-mono"
+                className="text-[#72706C] hover:text-[#ECEBE9] p-0.5"
+                title="Close terminal"
               >
-                ✕
+                <X size={12} />
               </button>
             </div>
           </div>
-          <div className="flex-1 p-4 overflow-y-auto font-mono text-[10px] text-left text-emerald-400/90 whitespace-pre bg-[#070809] border-none outline-none">
+          <div className="flex-1 p-4 overflow-y-auto font-mono text-[10px] text-left text-[#ECEBE9] whitespace-pre bg-[#070809] border-none outline-none">
             {terminalOutput}
           </div>
         </div>
@@ -1903,9 +1905,10 @@ file_content
               </div>
               <button
                 onClick={() => setShowDiffModal(false)}
-                className="text-[#72706C] hover:text-[#ECEBE9] text-xs font-bold font-mono p-1"
+                className="text-[#72706C] hover:text-[#ECEBE9] p-1"
+                title="Close diff modal"
               >
-                ✕
+                <X size={14} />
               </button>
             </div>
             
@@ -1920,9 +1923,9 @@ file_content
                   const m = modLines[i];
                   if (o === undefined) {
                     rows.push(
-                      <div key={i} className="flex bg-emerald-950/20 text-emerald-400 border-l-4 border-emerald-500 pl-2 py-0.5">
+                      <div key={i} className="flex bg-[#D4AF37]/10 text-[#D4AF37] border-l-4 border-[#D4AF37] pl-2 py-0.5">
                         <span className="w-8 shrink-0 text-[#72706C] text-right select-none pr-2">{i+1}</span>
-                        <span className="w-8 shrink-0 text-emerald-500 text-center select-none pr-2">+</span>
+                        <span className="w-8 shrink-0 text-[#D4AF37] text-center select-none pr-2">+</span>
                         <pre className="whitespace-pre break-all">{m}</pre>
                       </div>
                     );
@@ -1943,9 +1946,9 @@ file_content
                       </div>
                     );
                     rows.push(
-                      <div key={`add-${i}`} className="flex bg-emerald-950/15 text-emerald-400/90 border-l-2 border-emerald-500/40 pl-2 py-0.5">
+                      <div key={`add-${i}`} className="flex bg-[#D4AF37]/10 text-[#D4AF37]/90 border-l-2 border-[#D4AF37]/50 pl-2 py-0.5">
                         <span className="w-8 shrink-0 text-[#72706C] text-right select-none pr-2">{i+1}</span>
-                        <span className="w-8 shrink-0 text-emerald-500/60 text-center select-none pr-2">+</span>
+                        <span className="w-8 shrink-0 text-[#D4AF37]/70 text-center select-none pr-2">+</span>
                         <pre className="whitespace-pre break-all">{m}</pre>
                       </div>
                     );

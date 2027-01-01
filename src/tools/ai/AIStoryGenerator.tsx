@@ -100,11 +100,6 @@ export const AIStoryGeneratorTool = () => {
     a.click();
   };
 
-  const genreEmoji: Record<Genre, string> = {
-    fantasy: '🧙', 'sci-fi': '🚀', horror: '👻', romance: '💕',
-    mystery: '🔍', thriller: '🔪', comedy: '😄', adventure: '⚔️'
-  };
-
   return (
     <div className="flex flex-col gap-5 max-w-3xl mx-auto">
       <LocalAIConfigPanel
@@ -123,8 +118,8 @@ export const AIStoryGeneratorTool = () => {
             <div className="grid grid-cols-4 gap-1.5">
               {(['fantasy', 'sci-fi', 'horror', 'romance', 'mystery', 'thriller', 'comedy', 'adventure'] as Genre[]).map(g => (
                 <button key={g} onClick={() => setGenre(g)}
-                  className={`py-2 rounded-xl text-xs font-bold text-center transition-all ${genre === g ? 'bg-amber-600 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:border-slate-600'}`}>
-                  {genreEmoji[g]}<br /><span className="text-[9px] capitalize">{g}</span>
+                  className={`py-2 px-1 rounded-xl text-[10px] font-bold text-center capitalize transition-all ${genre === g ? 'bg-amber-600 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:border-slate-600'}`}>
+                  {g}
                 </button>
               ))}
             </div>
@@ -211,7 +206,7 @@ export const AIStoryGeneratorTool = () => {
           <div className="flex gap-2 flex-wrap">
             <button onClick={() => handleTextCopy(generatedStory, setCopied)}
               className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all">
-              {copied ? <Check size={12} className="text-green-400" /> : <Copy size={12} />} Copy
+              {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />} Copy
             </button>
             <button onClick={exportStory} disabled={!generatedStory}
               className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all disabled:opacity-40">

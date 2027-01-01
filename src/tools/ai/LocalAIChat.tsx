@@ -235,7 +235,7 @@ export const LocalAIChatTool = () => {
                 {maxTokens} tok limit
               </span>
             ) : (
-              <span className="text-[9px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-900/30 px-1.5 py-0.5 rounded flex items-center gap-0.5 font-semibold">
+              <span className="text-[9px] font-mono text-[#D4AF37] bg-[#D4AF37]/10 border border-[#D4AF37]/30 px-1.5 py-0.5 rounded flex items-center gap-0.5 font-semibold">
                 <span>∞</span> Unlimited
               </span>
             )}
@@ -348,7 +348,7 @@ export const LocalAIChatTool = () => {
                   className="opacity-0 group-hover:opacity-100 hover:text-teal-400 transition-opacity p-0.5"
                   title="Copy message contents"
                 >
-                  {copiedIndex === idx ? <Check size={10} className="text-green-400" /> : <Copy size={10} />}
+                  {copiedIndex === idx ? <Check size={10} className="text-[#D4AF37]" /> : <Copy size={10} />}
                 </button>
               </div>
             </div>

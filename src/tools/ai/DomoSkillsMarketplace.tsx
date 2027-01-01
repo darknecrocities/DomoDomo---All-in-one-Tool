@@ -58,7 +58,7 @@ const FEATURED_SKILLS: SkillSample[] = [
 const DOMAINS = [
   { id: 'frontend', name: 'Frontend', desc: 'React, Next.js, Vue, Tailwind, client UI', count: '48 skills', color: 'from-blue-500/20 to-cyan-500/10' },
   { id: 'design', name: 'UI / UX / Design', desc: 'Design systems, tokens, micro-interactions', count: '32 skills', color: 'from-fuchsia-500/20 to-pink-500/10' },
-  { id: 'backend', name: 'Backend', desc: 'Node.js, FastAPI, Go, GraphQL, REST APIs', count: '42 skills', color: 'from-emerald-500/20 to-teal-500/10' },
+  { id: 'backend', name: 'Backend', desc: 'Node.js, FastAPI, Go, GraphQL, REST APIs', count: '42 skills', color: 'from-white/10 to-white/5' },
   { id: 'fullstack', name: 'Fullstack', desc: 'Monorepos, server actions, state sync', count: '28 skills', color: 'from-indigo-500/20 to-purple-500/10' },
   { id: 'security', name: 'Security', desc: 'OWASP, threat modeling, dependency auditing', count: '24 skills', color: 'from-rose-500/20 to-red-500/10' },
   { id: 'devops', name: 'DevOps', desc: 'Docker, Kubernetes, CI/CD pipelines', count: '26 skills', color: 'from-amber-500/20 to-yellow-500/10' },
@@ -137,7 +137,7 @@ export const DomoSkillsMarketplaceTool: React.FC = () => {
               className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#111213] hover:bg-[#1E2022] text-[#ECEBE9] border border-[#2A2D30] hover:border-[#3C6B4D]/50 text-xs font-bold transition-all"
               title="Submit a new capability to DomoSkills"
             >
-              <Sparkles size={13} className="text-emerald-400" />
+              <Sparkles size={13} className="text-[#D4AF37]" />
               <span>Submit Skill</span>
             </a>
 
@@ -200,7 +200,7 @@ export const DomoSkillsMarketplaceTool: React.FC = () => {
           {/* Viewport Control Bar */}
           <div className="bg-[#18191B] border border-[#2A2D30] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-md">
             <div className="flex items-center gap-2 text-xs text-[#A3A09B]">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+              <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-ping" />
               <span className="font-mono text-[11px] text-[#ECEBE9] font-bold">https://web-beta-six-81.vercel.app/</span>
             </div>
 
@@ -255,7 +255,7 @@ export const DomoSkillsMarketplaceTool: React.FC = () => {
                 href="https://web-beta-six-81.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 bg-[#3C6B4D]/15 hover:bg-[#3C6B4D]/25 border border-[#3C6B4D]/40 text-emerald-400 text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5"
+                className="px-3 py-1.5 bg-white/10 hover:bg-white/15 border border-white/20 text-[#D4AF37] text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5"
               >
                 <span>Direct Open</span>
                 <ExternalLink size={12} />
@@ -335,7 +335,7 @@ export const DomoSkillsMarketplaceTool: React.FC = () => {
                   <Layers size={14} className="text-[#3C6B4D]" />
                   <span>2. Stack Verified Skills</span>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-400">
+                <span className="text-[10px] font-mono text-[#D4AF37]">
                   {selectedSkills.length} selected
                 </span>
               </div>
@@ -386,7 +386,7 @@ export const DomoSkillsMarketplaceTool: React.FC = () => {
                   <div className="flex gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37]/80" />
                   </div>
                   <span className="text-[11px] font-mono text-[#72706C] ml-2">domoskills-terminal — zsh</span>
                 </div>
@@ -395,7 +395,7 @@ export const DomoSkillsMarketplaceTool: React.FC = () => {
                   onClick={handleCopyCLI}
                   className="px-3 py-1 bg-[#18191B] hover:bg-[#2A2D30] border border-[#2A2D30] hover:border-[#3C6B4D]/50 text-[#ECEBE9] rounded-lg text-xs font-bold transition-all flex items-center gap-1.5"
                 >
-                  {copiedCLI ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copiedCLI ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                   <span>{copiedCLI ? 'Copied!' : 'Copy Command'}</span>
                 </button>
               </div>
@@ -405,15 +405,15 @@ export const DomoSkillsMarketplaceTool: React.FC = () => {
                 <div className="text-[#72706C]"># Run this inside your workspace root:</div>
                 <div className="p-3 rounded-xl bg-[#18191B] border border-[#2A2D30] text-[#ECEBE9] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2 overflow-x-auto">
-                    <span className="text-emerald-400 font-bold">$</span>
-                    <span className="font-semibold text-emerald-300">{cliCommand}</span>
+                    <span className="text-[#D4AF37] font-bold">$</span>
+                    <span className="font-semibold text-white">{cliCommand}</span>
                   </div>
                   <button
                     onClick={handleCopyCLI}
                     className="shrink-0 p-1.5 text-[#72706C] hover:text-[#ECEBE9] transition-colors"
                     title="Copy command"
                   >
-                    {copiedCLI ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+                    {copiedCLI ? <Check size={13} className="text-[#D4AF37]" /> : <Copy size={13} />}
                   </button>
                 </div>
 
@@ -423,7 +423,7 @@ export const DomoSkillsMarketplaceTool: React.FC = () => {
                   <div className="text-cyan-400">ℹ Target Agent: {targetAgent.name}</div>
                   <div className="text-cyan-400">ℹ Target Directory: {targetAgent.path}</div>
                   {selectedSkills.map(skillId => (
-                    <div key={skillId} className="text-emerald-400 flex items-center gap-1.5">
+                    <div key={skillId} className="text-[#D4AF37] flex items-center gap-1.5">
                       <Check size={11} />
                       <span>{skillId} <span className="text-[#72706C]">[Official • Verified]</span></span>
                     </div>
@@ -438,7 +438,7 @@ export const DomoSkillsMarketplaceTool: React.FC = () => {
                     </pre>
                   </div>
                   <div className="text-[#ECEBE9] pt-2 flex items-center gap-2">
-                    <span className="text-emerald-400 font-bold">✔</span>
+                    <Check size={12} className="text-[#D4AF37] shrink-0" />
                     <span>Ready! Your agent now has enhanced capabilities.</span>
                   </div>
                 </div>
@@ -452,7 +452,7 @@ export const DomoSkillsMarketplaceTool: React.FC = () => {
                 <span>Zero-Cloud Security Guarantee</span>
               </div>
               <p className="leading-relaxed">
-                Every skill on DomoSkills is pure markdown (<code className="text-emerald-400 font-mono text-[10px]">SKILL.md</code>) defining prompts, tool constraints, and workflows. No executable code or binaries are installed into your runtime.
+                Every skill on DomoSkills is pure markdown (<code className="text-[#D4AF37] font-mono text-[10px]">SKILL.md</code>) defining prompts, tool constraints, and workflows. No executable code or binaries are installed into your runtime.
               </p>
             </div>
           </div>
@@ -471,7 +471,7 @@ export const DomoSkillsMarketplaceTool: React.FC = () => {
               href="https://web-beta-six-81.vercel.app/explore"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-emerald-300 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D4AF37] hover:text-[#D4AF37]/80 transition-colors"
             >
               <span>View full directory on web</span>
               <ArrowUpRight size={13} />
@@ -485,20 +485,20 @@ export const DomoSkillsMarketplaceTool: React.FC = () => {
                 href={`https://web-beta-six-81.vercel.app/explore?category=${domain.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#18191B] border border-[#2A2D30] hover:border-[#3C6B4D]/60 hover:bg-[#1E2022] p-5 rounded-2xl transition-all group flex flex-col justify-between shadow-md"
+                className="bg-[#18191B] border border-[#2A2D30] hover:border-white/30 hover:bg-[#1E2022] p-5 rounded-2xl transition-all group flex flex-col justify-between shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#72706C]">
                       {domain.id}
                     </span>
-                    <span className="text-[10px] font-mono text-emerald-400 bg-[#3C6B4D]/15 px-2 py-0.5 rounded-md border border-[#3C6B4D]/30">
+                    <span className="text-[10px] font-mono text-[#D4AF37] bg-white/10 px-2 py-0.5 rounded-md border border-white/20">
                       {domain.count}
                     </span>
                   </div>
                   <h3 className="text-sm font-extrabold text-[#ECEBE9] group-hover:text-white transition-colors flex items-center justify-between">
                     <span>{domain.name}</span>
-                    <ArrowUpRight size={14} className="text-[#72706C] group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight size={14} className="text-[#72706C] group-hover:text-[#D4AF37] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </h3>
                   <p className="text-xs text-[#A3A09B] mt-2 leading-relaxed">{domain.desc}</p>
                 </div>

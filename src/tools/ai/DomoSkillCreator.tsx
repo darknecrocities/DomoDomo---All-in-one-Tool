@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   Sliders, Download, Upload, BookOpen, Trash2, 
   Info, FileText, Check, Sparkles, AlertCircle,
-  ChevronDown, ChevronUp, ExternalLink, Globe
+  ChevronDown, ChevronUp, ExternalLink, Globe, Plus, X
 } from 'lucide-react';
 
 import { PREMADE_SKILLS } from './data/premadeSkills';
@@ -163,7 +163,7 @@ ${skillForm.systemInstructions}
       {/* Alert message notification */}
       {alertMsg && (
         <div className={`fixed top-5 right-5 z-50 flex items-center gap-2 px-4 py-3 rounded-xl shadow-lg border animate-slideIn ${
-          alertMsg.type === 'success' ? 'bg-[#3C6B4D]/90 text-emerald-400 border-emerald-500/25' : 'bg-rose-950/90 text-rose-400 border-rose-500/30'
+          alertMsg.type === 'success' ? 'bg-[#18191B] text-[#D4AF37] border-[#D4AF37]/40' : 'bg-rose-950/90 text-rose-400 border-rose-500/30'
         }`}>
           {alertMsg.type === 'success' ? <Check size={16} /> : <AlertCircle size={16} />}
           <span className="text-xs font-semibold">{alertMsg.text}</span>
@@ -173,7 +173,7 @@ ${skillForm.systemInstructions}
       {/* Header Banner */}
       <div className="glass-card bg-[#18191B] p-6 border border-[#2A2D30] rounded-2xl relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-1.5 z-10">
-          <span className="text-[10px] bg-[#3C6B4D]/15 text-emerald-400 border border-[#3C6B4D]/25 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-1 w-fit">
+          <span className="text-[10px] bg-white/10 text-[#D4AF37] border border-white/20 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-1 w-fit">
             <Sparkles size={10} />
             <span>Local AI Customization</span>
           </span>
@@ -187,7 +187,7 @@ ${skillForm.systemInstructions}
             href="https://web-beta-six-81.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="py-2 px-3 bg-[#111213] border border-[#2A2D30] hover:border-[#3C6B4D]/60 text-emerald-400 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm"
+            className="py-2 px-3 bg-[#111213] border border-[#2A2D30] hover:border-white/30 text-[#D4AF37] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm"
             title="Explore skills on DomoSkills Marketplace"
           >
             <Globe size={13} />
@@ -201,7 +201,7 @@ ${skillForm.systemInstructions}
             className="py-2 px-3 bg-[#111213] border border-[#2A2D30] hover:border-[#3C6B4D]/60 text-[#ECEBE9] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all"
             title="Submit your created skill to DomoSkills"
           >
-            <Sparkles size={13} className="text-emerald-400" />
+            <Sparkles size={13} className="text-[#D4AF37]" />
             <span>Submit to Web</span>
             <ExternalLink size={10} />
           </a>
@@ -219,19 +219,19 @@ ${skillForm.systemInstructions}
           </button>
           <button
             onClick={handleSaveToLibrary}
-            className="py-2 px-4 bg-[#3C6B4D] hover:bg-[#2E533B] text-white rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-md shadow-emerald-950/20 transition-colors"
+            className="py-2 px-4 bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-[#0D0D0D] rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-md transition-colors"
           >
             <Check size={14} />
             <span>Save to Library</span>
           </button>
         </div>
-        <div className="absolute right-0 top-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16"></div>
+        <div className="absolute right-0 top-0 w-64 h-64 bg-white/5 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16"></div>
       </div>
 
       {/* DomoSkills Community Callout Banner */}
       <div className="bg-[#18191B] border border-[#2A2D30] rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-md">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-[#3C6B4D]/15 border border-[#3C6B4D]/30 flex items-center justify-center text-emerald-400 shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-[#D4AF37] shrink-0">
             <Sparkles size={14} />
           </div>
           <div>
@@ -245,7 +245,7 @@ ${skillForm.systemInstructions}
           href="https://web-beta-six-81.vercel.app/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#3C6B4D]/15 hover:bg-[#3C6B4D]/25 border border-[#3C6B4D]/40 text-emerald-400 font-bold text-xs shrink-0 transition-all"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-[#D4AF37] font-bold text-xs shrink-0 transition-all"
         >
           <span>Browse DomoSkills Marketplace</span>
           <ExternalLink size={12} />
@@ -299,11 +299,12 @@ ${skillForm.systemInstructions}
                         const nextTools = active ? skillForm.tools.filter(t => t !== tool) : [...skillForm.tools, tool];
                         setSkillForm({ ...skillForm, tools: nextTools });
                       }}
-                      className={`p-2 rounded-lg border text-[10px] font-bold text-left transition-all ${
-                        active ? 'bg-[#3C6B4D]/10 border-[#3C6B4D] text-emerald-400 font-extrabold' : 'bg-[#18191B] border-[#2A2D30] text-[#72706C] hover:border-[#2A2D30]/80'
+                      className={`p-2 rounded-lg border text-[10px] font-bold text-left transition-all flex items-center gap-1.5 ${
+                        active ? 'bg-white/10 border-[#D4AF37]/50 text-[#D4AF37] font-extrabold' : 'bg-[#18191B] border-[#2A2D30] text-[#72706C] hover:border-[#2A2D30]/80'
                       }`}
                     >
-                      {active ? '✓ ' : '+ '} {tool.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
+                      {active ? <Check size={10} className="shrink-0" /> : <Plus size={10} className="shrink-0" />}
+                      <span>{tool.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}</span>
                     </button>
                   );
                 })}
@@ -375,9 +376,10 @@ ${skillForm.systemInstructions}
                     <span>{rule}</span>
                     <button 
                       onClick={() => setSkillForm({ ...skillForm, rules: skillForm.rules.filter((_, idx) => idx !== i) })} 
-                      className="text-rose-400 hover:text-rose-500 font-bold"
+                      className="text-rose-400 hover:text-rose-500 p-0.5"
+                      title="Remove rule"
                     >
-                      ✕
+                      <X size={10} />
                     </button>
                   </span>
                 ))
@@ -434,11 +436,11 @@ ${skillForm.systemInstructions}
                   >
                     <div className="flex justify-between items-start">
                       <div className="cursor-pointer flex-1" onClick={() => setSkillForm(preset)}>
-                        <h4 className="text-xs font-bold text-[#ECEBE9] group-hover:text-emerald-400 transition-colors">{preset.name}</h4>
+                        <h4 className="text-xs font-bold text-[#ECEBE9] group-hover:text-[#D4AF37] transition-colors">{preset.name}</h4>
                         <p className="text-[10px] text-[#A3A09B] leading-relaxed mt-0.5">{preset.description}</p>
                       </div>
                       <div className="flex items-center gap-1.5 ml-2 shrink-0">
-                        <span className="text-[8px] bg-[#3C6B4D]/10 text-emerald-400 px-1.5 py-0.5 rounded font-mono font-bold uppercase">Premade</span>
+                        <span className="text-[8px] bg-white/10 text-[#D4AF37] px-1.5 py-0.5 rounded font-mono font-bold uppercase">Premade</span>
                         <button
                           onClick={(e) => toggleExpand(preset.name, e)}
                           className="p-1 bg-[#18191B] border border-[#2A2D30] hover:border-[#3C6B4D]/50 rounded-lg text-[#72706C] hover:text-[#ECEBE9] transition-colors"
@@ -494,7 +496,7 @@ ${skillForm.systemInstructions}
                   >
                     <div className="flex justify-between items-start">
                       <div className="cursor-pointer flex-1" onClick={() => setSkillForm(custom)}>
-                        <h4 className="text-xs font-bold text-[#ECEBE9] group-hover:text-emerald-400 transition-colors">{custom.name}</h4>
+                        <h4 className="text-xs font-bold text-[#ECEBE9] group-hover:text-[#D4AF37] transition-colors">{custom.name}</h4>
                         <p className="text-[10px] text-[#A3A09B] leading-relaxed mt-0.5 pr-14">{custom.description}</p>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
@@ -564,7 +566,7 @@ ${skillForm.systemInstructions}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#A3A09B] leading-relaxed">
           <div className="space-y-2">
             <h4 className="font-bold text-[#ECEBE9] flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></span>
               <span>1. Defining Capabilities</span>
             </h4>
             <p>
@@ -574,7 +576,7 @@ ${skillForm.systemInstructions}
 
           <div className="space-y-2">
             <h4 className="font-bold text-[#ECEBE9] flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></span>
               <span>2. Attaching to Agents</span>
             </h4>
             <p>
@@ -584,7 +586,7 @@ ${skillForm.systemInstructions}
 
           <div className="space-y-2">
             <h4 className="font-bold text-[#ECEBE9] flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></span>
               <span>3. Portable Skill Files</span>
             </h4>
             <p>

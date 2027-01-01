@@ -290,7 +290,7 @@ const PRESET_WORKFLOWS: WorkflowPreset[] = [
         subtitle: 'Collection: doc_chunks',
         category: 'Embeddings',
         iconName: 'Sparkles',
-        color: '#059669',
+        color: '#D4AF37',
         x: 380,
         y: 200,
         status: 'completed',
@@ -466,7 +466,7 @@ const PRESET_WORKFLOWS: WorkflowPreset[] = [
         subtitle: 'text-embedding-3-small',
         category: 'Embeddings',
         iconName: 'Sparkles',
-        color: '#059669',
+        color: '#D4AF37',
         x: 680,
         y: 630,
         status: 'completed',
@@ -564,7 +564,7 @@ const PRESET_WORKFLOWS: WorkflowPreset[] = [
         subtitle: 'post: issue_comment',
         category: 'Integrations',
         iconName: 'Code',
-        color: '#059669',
+        color: '#D4AF37',
         x: 760,
         y: 200,
         status: 'completed',
@@ -699,7 +699,7 @@ const PRESET_WORKFLOWS: WorkflowPreset[] = [
         subtitle: 'export: ui_metrics.json',
         category: 'Export',
         iconName: 'Download',
-        color: '#059669',
+        color: '#D4AF37',
         x: 780,
         y: 190,
         status: 'completed',
@@ -1959,8 +1959,8 @@ User Question: ${incomingQuery}`;
     if (!text) return null;
 
     const textColorClass = isUser ? 'text-white' : 'text-[#ECEBE9]';
-    const headingColorClass = isUser ? 'text-emerald-200 font-extrabold' : 'text-[#3C6B4D] font-extrabold';
-    const bulletColorClass = isUser ? 'text-emerald-200 font-bold' : 'text-[#3C6B4D] font-bold';
+    const headingColorClass = isUser ? 'text-[#D4AF37] font-extrabold' : 'text-[#3C6B4D] font-extrabold';
+    const bulletColorClass = isUser ? 'text-[#D4AF37] font-bold' : 'text-[#3C6B4D] font-bold';
 
     const lines = text.split('\n');
     const elements: React.ReactNode[] = [];
@@ -1999,7 +1999,7 @@ User Question: ${incomingQuery}`;
         } else if (token.startsWith('`') && token.endsWith('`')) {
           parts.push(
             <code key={`c-${match.index}`} className={`px-1.5 py-0.5 rounded font-mono text-[11px] ${
-              isUser ? 'bg-[#18191B]/60 border border-white/20 text-emerald-200' : 'bg-[#18191B] border border-[#2A2D30] text-[#10A37F]'
+              isUser ? 'bg-[#18191B]/60 border border-white/20 text-[#D4AF37]' : 'bg-[#18191B] border border-[#2A2D30] text-[#D4AF37]'
             }`}>
               {token.slice(1, -1)}
             </code>
@@ -2246,7 +2246,7 @@ User Question: ${incomingQuery}`;
                   </div>
 
                   <div className="shrink-0 flex items-center gap-1">
-                    {node.status === 'completed' && <CheckCircle size={14} className="text-emerald-500" />}
+                    {node.status === 'completed' && <CheckCircle size={14} className="text-[#D4AF37]" />}
                     {node.status === 'running' && <span className="w-2.5 h-2.5 rounded-full bg-[#3C6B4D] animate-ping" />}
                     {node.status === 'deactivated' && <span className="text-[9px] text-[#72706C] font-mono">(Deactivated)</span>}
                   </div>
@@ -2332,7 +2332,7 @@ User Question: ${incomingQuery}`;
           <button onClick={() => handleAddNode('agent')} className="p-2 hover:bg-[#111213] rounded-xl text-[#3C6B4D] transition-all group relative" title="Add AI Agent">
             <Bot size={16} />
           </button>
-          <button onClick={() => handleAddNode('llm')} className="p-2 hover:bg-[#111213] rounded-xl text-emerald-400 transition-all group relative" title="Add Local LLM">
+          <button onClick={() => handleAddNode('llm')} className="p-2 hover:bg-[#111213] rounded-xl text-[#D4AF37] transition-all group relative" title="Add Local LLM">
             <Cpu size={16} />
           </button>
           <button onClick={() => handleAddNode('vector_store')} className="p-2 hover:bg-[#111213] rounded-xl text-red-400 transition-all group relative" title="Add Vector Store">
@@ -2360,7 +2360,7 @@ User Question: ${incomingQuery}`;
           <button onClick={handleResetZoom} className="p-1.5 hover:bg-[#111213] rounded-xl text-[#72706C] hover:text-[#ECEBE9] transition-all" title="Reset Zoom (100%)">
             <RotateCcw size={14} />
           </button>
-          <button onClick={handleFitView} className="p-1.5 hover:bg-[#111213] rounded-xl text-[#3C6B4D] hover:text-emerald-400 transition-all" title="Fit View to Screen">
+          <button onClick={handleFitView} className="p-1.5 hover:bg-[#111213] rounded-xl text-[#3C6B4D] hover:text-[#D4AF37] transition-all" title="Fit View to Screen">
             <Maximize2 size={14} />
           </button>
           <span className="px-2 text-[10px] font-mono font-bold text-[#3C6B4D]">
@@ -2452,7 +2452,7 @@ User Question: ${incomingQuery}`;
                           }`}
                         >
                           <div className="leading-relaxed">{renderFormattedChatMessage(msg.text, isUser)}</div>
-                          <span className={`text-[9px] font-mono block mt-1 text-right ${isUser ? 'text-emerald-200/70' : 'text-[#72706C]'}`}>
+                          <span className={`text-[9px] font-mono block mt-1 text-right ${isUser ? 'text-white/70' : 'text-[#72706C]'}`}>
                             {msg.time}
                           </span>
                         </div>
@@ -2488,7 +2488,7 @@ User Question: ${incomingQuery}`;
                           isSel ? 'bg-[#18191B] border border-[#3C6B4D] text-[#ECEBE9]' : 'hover:bg-[#18191B]/50 text-[#72706C]'
                         }`}
                       >
-                        <CheckCircle size={12} className="text-emerald-400 shrink-0" />
+                        <CheckCircle size={12} className="text-[#D4AF37] shrink-0" />
                         <span className="truncate font-bold text-[11px] flex-1">{log.title}</span>
                       </button>
                     );
@@ -2525,7 +2525,7 @@ User Question: ${incomingQuery}`;
                         </div>
                         <div className="space-y-2">
                           <span className="text-[10px] text-[#72706C] uppercase font-bold">Node Output Payload JSON</span>
-                          <pre className="p-3 bg-[#111213] border border-[#2A2D30] rounded-xl text-[11px] text-emerald-400 leading-relaxed overflow-x-auto">
+                          <pre className="p-3 bg-[#111213] border border-[#2A2D30] rounded-xl text-[11px] text-[#ECEBE9] leading-relaxed overflow-x-auto">
                             {JSON.stringify(currentLog.payload, null, 2)}
                           </pre>
                         </div>
@@ -2616,7 +2616,7 @@ User Question: ${incomingQuery}`;
                   </span>
                   <button
                     onClick={() => { setMcpTutorialServer(serverKey); setShowMcpTutorial(true); }}
-                    className="text-[9px] font-bold text-[#3C6B4D] hover:text-emerald-400 flex items-center gap-1 border border-[#3C6B4D]/30 rounded-lg px-2 py-0.5 transition-all"
+                    className="text-[9px] font-bold text-[#3C6B4D] hover:text-[#D4AF37] flex items-center gap-1 border border-[#3C6B4D]/30 rounded-lg px-2 py-0.5 transition-all"
                   >
                     <Info size={10} /> Tutorial
                   </button>
@@ -2732,7 +2732,7 @@ User Question: ${incomingQuery}`;
                   href={serverDef.docsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-[9px] text-[#3C6B4D] hover:text-emerald-400 font-bold transition-colors"
+                  className="flex items-center gap-1 text-[9px] text-[#3C6B4D] hover:text-[#D4AF37] font-bold transition-colors"
                 >
                   <ExternalLink size={9} /> View {serverDef.label} MCP Docs
                 </a>

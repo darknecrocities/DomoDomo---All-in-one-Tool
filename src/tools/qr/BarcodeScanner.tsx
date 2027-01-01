@@ -442,7 +442,7 @@ export const BarcodeScannerTool = () => {
             <div className="flex flex-col gap-2.5 pt-2.5 border-t border-slate-800/80">
               <span className="text-xs text-slate-550 font-bold uppercase tracking-wider">Decoded Content</span>
               
-              <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-900 text-xs font-mono text-emerald-400 break-all leading-relaxed relative group">
+              <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-900 text-xs font-mono text-white break-all leading-relaxed relative group">
                 {result}
                 <button
                   onClick={() => {
@@ -453,7 +453,7 @@ export const BarcodeScannerTool = () => {
                   }}
                   className="absolute right-2 top-2 p-1.5 bg-slate-900 border border-slate-800 rounded text-slate-400 hover:text-white transition-colors"
                 >
-                  {copied ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
+                  {copied ? <Check size={11} className="text-[#D4AF37]" /> : <Copy size={11} />}
                 </button>
               </div>
 
@@ -470,10 +470,10 @@ export const BarcodeScannerTool = () => {
                 const matched = MOCK_PRODUCTS[valOnly];
                 if (matched) {
                   return (
-                    <div className="bg-emerald-950/20 border border-emerald-900/40 p-3 rounded-xl flex items-center gap-3">
-                      <Tag size={18} className="text-emerald-400 shrink-0" />
+                    <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 p-3 rounded-xl flex items-center gap-3">
+                      <Tag size={18} className="text-[#D4AF37] shrink-0" />
                       <div className="flex flex-col text-[10px] leading-relaxed">
-                        <span className="font-bold text-emerald-400">Match Found: {matched.name}</span>
+                        <span className="font-bold text-[#D4AF37]">Match Found: {matched.name}</span>
                         <span className="text-slate-450">Brand: {matched.brand} | Retail: {matched.price}</span>
                       </div>
                     </div>
@@ -497,7 +497,7 @@ export const BarcodeScannerTool = () => {
             <div className="flex items-center gap-2">
               {inventory.length > 0 && (
                 <>
-                  <button onClick={handleExportCSV} className="text-slate-500 hover:text-emerald-400 transition-colors" title="Export CSV">
+                  <button onClick={handleExportCSV} className="text-slate-500 hover:text-white transition-colors" title="Export CSV">
                     <Download size={13} />
                   </button>
                   <button onClick={clearInventory} className="text-slate-550 hover:text-rose-450 transition-colors" title="Clear All">
@@ -519,7 +519,7 @@ export const BarcodeScannerTool = () => {
                     </div>
                     <div className="flex items-center gap-1 bg-slate-900 border border-slate-800 rounded px-1">
                       <button onClick={() => adjustQuantity(item.id, -1)} className="p-0.5 text-slate-400 hover:text-white"><Minus size={9} /></button>
-                      <span className="text-[10px] font-mono text-emerald-400 font-bold px-1.5">{item.quantity}</span>
+                      <span className="text-[10px] font-mono text-[#D4AF37] font-bold px-1.5">{item.quantity}</span>
                       <button onClick={() => adjustQuantity(item.id, 1)} className="p-0.5 text-slate-400 hover:text-white"><Plus size={9} /></button>
                     </div>
                   </div>

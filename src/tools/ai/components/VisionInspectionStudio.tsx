@@ -360,7 +360,7 @@ export const VisionInspectionStudio: React.FC<VisionInspectionStudioProps> = ({
                     <span className="text-xs font-mono font-extrabold text-[#ECEBE9]">{m.name}</span>
                     <div className="flex items-center gap-1">
                       {m.supportsVision ? (
-                        <span className="text-[9px] font-mono font-bold bg-emerald-500/10 text-emerald-400 px-1.5 py-0.5 rounded border border-emerald-500/20">
+                        <span className="text-[9px] font-mono font-bold bg-[#D4AF37]/10 text-[#D4AF37] px-1.5 py-0.5 rounded border border-[#D4AF37]/30">
                           VISION
                         </span>
                       ) : (
@@ -467,13 +467,13 @@ export const VisionInspectionStudio: React.FC<VisionInspectionStudioProps> = ({
         <div className="lg:col-span-6 bg-[#18191B] border border-[#2A2D30] p-4 rounded-2xl space-y-3">
           <div className="flex items-center justify-between border-b border-[#2A2D30] pb-2">
             <span className="text-xs font-extrabold text-[#ECEBE9] flex items-center gap-2">
-              <CheckCircle2 size={14} className="text-emerald-400" /> Vision Model Inspection Output
+              <CheckCircle2 size={14} className="text-[#D4AF37]" /> Vision Model Inspection Output
             </span>
-            <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+            <span className="text-[10px] font-mono text-[#D4AF37] font-bold bg-[#D4AF37]/10 px-2 py-0.5 rounded border border-[#D4AF37]/30">
               Active: {selectedVisionModel}
             </span>
           </div>
-          <pre className="p-4 bg-[#111213] border border-[#2A2D30] rounded-xl text-xs text-emerald-400 font-mono leading-relaxed overflow-x-auto h-80 whitespace-pre-wrap">
+          <pre className="p-4 bg-[#111213] border border-[#2A2D30] rounded-xl text-xs text-[#ECEBE9] font-mono leading-relaxed overflow-x-auto h-80 whitespace-pre-wrap">
             {vqaOutput || '// Upload an image and click "Analyze Image with Vision Model" to inspect output...'}
           </pre>
         </div>

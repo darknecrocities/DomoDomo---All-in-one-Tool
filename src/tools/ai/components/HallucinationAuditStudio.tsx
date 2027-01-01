@@ -87,7 +87,7 @@ export const HallucinationAuditStudio: React.FC<HallucinationAuditStudioProps> =
             <span
               className={`px-3 py-1 rounded-xl text-xs font-mono font-extrabold ${
                 auditScore >= 90
-                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                  ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30'
                   : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
               }`}
             >

@@ -130,7 +130,7 @@ export const ModelLatencyBenchmarkerTool: React.FC = () => {
               <span className="text-sm font-bold text-[#ECEBE9] block">{fileDetails?.name || 'No model loaded'}</span>
               {fileDetails && (
                 <span className="text-[11px] text-[#72706C]">
-                  Format: <strong className="text-[#10B981]">{fileDetails.format}</strong> | Size: {fileDetails.size} KB
+                  Format: <strong className="text-[#D4AF37]">{fileDetails.format}</strong> | Size: {fileDetails.size} KB
                 </span>
               )}
             </div>
@@ -148,7 +148,7 @@ export const ModelLatencyBenchmarkerTool: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 animate-fadeIn">
             <div className="p-4 bg-[#141517] border border-[#2A2D30] rounded-2xl">
               <span className="text-xs text-[#72706C] block">Avg Inference Latency</span>
-              <span className="text-2xl font-extrabold text-[#10B981] font-mono">{results.avgLatencyMs} ms</span>
+              <span className="text-2xl font-extrabold text-[#D4AF37] font-mono">{results.avgLatencyMs} ms</span>
             </div>
             <div className="p-4 bg-[#141517] border border-[#2A2D30] rounded-2xl">
               <span className="text-xs text-[#72706C] block">P90 Percentile</span>

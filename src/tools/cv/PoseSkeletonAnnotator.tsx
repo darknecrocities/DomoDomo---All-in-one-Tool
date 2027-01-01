@@ -134,7 +134,7 @@ export const PoseSkeletonAnnotatorTool: React.FC = () => {
 
         ctx.beginPath();
         ctx.arc(x, y, isSelected ? 8 : 6, 0, Math.PI * 2);
-        ctx.fillStyle = kp.visibility === 2 ? '#10B981' : '#F59E0B';
+        ctx.fillStyle = kp.visibility === 2 ? '#FFFFFF' : '#F59E0B';
         ctx.fill();
         ctx.strokeStyle = isSelected ? '#FFFFFF' : '#000000';
         ctx.lineWidth = 2;
@@ -296,7 +296,7 @@ export const PoseSkeletonAnnotatorTool: React.FC = () => {
                       setNodeVisibility(kp.id, 2);
                     }}
                     className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      kp.visibility === 2 ? 'bg-[#10B981] text-white' : 'bg-[#111213] text-[#72706C]'
+                      kp.visibility === 2 ? 'bg-[#D4AF37] text-black' : 'bg-[#111213] text-[#72706C]'
                     }`}
                   >
                     Visible

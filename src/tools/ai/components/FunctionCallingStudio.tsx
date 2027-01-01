@@ -303,7 +303,7 @@ export const FunctionCallingStudio: React.FC<FunctionCallingStudioProps> = ({
             {toolsList.map(tool => (
               <div key={tool.name} className="bg-[#111213] border border-[#2A2D30] p-3 rounded-xl space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-emerald-400">{tool.name}</span>
+                  <span className="text-xs font-mono font-bold text-[#D4AF37]">{tool.name}</span>
                   <div className="flex items-center gap-2">
                     <span className="text-[9px] font-mono bg-[#3C6B4D]/20 text-[#3C6B4D] px-1.5 py-0.5 rounded">FUNCTION</span>
                     {toolsList.length > 1 && (
@@ -344,7 +344,7 @@ export const FunctionCallingStudio: React.FC<FunctionCallingStudioProps> = ({
                       <span className="text-[#3C6B4D] font-bold">STEP {step.step}: {step.action}</span>
                       <span className="text-[10px] bg-[#3C6B4D]/20 text-[#3C6B4D] px-2 py-0.5 rounded font-mono uppercase">{step.status}</span>
                     </div>
-                    {step.tool && <div className="text-[11px] text-emerald-400">Tool: {step.tool}</div>}
+                    {step.tool && <div className="text-[11px] text-[#D4AF37]">Tool: {step.tool}</div>}
                     {step.content && <p className="text-xs text-[#ECEBE9] font-sans leading-relaxed pt-1">{step.content}</p>}
                   </div>
                 ))}

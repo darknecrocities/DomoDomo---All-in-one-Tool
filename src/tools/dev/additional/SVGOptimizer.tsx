@@ -247,7 +247,7 @@ export const SVGOptimizerTool = () => {
                 onClick={handleCopy}
                 className="py-1 px-3 bg-slate-900 border border-slate-800 text-slate-350 hover:text-white rounded-lg text-xs font-semibold flex items-center gap-1.5"
               >
-                {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                 <span>{copied ? 'Copied!' : 'Copy'}</span>
               </button>
               <button

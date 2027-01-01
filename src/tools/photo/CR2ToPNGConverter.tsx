@@ -385,13 +385,13 @@ export const CR2ToPNGConverterTool: React.FC = () => {
       {/* Top Header & Overview */}
       <div className="glass-card p-6 border border-slate-800 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gradient-to-r from-slate-950/60 via-[#18191B] to-slate-950/60">
         <div className="flex items-center gap-4">
-          <div className="p-3.5 bg-emerald-950/40 rounded-2xl border border-emerald-800/40 text-emerald-400 shadow-lg shadow-emerald-950/30">
+          <div className="p-3.5 bg-white/10 rounded-2xl border border-white/20 text-[#D4AF37] shadow-lg shadow-black/40">
             <Camera size={28} />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-bold text-slate-100">CR2 to PNG Converter</h2>
-              <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full">
+              <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-white/10 text-[#D4AF37] border border-white/20 rounded-full">
                 High Quality / Zero-Corruption
               </span>
             </div>
@@ -405,7 +405,7 @@ export const CR2ToPNGConverterTool: React.FC = () => {
         <div className="flex items-center gap-3 w-full md:w-auto">
           <button
             onClick={handleLoadDemoSample}
-            className="btn-secondary text-xs flex items-center justify-center gap-1.5 px-3.5 py-2 w-full md:w-auto border-emerald-800/40 text-emerald-300 hover:bg-emerald-950/30"
+            className="btn-secondary text-xs flex items-center justify-center gap-1.5 px-3.5 py-2 w-full md:w-auto border-white/20 text-white hover:bg-white/10"
           >
             <Sparkles size={14} />
             <span>Load Sample CR2</span>
@@ -434,9 +434,9 @@ export const CR2ToPNGConverterTool: React.FC = () => {
             <div
               onDrop={handleDrop}
               onDragOver={(e) => e.preventDefault()}
-              className="glass-card p-10 border-2 border-dashed border-slate-800 hover:border-emerald-600/50 rounded-2xl flex flex-col items-center justify-center gap-4 text-center transition-all bg-[#18191B]/60 min-h-[360px]"
+              className="glass-card p-10 border-2 border-dashed border-slate-800 hover:border-white/30 rounded-2xl flex flex-col items-center justify-center gap-4 text-center transition-all bg-[#18191B]/60 min-h-[360px]"
             >
-              <div className="p-4 bg-emerald-950/30 rounded-full border border-emerald-800/40 text-emerald-400">
+              <div className="p-4 bg-white/10 rounded-full border border-white/20 text-[#D4AF37]">
                 <Upload size={36} />
               </div>
               <div className="flex flex-col gap-1 max-w-md">
@@ -475,13 +475,13 @@ export const CR2ToPNGConverterTool: React.FC = () => {
                     Queue ({items.length} {items.length === 1 ? 'file' : 'files'})
                   </span>
                   {completedCount > 0 && (
-                    <span className="px-2 py-0.5 text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 rounded border border-emerald-500/20">
+                    <span className="px-2 py-0.5 text-[10px] font-semibold bg-white/10 text-[#D4AF37] rounded border border-white/20">
                       {completedCount} / {items.length} Converted
                     </span>
                   )}
                 </div>
                 <div className="flex items-center gap-2">
-                  <label className="text-[11px] text-emerald-400 hover:text-emerald-300 cursor-pointer font-medium px-2 py-1 bg-slate-900 border border-slate-800 rounded hover:border-slate-700">
+                  <label className="text-[11px] text-white hover:text-[#D4AF37] cursor-pointer font-medium px-2 py-1 bg-slate-900 border border-slate-800 rounded hover:border-slate-700">
                     + Add More
                     <input
                       type="file"
@@ -513,7 +513,7 @@ export const CR2ToPNGConverterTool: React.FC = () => {
                       key={item.id}
                       className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3 rounded-xl border transition-all ${
                         activeInspectId === item.id
-                          ? 'border-emerald-500/60 bg-emerald-950/20'
+                          ? 'border-white/30 bg-white/10'
                           : 'border-slate-850 bg-slate-900/40 hover:border-slate-700'
                       }`}
                     >
@@ -545,7 +545,7 @@ export const CR2ToPNGConverterTool: React.FC = () => {
                             {item.width && item.height && (
                               <>
                                 <span>•</span>
-                                <span className="text-emerald-400 font-mono">
+                                <span className="text-[#D4AF37] font-mono">
                                   {item.width} × {item.height} ({item.metadata?.megapixels || 'High-Res'})
                                 </span>
                               </>
@@ -565,11 +565,11 @@ export const CR2ToPNGConverterTool: React.FC = () => {
                             <div className="flex items-center gap-2 mt-1.5">
                               <div className="w-28 bg-slate-800 rounded-full h-1.5 overflow-hidden">
                                 <div
-                                  className="bg-emerald-500 h-full transition-all duration-300"
+                                  className="bg-[#D4AF37] h-full transition-all duration-300"
                                   style={{ width: `${item.progress}%` }}
                                 />
                               </div>
-                              <span className="text-[10px] text-emerald-400 animate-pulse">
+                              <span className="text-[10px] text-[#D4AF37] animate-pulse">
                                 {item.status === 'extracting'
                                   ? 'Parsing IFD...'
                                   : 'Encoding PNG...'}
@@ -602,7 +602,7 @@ export const CR2ToPNGConverterTool: React.FC = () => {
                             </button>
                             <button
                               onClick={() => handleDownloadSingle(item)}
-                              className="px-2.5 py-1 text-xs bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 rounded border border-emerald-600/40 flex items-center gap-1"
+                              className="px-2.5 py-1 text-xs bg-white/10 hover:bg-white/20 text-white rounded border border-white/20 flex items-center gap-1"
                               title="Download Lossless PNG"
                             >
                               <Download size={12} />
@@ -614,7 +614,7 @@ export const CR2ToPNGConverterTool: React.FC = () => {
                         {item.status === 'queued' && (
                           <button
                             onClick={() => processSingleItem(item)}
-                            className="px-2.5 py-1 text-xs bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 rounded border border-emerald-600/40 flex items-center gap-1"
+                            className="px-2.5 py-1 text-xs bg-white/10 hover:bg-white/20 text-white rounded border border-white/20 flex items-center gap-1"
                           >
                             <RefreshCw size={12} />
                             <span>Convert</span>
@@ -641,7 +641,7 @@ export const CR2ToPNGConverterTool: React.FC = () => {
         <div className="lg:col-span-4 flex flex-col gap-6">
           {/* Action Card */}
           <div className="glass-card p-6 border border-slate-800 rounded-2xl flex flex-col gap-4 bg-[#18191B]/80">
-            <h3 className="text-sm font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2 border-b border-slate-800 pb-3">
+            <h3 className="text-sm font-bold text-[#D4AF37] uppercase tracking-wider flex items-center gap-2 border-b border-slate-800 pb-3">
               <Layers size={16} /> Batch Operations
             </h3>
 
@@ -652,7 +652,7 @@ export const CR2ToPNGConverterTool: React.FC = () => {
               </div>
               <div className="flex justify-between items-center text-xs text-slate-400">
                 <span>Converted:</span>
-                <span className="font-mono text-emerald-400 font-bold">{completedCount}</span>
+                <span className="font-mono text-[#D4AF37] font-bold">{completedCount}</span>
               </div>
               <div className="flex justify-between items-center text-xs text-slate-400">
                 <span>Output Format:</span>
@@ -667,7 +667,7 @@ export const CR2ToPNGConverterTool: React.FC = () => {
                   type="checkbox"
                   checked={autoOrient}
                   onChange={(e) => setAutoOrient(e.target.checked)}
-                  className="rounded border-slate-700 bg-slate-900 text-emerald-500 focus:ring-emerald-500/20"
+                  className="rounded border-slate-700 bg-slate-900 accent-[#D4AF37]"
                 />
                 <span>Auto-orient based on Exif sensor</span>
               </label>
@@ -681,7 +681,7 @@ export const CR2ToPNGConverterTool: React.FC = () => {
               <button
                 onClick={handleConvertAll}
                 disabled={items.length === 0 || isProcessingAll}
-                className="btn-primary w-full text-xs py-2.5 flex items-center justify-center gap-2 font-semibold shadow-lg shadow-emerald-950/40 disabled:opacity-50"
+                className="btn-primary w-full text-xs py-2.5 flex items-center justify-center gap-2 font-semibold shadow-lg shadow-black/40 disabled:opacity-50"
               >
                 {isProcessingAll ? (
                   <>
@@ -699,7 +699,7 @@ export const CR2ToPNGConverterTool: React.FC = () => {
               <button
                 onClick={handleDownloadAllZip}
                 disabled={completedCount === 0 || isZipping}
-                className="btn-secondary w-full text-xs py-2.5 flex items-center justify-center gap-2 border-emerald-800/40 text-emerald-300 hover:bg-emerald-950/30 disabled:opacity-40"
+                className="btn-secondary w-full text-xs py-2.5 flex items-center justify-center gap-2 border-white/20 text-white hover:bg-white/10 disabled:opacity-40"
               >
                 {isZipping ? (
                   <>
@@ -719,7 +719,7 @@ export const CR2ToPNGConverterTool: React.FC = () => {
           {/* Technical Specs & Zero-Corruption Guarantee */}
           <div className="glass-card p-5 border border-slate-800 rounded-2xl flex flex-col gap-3 bg-slate-950/40 text-xs">
             <h4 className="font-bold text-slate-300 flex items-center gap-1.5">
-              <FileCheck size={14} className="text-emerald-400" />
+              <FileCheck size={14} className="text-[#D4AF37]" />
               <span>Zero-Corruption Guarantee</span>
             </h4>
             <p className="text-slate-400 text-[11px] leading-relaxed">
@@ -737,16 +737,16 @@ export const CR2ToPNGConverterTool: React.FC = () => {
 
       {/* Interactive High-Res Viewport / Inspector (DomoDomo Standard) */}
       {activeItem && activeItem.pngUrl && (
-        <div className="glass-card border border-emerald-800/40 rounded-2xl p-6 flex flex-col gap-4 bg-[#18191B]/95 shadow-2xl relative">
+        <div className="glass-card border border-white/20 rounded-2xl p-6 flex flex-col gap-4 bg-[#18191B]/95 shadow-2xl relative">
           <div className="flex justify-between items-center border-b border-slate-800 pb-3">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-emerald-950/40 rounded-lg text-emerald-400 border border-emerald-800/40">
+              <div className="p-2 bg-white/10 rounded-lg text-[#D4AF37] border border-white/20">
                 <Eye size={18} />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-slate-100 flex items-center gap-2">
                   <span>{activeItem.file.name}</span>
-                  <span className="text-[10px] px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full font-mono">
+                  <span className="text-[10px] px-2 py-0.5 bg-white/10 text-[#D4AF37] border border-white/20 rounded-full font-mono">
                     {activeItem.width} × {activeItem.height} ({activeItem.metadata?.megapixels || 'Lossless'})
                   </span>
                 </h3>
@@ -784,34 +784,34 @@ export const CR2ToPNGConverterTool: React.FC = () => {
             <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5 bg-slate-900/90 backdrop-blur border border-slate-700/80 rounded-xl p-1.5 shadow-xl text-slate-200 text-xs">
               <button
                 onClick={handleZoomIn}
-                className="p-1.5 hover:bg-slate-800 rounded text-slate-300 hover:text-emerald-400 transition-colors"
+                className="p-1.5 hover:bg-slate-800 rounded text-slate-300 hover:text-[#D4AF37] transition-colors"
                 title="Zoom In"
               >
                 <ZoomIn size={16} />
               </button>
               <button
                 onClick={handleZoomOut}
-                className="p-1.5 hover:bg-slate-800 rounded text-slate-300 hover:text-emerald-400 transition-colors"
+                className="p-1.5 hover:bg-slate-800 rounded text-slate-300 hover:text-[#D4AF37] transition-colors"
                 title="Zoom Out"
               >
                 <ZoomOut size={16} />
               </button>
               <button
                 onClick={handleResetZoom}
-                className="p-1.5 hover:bg-slate-800 rounded text-slate-300 hover:text-emerald-400 transition-colors"
+                className="p-1.5 hover:bg-slate-800 rounded text-slate-300 hover:text-[#D4AF37] transition-colors"
                 title="Reset Zoom (100%)"
               >
                 <RotateCcw size={16} />
               </button>
               <button
                 onClick={handleFitZoom}
-                className="p-1.5 hover:bg-slate-800 rounded text-slate-300 hover:text-emerald-400 transition-colors"
+                className="p-1.5 hover:bg-slate-800 rounded text-slate-300 hover:text-[#D4AF37] transition-colors"
                 title="Fit to Screen"
               >
                 <Maximize2 size={16} />
               </button>
               <div className="h-4 w-[1px] bg-slate-700 mx-1" />
-              <span className="font-mono text-[11px] px-2 font-semibold text-emerald-400 min-w-[50px] text-center">
+              <span className="font-mono text-[11px] px-2 font-semibold text-[#D4AF37] min-w-[50px] text-center">
                 {Math.round(zoom * 100)}%
               </span>
             </div>

@@ -2,7 +2,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { 
   Cpu, Download, Copy, Check, Search, Settings, Info, 
   CheckCircle, Layers, Globe, Eye, Flame, 
-  Zap, AlertTriangle, Loader2, Play, ChevronDown, ChevronUp
+  Zap, AlertTriangle, Loader2, Play, ChevronDown, ChevronUp,
+  BookOpen, Monitor, Wrench
 } from 'lucide-react';
 import { aiService } from '../../utils/aiService';
 import { handleTextCopy } from '../../utils/sharedHelpers';
@@ -1239,33 +1240,36 @@ export const AIDomoModelLibrary = () => {
       <div className="flex gap-2 font-mono">
         <button
           onClick={() => setActiveTab('catalog')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
+          className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
             activeTab === 'catalog'
-              ? 'bg-[#3C6B4D]/10 text-[#3C6B4D] border-[#3C6B4D]/40 shadow-sm'
+              ? 'bg-white/10 text-white border-white/20 shadow-sm'
               : 'bg-[#18191B] border-[#2A2D30] text-[#A3A09B] hover:text-[#ECEBE9]'
           }`}
         >
-          📚 Model Catalog
+          <BookOpen size={13} />
+          <span>Model Catalog</span>
         </button>
         <button
           onClick={() => setActiveTab('diagnostics')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
+          className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
             activeTab === 'diagnostics'
-              ? 'bg-[#3C6B4D]/10 text-[#3C6B4D] border-[#3C6B4D]/40 shadow-sm'
+              ? 'bg-white/10 text-white border-white/20 shadow-sm'
               : 'bg-[#18191B] border-[#2A2D30] text-[#A3A09B] hover:text-[#ECEBE9]'
           }`}
         >
-          💻 Hardware Diagnostics
+          <Monitor size={13} />
+          <span>Hardware Diagnostics</span>
         </button>
         <button
           onClick={() => setActiveTab('troubleshoot')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
+          className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
             activeTab === 'troubleshoot'
-              ? 'bg-[#3C6B4D]/10 text-[#3C6B4D] border-[#3C6B4D]/40 shadow-sm'
+              ? 'bg-white/10 text-white border-white/20 shadow-sm'
               : 'bg-[#18191B] border-[#2A2D30] text-[#A3A09B] hover:text-[#ECEBE9]'
           }`}
         >
-          🔧 Connection & CORS Setup Guide
+          <Wrench size={13} />
+          <span>Connection & CORS Setup Guide</span>
         </button>
       </div>
 
@@ -1489,7 +1493,7 @@ export const AIDomoModelLibrary = () => {
                                   className="text-[#A3A09B] hover:text-[#3C6B4D] transition-colors p-0.5"
                                   title="Copy command to clipboard"
                                 >
-                                  {copiedId === model.id ? <Check size={11} className="text-green-400" /> : <Copy size={11} />}
+                                  {copiedId === model.id ? <Check size={11} className="text-[#D4AF37]" /> : <Copy size={11} />}
                                 </button>
                               </div>
                             </div>

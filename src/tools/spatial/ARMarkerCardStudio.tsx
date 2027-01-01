@@ -71,13 +71,13 @@ export const ARMarkerCardStudioTool = () => {
       <div className="lg:col-span-8 glass-card p-6 flex flex-col justify-between rounded-2xl border border-[#2A2D30]">
         <div className="flex justify-between items-center bg-[#18191B] p-3 rounded-xl border border-[#2A2D30] z-10">
           <div className="flex items-center gap-2">
-            <QrCode className="w-4 h-4 text-emerald-400" />
+            <QrCode className="w-4 h-4 text-white" />
             <span className="text-xs font-bold text-slate-200">AR Spatial Target Marker & 3D Card</span>
           </div>
 
           <div className="flex items-center gap-1.5 bg-[#111213] p-1 rounded-lg border border-[#2A2D30]">
             <button onClick={() => setZoom(z => Math.max(50, z - 15))} className="p-1 text-slate-400 hover:text-white"><ZoomOut className="w-3.5 h-3.5" /></button>
-            <span className="text-[11px] font-mono font-semibold px-2 text-emerald-400">{zoom}%</span>
+            <span className="text-[11px] font-mono font-semibold px-2 text-white">{zoom}%</span>
             <button onClick={() => setZoom(z => Math.min(200, z + 15))} className="p-1 text-slate-400 hover:text-white"><ZoomIn className="w-3.5 h-3.5" /></button>
             <button onClick={() => setZoom(100)} className="p-1 text-slate-400 hover:text-white"><RotateCcw className="w-3.5 h-3.5" /></button>
           </div>
@@ -90,7 +90,7 @@ export const ARMarkerCardStudioTool = () => {
 
       <div className="lg:col-span-4 flex flex-col gap-6">
         <div className="glass-card p-6 flex flex-col gap-5 rounded-2xl border border-[#2A2D30]">
-          <h3 className="text-emerald-400 font-bold border-b border-[#2A2D30] pb-2 flex items-center gap-2 text-sm uppercase tracking-wider">
+          <h3 className="text-white font-bold border-b border-[#2A2D30] pb-2 flex items-center gap-2 text-sm uppercase tracking-wider">
             <Sparkles className="w-4 h-4" /> AR Card Settings
           </h3>
 

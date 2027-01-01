@@ -203,7 +203,7 @@ export const PBRTextureGeneratorTool = () => {
 
           <div className="flex items-center gap-1.5 bg-[#111213] p-1 rounded-lg border border-[#2A2D30]">
             <button onClick={() => setZoom(z => Math.max(50, z - 15))} className="p-1 text-slate-400 hover:text-white"><ZoomOut className="w-3.5 h-3.5" /></button>
-            <span className="text-[11px] font-mono font-semibold px-2 text-emerald-400">{zoom}%</span>
+            <span className="text-[11px] font-mono font-semibold px-2 text-white">{zoom}%</span>
             <button onClick={() => setZoom(z => Math.min(200, z + 15))} className="p-1 text-slate-400 hover:text-white"><ZoomIn className="w-3.5 h-3.5" /></button>
           </div>
         </div>
@@ -221,18 +221,18 @@ export const PBRTextureGeneratorTool = () => {
       {/* Control Sidebar */}
       <div className="lg:col-span-4 flex flex-col gap-6">
         <div className="glass-card p-6 flex flex-col gap-5 rounded-2xl border border-[#2A2D30]">
-          <h3 className="text-emerald-400 font-bold border-b border-[#2A2D30] pb-2 flex items-center gap-2 text-sm uppercase tracking-wider">
+          <h3 className="text-white font-bold border-b border-[#2A2D30] pb-2 flex items-center gap-2 text-sm uppercase tracking-wider">
             <Sparkles className="w-4 h-4" /> PBR Map Generator
           </h3>
 
           <div className="flex flex-col gap-2">
             <span className="text-xs text-slate-300 font-semibold uppercase">Normal Map Depth</span>
-            <input type="range" min="0.5" max="5.0" step="0.1" value={normalIntensity} onChange={e => setNormalIntensity(parseFloat(e.target.value))} className="w-full accent-emerald-500" />
+            <input type="range" min="0.5" max="5.0" step="0.1" value={normalIntensity} onChange={e => setNormalIntensity(parseFloat(e.target.value))} className="w-full accent-[#D4AF37]" />
           </div>
 
           <div className="flex flex-col gap-2">
             <span className="text-xs text-slate-300 font-semibold uppercase">Roughness Contrast</span>
-            <input type="range" min="0.5" max="3.0" step="0.1" value={roughnessContrast} onChange={e => setRoughnessContrast(parseFloat(e.target.value))} className="w-full accent-emerald-500" />
+            <input type="range" min="0.5" max="3.0" step="0.1" value={roughnessContrast} onChange={e => setRoughnessContrast(parseFloat(e.target.value))} className="w-full accent-[#D4AF37]" />
           </div>
 
           <div className="flex flex-col gap-2 pt-2 border-t border-[#2A2D30]">

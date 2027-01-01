@@ -68,18 +68,18 @@ export const ZeroShotAutoLabelerTool: React.FC = () => {
       // Draw proposals
       proposals.forEach((p) => {
         const [x, y, w, h] = p.bbox;
-        ctx.strokeStyle = '#10B981';
+        ctx.strokeStyle = '#D4AF37';
         ctx.lineWidth = Math.max(3, Math.floor(canvas.width / 250));
         ctx.strokeRect(x * canvas.width, y * canvas.height, w * canvas.width, h * canvas.height);
 
-        ctx.fillStyle = '#10B981';
+        ctx.fillStyle = '#D4AF37';
         const fontSize = Math.max(12, Math.floor(canvas.width / 60));
         ctx.font = `bold ${fontSize}px sans-serif`;
         const text = `${p.label} (${Math.round(p.confidence * 100)}%)`;
         const textWidth = ctx.measureText(text).width;
         
         ctx.fillRect(x * canvas.width, y * canvas.height - fontSize - 6, textWidth + 12, fontSize + 6);
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = '#111213';
         ctx.fillText(text, x * canvas.width + 6, y * canvas.height - 6);
       });
     };
@@ -148,7 +148,7 @@ export const ZeroShotAutoLabelerTool: React.FC = () => {
     <div className="flex flex-col h-[calc(100vh-110px)] bg-[#111213] text-[#ECEBE9] rounded-2xl overflow-hidden border border-[#2A2D30]">
       <div className="flex items-center justify-between px-5 py-3.5 bg-[#18191B] border-b border-[#2A2D30]">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-[#10B981]/20 text-[#10B981] rounded-xl border border-[#10B981]/30">
+          <div className="p-2 bg-white/10 text-[#D4AF37] rounded-xl border border-white/20">
             <Bot size={20} />
           </div>
           <div>
@@ -196,7 +196,7 @@ export const ZeroShotAutoLabelerTool: React.FC = () => {
                 <div key={p.id} className="p-2.5 bg-[#18191B] border border-[#2A2D30] rounded-xl text-xs">
                   <div className="flex justify-between font-semibold text-[#ECEBE9] mb-1">
                     <span>{p.label}</span>
-                    <span className="text-[#10B981] font-mono">{Math.round(p.confidence * 100)}%</span>
+                    <span className="text-[#D4AF37] font-mono">{Math.round(p.confidence * 100)}%</span>
                   </div>
                 </div>
               ))}
@@ -242,7 +242,7 @@ export const ZeroShotAutoLabelerTool: React.FC = () => {
             </div>
           ) : (
             <div className="text-center p-12 max-w-md border-2 border-dashed border-[#2A2D30] rounded-3xl bg-[#141517]/50">
-              <div className="w-16 h-16 rounded-2xl bg-[#10B981]/10 text-[#10B981] flex items-center justify-center mx-auto mb-4 border border-[#10B981]/20">
+              <div className="w-16 h-16 rounded-2xl bg-white/10 text-[#D4AF37] flex items-center justify-center mx-auto mb-4 border border-white/20">
                 <Bot size={32} />
               </div>
               <h3 className="text-base font-bold text-[#ECEBE9] mb-1">Auto-Labeler & Anomaly Inspector</h3>

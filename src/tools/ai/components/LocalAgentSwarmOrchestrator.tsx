@@ -13,7 +13,10 @@ import {
   ArrowLeft,
   Zap,
   Copy,
-  Check
+  Check,
+  RefreshCw,
+  GitFork,
+  Repeat
 } from 'lucide-react';
 import { aiService } from '../../../utils/aiService';
 
@@ -59,7 +62,7 @@ export const LocalAgentSwarmOrchestrator: React.FC<LocalAgentSwarmOrchestratorPr
   const presets: SwarmPreset[] = [
     {
       id: 'trio',
-      title: '🧠 Research & Engineering Trio',
+      title: 'Research & Engineering Trio',
       description: 'Sequential research, code implementation, and security/performance audit.',
       agents: [
         {
@@ -93,7 +96,7 @@ export const LocalAgentSwarmOrchestrator: React.FC<LocalAgentSwarmOrchestratorPr
     },
     {
       id: 'cyber',
-      title: '⚔️ Red Team vs Blue Team Debate',
+      title: 'Red Team vs Blue Team Debate',
       description: 'Offensive threat modeler vs defensive security architect with neutral judge.',
       agents: [
         {
@@ -112,7 +115,7 @@ export const LocalAgentSwarmOrchestrator: React.FC<LocalAgentSwarmOrchestratorPr
           model: availableModels[1] || defaultModel,
           systemPrompt: 'You are a lead SOC defense engineer. Propose strict mitigations, input sanitization, and defense-in-depth countermeasures against identified threats.',
           temperature: 0.2,
-          badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+          badgeColor: 'border-[#D4AF37]/30 text-[#D4AF37] bg-[#D4AF37]/10',
         },
         {
           id: 'judge',
@@ -127,7 +130,7 @@ export const LocalAgentSwarmOrchestrator: React.FC<LocalAgentSwarmOrchestratorPr
     },
     {
       id: 'bug_hunter',
-      title: '🔍 Quad Bug Hunter & Refactoring Team',
+      title: 'Quad Bug Hunter & Refactoring Team',
       description: '4-stage automated bug detection, refactoring, test generation, and documentation.',
       agents: [
         {
@@ -146,7 +149,7 @@ export const LocalAgentSwarmOrchestrator: React.FC<LocalAgentSwarmOrchestratorPr
           model: availableModels[1] || defaultModel,
           systemPrompt: 'Rewrite code for maximum readability, performance, type safety, and modularity.',
           temperature: 0.2,
-          badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+          badgeColor: 'border-[#D4AF37]/30 text-[#D4AF37] bg-[#D4AF37]/10',
         },
         {
           id: 'tester',
@@ -410,9 +413,9 @@ export const LocalAgentSwarmOrchestrator: React.FC<LocalAgentSwarmOrchestratorPr
           </label>
           <div className="space-y-2">
             {[
-              { id: 'pipeline', label: '🔄 Sequential Pipeline', desc: 'Step-by-step context accumulation' },
-              { id: 'parallel', label: '🔀 Parallel Broadcast', desc: 'Independent analysis & synthesis' },
-              { id: 'consensus', label: '🔁 Iterative Debate', desc: 'Multi-round consensus alignment' },
+              { id: 'pipeline', label: 'Sequential Pipeline', desc: 'Step-by-step context accumulation', icon: <RefreshCw size={12} /> },
+              { id: 'parallel', label: 'Parallel Broadcast', desc: 'Independent analysis & synthesis', icon: <GitFork size={12} /> },
+              { id: 'consensus', label: 'Iterative Debate', desc: 'Multi-round consensus alignment', icon: <Repeat size={12} /> },
             ].map((mode) => (
               <button
                 key={mode.id}
@@ -424,7 +427,7 @@ export const LocalAgentSwarmOrchestrator: React.FC<LocalAgentSwarmOrchestratorPr
                 }`}
               >
                 <div>
-                  <div>{mode.label}</div>
+                  <div className="flex items-center gap-1.5">{mode.icon}<span>{mode.label}</span></div>
                   <div className="text-[10px] text-[#72706C] font-normal">{mode.desc}</div>
                 </div>
                 {executionMode === mode.id && <CheckCircle2 size={14} className="text-[#3C6B4D] shrink-0" />}

@@ -218,7 +218,7 @@ export const ZipExtractorTool = () => {
               )}
 
               {successMsg && (
-                <div className="bg-emerald-950/30 border border-emerald-900/50 text-emerald-400 p-3 rounded-xl flex items-start gap-2.5 text-xs">
+                <div className="bg-white/10 border border-white/20 text-[#D4AF37] p-3 rounded-xl flex items-start gap-2.5 text-xs">
                   <Check size={16} className="shrink-0 mt-0.5" />
                   <span>{successMsg}</span>
                 </div>

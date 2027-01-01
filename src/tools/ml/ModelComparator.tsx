@@ -125,7 +125,7 @@ export const ModelComparatorTool: React.FC = () => {
                 <tr key={m.name} className="hover:bg-[#18191B]/50 transition-colors font-mono text-xs">
                   <td className="p-4 font-bold text-[#3C6B4D]">#{idx + 1}</td>
                   <td className="p-4 font-bold text-[#ECEBE9] font-sans">{m.name}</td>
-                  <td className="p-4 text-[#10B981] font-bold">{(m.f1 * 100).toFixed(1)}%</td>
+                  <td className="p-4 text-[#D4AF37] font-bold">{(m.f1 * 100).toFixed(1)}%</td>
                   <td className="p-4 text-[#3B82F6]">{(m.accuracy * 100).toFixed(1)}%</td>
                   <td className="p-4 text-[#A3A09B]">{(m.precision * 100).toFixed(1)}%</td>
                   <td className="p-4 text-[#A3A09B]">{(m.recall * 100).toFixed(1)}%</td>

@@ -114,7 +114,7 @@ ${rules}
         <div className="glass-card p-6 flex flex-col gap-4">
           <h3 className="text-sm font-extrabold text-[#ECEBE9] border-b border-[#2A2D30] pb-2.5 flex items-center justify-between">
             <span className="flex items-center gap-1.5"><Sliders size={15} className="text-[#3C6B4D]" /> Keyframe Editor</span>
-            <span className="text-[10px] bg-[#3C6B4D]/10 text-emerald-400 px-2 py-0.5 rounded font-mono font-bold">{activePercent}% Selected</span>
+            <span className="text-[10px] bg-white/10 text-[#D4AF37] px-2 py-0.5 rounded font-mono font-bold">{activePercent}% Selected</span>
           </h3>
 
           <div className="space-y-4">
@@ -282,7 +282,7 @@ ${rules}
                   style={{ left: `calc(${pct}% * 0.92 + 12px)` }}
                   className={`absolute transform -translate-x-1/2 w-4 h-4 rounded-full cursor-pointer flex items-center justify-center transition-all ${
                     activePercent === pct 
-                      ? 'bg-emerald-500 scale-125 z-20 border border-white' 
+                      ? 'bg-[#D4AF37] scale-125 z-20 border border-white' 
                       : (hasFrame ? 'bg-[#3C6B4D] border border-[#2A2D30] z-10' : 'bg-[#2A2D30] hover:bg-slate-700 w-2 h-2')
                   }`}
                   title={`${pct}% keyframe`}
@@ -319,7 +319,7 @@ ${rules}
               <button
                 onClick={() => setIsPlaying(!isPlaying)}
                 className={`p-1 border rounded-lg text-xs font-bold transition-colors ${
-                  isPlaying ? 'bg-[#3C6B4D]/15 border-[#3C6B4D]/40 text-emerald-400' : 'bg-[#111213] border-[#2A2D30] text-[#A3A09B]'
+                  isPlaying ? 'bg-white/10 border-white/20 text-[#D4AF37]' : 'bg-[#111213] border-[#2A2D30] text-[#A3A09B]'
                 }`}
               >
                 {isPlaying ? 'PAUSE' : 'PLAY'}
@@ -367,7 +367,7 @@ ${rules}
                 onClick={handleCopy}
                 className="py-1 px-3 bg-[#111213] hover:bg-[#1E2022] text-[#A3A09B] hover:text-[#ECEBE9] rounded-lg text-xs font-bold border border-[#2A2D30] flex items-center gap-1.5 transition-colors"
               >
-                {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                 <span>Copy Code</span>
               </button>
             </div>

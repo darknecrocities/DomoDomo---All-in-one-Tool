@@ -14,9 +14,9 @@ const DEFAULT_VECTORS: VectorPoint[] = [
   { id: '2', label: 'queen', x: 0.25, y: 0.82, color: '#3B82F6' },
   { id: '3', label: 'man', x: 0.18, y: 0.75, color: '#3B82F6' },
   { id: '4', label: 'woman', x: 0.22, y: 0.77, color: '#3B82F6' },
-  { id: '5', label: 'apple', x: 0.75, y: 0.2, color: '#10B981' },
-  { id: '6', label: 'banana', x: 0.78, y: 0.22, color: '#10B981' },
-  { id: '7', label: 'orange', x: 0.72, y: 0.18, color: '#10B981' },
+  { id: '5', label: 'apple', x: 0.75, y: 0.2, color: '#D4AF37' },
+  { id: '6', label: 'banana', x: 0.78, y: 0.22, color: '#D4AF37' },
+  { id: '7', label: 'orange', x: 0.72, y: 0.18, color: '#D4AF37' },
   { id: '8', label: 'car', x: 0.82, y: 0.75, color: '#F59E0B' },
   { id: '9', label: 'truck', x: 0.85, y: 0.78, color: '#F59E0B' },
 ];

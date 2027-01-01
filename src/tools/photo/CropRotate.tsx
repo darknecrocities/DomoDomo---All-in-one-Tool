@@ -231,42 +231,42 @@ export const CropRotateTool = () => {
                 width: `${crop.w}%`,
                 height: `${crop.h}%`,
               }}
-              className="absolute border-2 border-emerald-400 bg-emerald-400/10 cursor-move z-20 group"
+              className="absolute border-2 border-[#D4AF37] bg-[#D4AF37]/10 cursor-move z-20 group"
               onMouseDown={(e) => handleMouseDown(e, 'move')}
             >
               {/* Edge Drag Handles */}
               <div 
-                className="absolute -top-1.5 left-2 right-2 h-3 bg-transparent hover:bg-emerald-400/30 cursor-ns-resize z-25"
+                className="absolute -top-1.5 left-2 right-2 h-3 bg-transparent hover:bg-[#D4AF37]/30 cursor-ns-resize z-25"
                 onMouseDown={(e) => handleMouseDown(e, 'top')}
               />
               <div 
-                className="absolute -bottom-1.5 left-2 right-2 h-3 bg-transparent hover:bg-emerald-400/30 cursor-ns-resize z-25"
+                className="absolute -bottom-1.5 left-2 right-2 h-3 bg-transparent hover:bg-[#D4AF37]/30 cursor-ns-resize z-25"
                 onMouseDown={(e) => handleMouseDown(e, 'bottom')}
               />
               <div 
-                className="absolute -left-1.5 top-2 bottom-2 w-3 bg-transparent hover:bg-emerald-400/30 cursor-ew-resize z-25"
+                className="absolute -left-1.5 top-2 bottom-2 w-3 bg-transparent hover:bg-[#D4AF37]/30 cursor-ew-resize z-25"
                 onMouseDown={(e) => handleMouseDown(e, 'left')}
               />
               <div 
-                className="absolute -right-1.5 top-2 bottom-2 w-3 bg-transparent hover:bg-emerald-400/30 cursor-ew-resize z-25"
+                className="absolute -right-1.5 top-2 bottom-2 w-3 bg-transparent hover:bg-[#D4AF37]/30 cursor-ew-resize z-25"
                 onMouseDown={(e) => handleMouseDown(e, 'right')}
               />
 
               {/* Corner Handles */}
               <div 
-                className="absolute -top-1.5 -left-1.5 w-3.5 h-3.5 bg-emerald-300 border border-emerald-600 rounded-full cursor-nwse-resize z-30"
+                className="absolute -top-1.5 -left-1.5 w-3.5 h-3.5 bg-[#D4AF37] border border-white rounded-full cursor-nwse-resize z-30"
                 onMouseDown={(e) => handleMouseDown(e, 'top-left')}
               />
               <div 
-                className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-emerald-300 border border-emerald-600 rounded-full cursor-nesw-resize z-30"
+                className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-[#D4AF37] border border-white rounded-full cursor-nesw-resize z-30"
                 onMouseDown={(e) => handleMouseDown(e, 'top-right')}
               />
               <div 
-                className="absolute -bottom-1.5 -left-1.5 w-3.5 h-3.5 bg-emerald-300 border border-emerald-600 rounded-full cursor-nesw-resize z-30"
+                className="absolute -bottom-1.5 -left-1.5 w-3.5 h-3.5 bg-[#D4AF37] border border-white rounded-full cursor-nesw-resize z-30"
                 onMouseDown={(e) => handleMouseDown(e, 'bottom-left')}
               />
               <div 
-                className="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 bg-emerald-300 border border-emerald-600 rounded-full cursor-nwse-resize z-30"
+                className="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 bg-[#D4AF37] border border-white rounded-full cursor-nwse-resize z-30"
                 onMouseDown={(e) => handleMouseDown(e, 'bottom-right')}
               />
             </div>
@@ -296,10 +296,10 @@ export const CropRotateTool = () => {
 
           <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider mt-1">Flip Controls</span>
           <div className="flex gap-2">
-            <button onClick={() => setFlipH(p => !p)} className={`btn-secondary flex-1 py-1.5 text-xs font-semibold flex items-center justify-center gap-1 ${flipH ? 'border-emerald-500 text-emerald-400' : ''}`}>
+            <button onClick={() => setFlipH(p => !p)} className={`btn-secondary flex-1 py-1.5 text-xs font-semibold flex items-center justify-center gap-1 ${flipH ? 'border-[#D4AF37] text-[#D4AF37]' : ''}`}>
               <FlipHorizontal size={12} /> Flip H
             </button>
-            <button onClick={() => setFlipV(p => !p)} className={`btn-secondary flex-1 py-1.5 text-xs font-semibold flex items-center justify-center gap-1 ${flipV ? 'border-emerald-500 text-emerald-400' : ''}`}>
+            <button onClick={() => setFlipV(p => !p)} className={`btn-secondary flex-1 py-1.5 text-xs font-semibold flex items-center justify-center gap-1 ${flipV ? 'border-[#D4AF37] text-[#D4AF37]' : ''}`}>
               <FlipVertical size={12} /> Flip V
             </button>
           </div>
@@ -351,7 +351,7 @@ export const CropRotateTool = () => {
               </div>
               <div className="flex justify-between text-slate-400">
                 <span>Selected Size:</span>
-                <span className="font-semibold text-emerald-400">{cropPx.w} × {cropPx.h} px</span>
+                <span className="font-semibold text-[#D4AF37]">{cropPx.w} × {cropPx.h} px</span>
               </div>
               <div className="flex justify-between items-center mt-1 border-t border-slate-800/50 pt-2">
                 <span className="text-slate-400 font-semibold">Unit Type</span>
@@ -393,7 +393,7 @@ export const CropRotateTool = () => {
                     setCrop(prev => ({ ...prev, x: valPct }));
                   }
                 }}
-                className="bg-slate-900 text-slate-200 border border-slate-800 rounded px-2 py-1 focus:outline-none focus:border-emerald-500"
+                className="bg-slate-900 text-slate-200 border border-slate-800 rounded px-2 py-1 focus:outline-none focus:border-white/40"
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -414,7 +414,7 @@ export const CropRotateTool = () => {
                     setCrop(prev => ({ ...prev, y: valPct }));
                   }
                 }}
-                className="bg-slate-900 text-slate-200 border border-slate-800 rounded px-2 py-1 focus:outline-none focus:border-emerald-500"
+                className="bg-slate-900 text-slate-200 border border-slate-800 rounded px-2 py-1 focus:outline-none focus:border-white/40"
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -449,7 +449,7 @@ export const CropRotateTool = () => {
                     });
                   }
                 }}
-                className="bg-slate-900 text-slate-200 border border-slate-800 rounded px-2 py-1 focus:outline-none focus:border-emerald-500"
+                className="bg-slate-900 text-slate-200 border border-slate-800 rounded px-2 py-1 focus:outline-none focus:border-white/40"
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -484,7 +484,7 @@ export const CropRotateTool = () => {
                     });
                   }
                 }}
-                className="bg-slate-900 text-slate-200 border border-slate-800 rounded px-2 py-1 focus:outline-none focus:border-emerald-500"
+                className="bg-slate-900 text-slate-200 border border-slate-800 rounded px-2 py-1 focus:outline-none focus:border-white/40"
               />
             </div>
           </div>

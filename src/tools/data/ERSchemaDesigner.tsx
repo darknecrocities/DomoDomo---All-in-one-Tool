@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useRef } from 'react';
-import { Copy, Check, Download, Plus, Trash2, Database, Code } from 'lucide-react';
+import { Copy, Check, Download, Plus, Trash2, Database, Code, X, KeyRound, Link2 } from 'lucide-react';
 
 interface DBField {
   id: string;
@@ -279,8 +279,9 @@ ${fieldLines.join(',\n')}
                       <button
                         onClick={() => handleRemoveField(f.id)}
                         className="col-span-2 text-rose-450 hover:text-rose-500 text-xs flex justify-center"
+                        aria-label={`Remove ${f.name}`}
                       >
-                        ✕
+                        <X size={13} aria-hidden="true" />
                       </button>
                     </div>
                   ))}
@@ -348,7 +349,7 @@ ${fieldLines.join(',\n')}
                   setActiveTableId(t.id);
                 }}
                 className={`absolute w-[180px] bg-[#18191B] border rounded-xl shadow-lg z-10 select-none overflow-hidden transition-all duration-75 ${
-                  isActive ? 'border-emerald-500 ring-1 ring-emerald-500/20' : 'border-[#2A2D30]'
+                  isActive ? 'border-[#D4AF37] ring-1 ring-[#D4AF37]/20' : 'border-[#2A2D30]'
                 }`}
               >
                 <div
@@ -362,8 +363,8 @@ ${fieldLines.join(',\n')}
                   {t.fields.map(f => (
                     <div key={f.id} className="flex justify-between items-center text-[10px] font-mono leading-tight">
                       <span className="text-[#ECEBE9] truncate max-w-[90px] flex items-center gap-1">
-                        {f.isPK && <span className="text-amber-500">🔑</span>}
-                        {f.isFK && <span className="text-emerald-500">🔗</span>}
+                        {f.isPK && <KeyRound size={10} className="text-amber-500 shrink-0" aria-hidden="true" />}
+                        {f.isFK && <Link2 size={10} className="text-[#D4AF37] shrink-0" aria-hidden="true" />}
                         <span>{f.name}</span>
                       </span>
                       <span className="text-[#72706C] text-[8px] uppercase font-bold">{f.type.split('(')[0]}</span>
@@ -395,7 +396,7 @@ ${fieldLines.join(',\n')}
                 onClick={handleCopy}
                 className="py-1 px-3 bg-[#111213] hover:bg-[#1E2022] text-[#A3A09B] hover:text-[#ECEBE9] rounded-lg text-xs font-bold border border-[#2A2D30] flex items-center gap-1.5 transition-colors"
               >
-                {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                 <span>Copy SQL</span>
               </button>
               <button

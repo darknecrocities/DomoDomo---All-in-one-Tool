@@ -476,13 +476,20 @@ export const PDFSignTool = () => {
 
                 <button
                   onClick={saveSignatureImage}
-                  className={`py-2 px-4 rounded-xl text-xs font-bold transition-all ${
+                  className={`py-2 px-4 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                     signatureSaved
                       ? 'bg-teal-500/20 text-teal-300 border border-teal-500/30'
                       : 'bg-[#4E8E5E] text-white hover:bg-[#3d704a]'
                   }`}
                 >
-                  {signatureSaved ? 'Signature Locked ✓' : 'Lock Signature'}
+                  {signatureSaved ? (
+                    <>
+                      <Check size={14} aria-hidden="true" />
+                      <span>Signature Locked</span>
+                    </>
+                  ) : (
+                    'Lock Signature'
+                  )}
                 </button>
               </div>
             </div>

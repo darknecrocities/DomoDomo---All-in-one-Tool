@@ -166,7 +166,7 @@ Format with clean markdown tables and bullet points.`;
 
           <div className="mt-4 pt-4 border-t border-[#2A2D30] flex items-center justify-between">
             <span className="text-xs text-[#A3A09B]">Expiration Status:</span>
-            <span className={`px-2.5 py-1 rounded-full text-xs font-mono font-bold ${isExpired ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-400'}`}>
+            <span className={`px-2.5 py-1 rounded-full text-xs font-mono font-bold ${isExpired ? 'bg-rose-500/20 text-rose-400' : 'bg-[#D4AF37]/15 text-[#D4AF37]'}`}>
               {expTime ? (isExpired ? `Expired (${expTime.toLocaleDateString()})` : `Valid until ${expTime.toLocaleString()}`) : 'No Expiration (exp claim missing)'}
             </span>
           </div>

@@ -146,7 +146,7 @@ export const WebpJpgTool = () => {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      {item.status === 'success' && <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-green-500/10 text-green-400 border border-green-500/20">Ready</span>}
+                      {item.status === 'success' && <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/25">Ready</span>}
                       {item.status === 'error' && <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20">Failed</span>}
                       {item.status === 'pending' && <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-850">Queued</span>}
                       <button
@@ -229,7 +229,7 @@ export const WebpJpgTool = () => {
 
             {success && (
               <button onClick={handleDownloadAll} className="btn-secondary w-full py-2.5 text-xs flex items-center justify-center gap-1.5">
-                <Check size={14} className="text-green-400" />
+                <Check size={14} className="text-[#D4AF37]" />
                 <span>Save All Files</span>
               </button>
             )}

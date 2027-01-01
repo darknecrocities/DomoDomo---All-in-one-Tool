@@ -201,7 +201,7 @@ export const AIMindMapperTool = () => {
             <div className="ml-auto flex gap-1.5">
               <button onClick={() => handleTextCopy(markdownOutput, setCopied)}
                 className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold transition-all">
-                {copied ? <Check size={12} className="text-green-400" /> : <Copy size={12} />} Copy MD
+                {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />} Copy MD
               </button>
               <button onClick={exportMarkdown}
                 className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold transition-all">

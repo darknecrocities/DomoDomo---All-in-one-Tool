@@ -168,7 +168,7 @@ export const UUIDGeneratorTool = () => {
             <div className="bg-slate-950/45 rounded-xl border border-slate-850 p-4 max-h-[360px] overflow-y-auto flex flex-col gap-2">
               {list.map((uuidItem, idx) => (
                 <div key={idx} className="flex items-center justify-between bg-slate-900/60 border border-slate-850 p-2.5 rounded-lg hover:border-slate-800">
-                  <span className="font-mono text-xs text-emerald-400 select-all truncate max-w-[85%]">{uuidItem}</span>
+                  <span className="font-mono text-xs text-white select-all truncate max-w-[85%]">{uuidItem}</span>
                   <button onClick={() => handleCopySingle(uuidItem, idx)} className="p-1 text-slate-500 hover:text-white shrink-0">
                     {copiedIdx === idx ? <Check size={12} className="text-teal-400" /> : <Clipboard size={12} />}
                   </button>

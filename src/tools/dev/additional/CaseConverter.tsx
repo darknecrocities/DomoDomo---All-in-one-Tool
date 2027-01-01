@@ -129,7 +129,7 @@ export const CaseConverterTool = () => {
                     onClick={() => handleCopy(c.key, c.value)}
                     className="p-1 hover:bg-slate-800 rounded transition-colors text-slate-400 hover:text-white"
                   >
-                    {copiedKey === c.key ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                    {copiedKey === c.key ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                   </button>
                 </div>
                 <div className="text-sm font-mono text-slate-250 select-all font-semibold break-all truncate pr-1">

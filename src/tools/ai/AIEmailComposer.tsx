@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Loader2, Copy, Check, Download, RefreshCw, ChevronDown } from 'lucide-react';
+import { Mail, Loader2, Copy, Check, Download, RefreshCw, ChevronDown, Reply } from 'lucide-react';
 import { aiService } from '../../utils/aiService';
 import { handleTextCopy } from '../../utils/sharedHelpers';
 import { LocalAIConfigPanel } from '../../components/LocalAIConfigPanel';
@@ -81,8 +81,8 @@ export const AIEmailComposerTool = () => {
       <div className="flex gap-2">
         {(['compose', 'reply', 'followup'] as const).map(m => (
           <button key={m} onClick={() => setMode(m)}
-            className={`flex-1 py-2.5 rounded-xl text-xs font-bold capitalize transition-all ${mode === m ? 'bg-sky-600 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'}`}>
-            {m === 'compose' ? '✉️ Compose' : m === 'reply' ? '↩️ Reply' : '🔄 Follow-up'}
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold capitalize transition-all ${mode === m ? 'bg-sky-600 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'}`}>
+            {m === 'compose' ? <><Mail size={12} /><span>Compose</span></> : m === 'reply' ? <><Reply size={12} /><span>Reply</span></> : <><RefreshCw size={12} /><span>Follow-up</span></>}
           </button>
         ))}
       </div>
@@ -156,7 +156,7 @@ export const AIEmailComposerTool = () => {
           <div className="flex gap-2">
             <button onClick={() => handleTextCopy(fullEmail, setCopied)}
               className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all">
-              {copied ? <Check size={12} className="text-green-400" /> : <Copy size={12} />} Copy All
+              {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />} Copy All
             </button>
             <button onClick={() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([fullEmail], {type:'text/plain'})); a.download = 'email.txt'; a.click(); }}
               className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all">

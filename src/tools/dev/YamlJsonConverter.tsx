@@ -161,7 +161,7 @@ features:
               <label className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                 {mode === 'yaml2json' ? 'JSON Output' : 'YAML Output'}
               </label>
-              <pre className="w-full h-full bg-slate-950/40 border border-slate-850 rounded-2xl p-4 text-xs font-mono text-emerald-400 overflow-auto whitespace-pre-wrap select-all leading-relaxed">
+              <pre className="w-full h-full bg-slate-950/40 border border-slate-850 rounded-2xl p-4 text-xs font-mono text-white overflow-auto whitespace-pre-wrap select-all leading-relaxed">
                 <code>{output || 'Click Convert to see output...'}</code>
               </pre>
             </div>
@@ -203,7 +203,7 @@ features:
           <div className="bg-slate-900/60 p-4 rounded-xl border border-slate-850/60 flex flex-col gap-2 text-xs">
             <div>
               <span className="text-slate-400 font-bold block">Current Direction:</span>
-              <span className="text-emerald-400 font-bold font-mono">
+              <span className="text-[#D4AF37] font-bold font-mono">
                 {mode === 'yaml2json' ? 'YAML → JSON' : 'JSON → YAML'}
               </span>
             </div>

@@ -125,7 +125,7 @@ export const CodeNotesTool = () => {
                 onClick={() => { setActiveNoteId(note.id); setCopied(false); }}
                 className={`p-3 rounded-xl border flex justify-between items-center cursor-pointer transition-all ${
                   activeNoteId === note.id
-                    ? 'bg-[#4E8E5E]/15 border-[#4E8E5E] text-white shadow shadow-green-500/10'
+                    ? 'bg-white/10 border-white/20 text-white'
                     : 'bg-[#151C2C]/30 border-slate-850 text-slate-450 hover:bg-[#151C2C]/50'
                 }`}
               >
@@ -184,7 +184,7 @@ export const CodeNotesTool = () => {
                 onClick={() => handleTextCopy(activeNote.code, setCopied)}
                 className="btn-secondary px-4 py-2 text-xs flex items-center gap-1.5"
               >
-                {copied ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
+                {copied ? <Check size={14} className="text-[#D4AF37]" /> : <Copy size={14} />}
                 <span>{copied ? 'Copied!' : 'Copy Code'}</span>
               </button>
               <button

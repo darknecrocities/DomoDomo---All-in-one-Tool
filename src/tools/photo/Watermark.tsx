@@ -1,6 +1,6 @@
 import { FileUploadWrapper, triggerDownload } from '../../utils/sharedHelpers';
 import { useState, useRef, useEffect } from 'react';
-import { Download, RefreshCw, Upload } from 'lucide-react';
+import { Download, RefreshCw, Upload, Check } from 'lucide-react';
 
 export const WatermarkTool = () => {
   const [imageUrl, setImageUrl] = useState('');
@@ -201,7 +201,11 @@ export const WatermarkTool = () => {
                 <Upload size={12} /> Choose Logo Image
                 <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && setLogoUrl(URL.createObjectURL(e.target.files[0]))} className="hidden" />
               </label>
-              {logoUrl && <span className="text-[10px] text-emerald-400 text-center font-semibold">✓ Logo Loaded Successfully</span>}
+              {logoUrl && (
+                <span className="text-[10px] text-[#D4AF37] text-center font-semibold inline-flex items-center justify-center gap-1">
+                  <Check size={11} aria-hidden="true" /> Logo Loaded Successfully
+                </span>
+              )}
             </div>
           )}
 

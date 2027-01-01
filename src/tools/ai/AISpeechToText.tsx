@@ -562,7 +562,7 @@ CRITICAL INSTRUCTION: Output ONLY structured bullet points. Do not include any c
                     onClick={() => handleTextCopy(transcript + interimTranscript, setCopied)}
                     className="text-slate-400 hover:text-slate-200 p-1 flex items-center gap-1 text-[10px]"
                   >
-                    {copied ? <Check size={12} className="text-green-400" /> : <Copy size={12} />}
+                    {copied ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                     <span>Copy</span>
                   </button>
                   <button
@@ -617,7 +617,7 @@ CRITICAL INSTRUCTION: Output ONLY structured bullet points. Do not include any c
                     onClick={() => handleTextCopy(refinedTranscript, setCopiedRefined)}
                     className="text-slate-400 hover:text-slate-200 p-1 flex items-center gap-1 text-[10px]"
                   >
-                    {copiedRefined ? <Check size={12} className="text-green-400" /> : <Copy size={12} />}
+                    {copiedRefined ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                     <span>Copy</span>
                   </button>
                 </div>

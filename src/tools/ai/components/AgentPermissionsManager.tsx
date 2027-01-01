@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield } from 'lucide-react';
+import { Shield, Check, Lock } from 'lucide-react';
 
 interface AgentPermissionsManagerProps {
   globalPermissions: {
@@ -58,11 +58,11 @@ export const AgentPermissionsManager: React.FC<AgentPermissionsManagerProps> = (
               </div>
               <button
                 onClick={() => togglePermission(key)}
-                className={`py-1.5 px-4 rounded-xl text-xs font-bold border transition-colors ${
-                  active ? 'bg-[#3C6B4D]/10 text-emerald-400 border-[#3C6B4D]' : 'bg-[#18191B] text-[#72706C] border-[#2A2D30]'
+                className={`flex items-center gap-1.5 py-1.5 px-4 rounded-xl text-xs font-bold border transition-colors ${
+                  active ? 'bg-white/10 text-[#D4AF37] border-[#D4AF37]/40' : 'bg-[#18191B] text-[#72706C] border-[#2A2D30]'
                 }`}
               >
-                {active ? '✓ Enabled' : '🔒 Disabled'}
+                {active ? <><Check size={12} /><span>Enabled</span></> : <><Lock size={12} /><span>Disabled</span></>}
               </button>
             </div>
           );

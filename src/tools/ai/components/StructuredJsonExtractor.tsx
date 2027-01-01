@@ -231,7 +231,7 @@ export const StructuredJsonExtractor: React.FC<StructuredJsonExtractorProps> = (
         <div className="lg:col-span-6 bg-[#18191B] border border-[#2A2D30] p-4 rounded-2xl space-y-3">
           <div className="flex items-center justify-between border-b border-[#2A2D30] pb-2">
             <span className="text-xs font-extrabold text-[#ECEBE9] flex items-center gap-2">
-              <CheckCircle2 size={14} className="text-emerald-400" /> Extracted Valid JSON Payload ({currentModel})
+              <CheckCircle2 size={14} className="text-[#D4AF37]" /> Extracted Valid JSON Payload ({currentModel})
             </span>
             {extractedResult && (
               <button
@@ -242,7 +242,7 @@ export const StructuredJsonExtractor: React.FC<StructuredJsonExtractorProps> = (
               </button>
             )}
           </div>
-          <pre className="p-3.5 bg-[#111213] border border-[#2A2D30] rounded-xl text-xs text-emerald-400 font-mono leading-relaxed overflow-x-auto h-52 whitespace-pre-wrap">
+          <pre className="p-3.5 bg-[#111213] border border-[#2A2D30] rounded-xl text-xs text-[#ECEBE9] font-mono leading-relaxed overflow-x-auto h-52 whitespace-pre-wrap">
             {extractedResult || '// JSON output will appear here...'}
           </pre>
         </div>

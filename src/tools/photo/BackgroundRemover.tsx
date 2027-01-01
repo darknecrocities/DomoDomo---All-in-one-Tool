@@ -286,7 +286,7 @@ export const BackgroundRemoverTool = () => {
         tracePoints.forEach((pt, idx) => {
           context.beginPath();
           context.arc(pt.x, pt.y, idx === 0 ? 6 : 4, 0, Math.PI * 2);
-          context.fillStyle = idx === 0 ? '#10b981' : '#06b6d4'; // Green for root node
+          context.fillStyle = idx === 0 ? '#D4AF37' : '#06b6d4'; // Gold for root node
           context.strokeStyle = '#ffffff';
           context.lineWidth = 1.5;
           context.fill();

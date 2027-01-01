@@ -114,7 +114,7 @@ Output only the paraphrased text without preambles or tags.`;
           return (
             <span
               key={idx}
-              className={isNew ? 'bg-green-950/40 text-green-400 border border-green-900/30 px-1 rounded font-semibold' : 'text-slate-350'}
+              className={isNew ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30 px-1 rounded font-semibold' : 'text-slate-350'}
             >
               {word}
             </span>
@@ -304,7 +304,7 @@ Output only the paraphrased text without preambles or tags.`;
                   onClick={() => copyVariation(rewrittenText, selectedVariationIdx)}
                   className="text-slate-400 hover:text-slate-200 p-1 flex items-center gap-1 text-[10px]"
                 >
-                  {copied[selectedVariationIdx] ? <Check size={12} className="text-green-400" /> : <Copy size={12} />}
+                  {copied[selectedVariationIdx] ? <Check size={12} className="text-[#D4AF37]" /> : <Copy size={12} />}
                   <span>Copy Option {selectedVariationIdx + 1}</span>
                 </button>
               </div>

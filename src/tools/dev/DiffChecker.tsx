@@ -215,7 +215,7 @@ export const DiffCheckerTool = () => {
 									<Trash2 size={14} />
 									<span className="hidden sm:inline">Clear</span>
 								</button>
-								<label className="cursor-pointer bg-emerald-950/20 hover:bg-emerald-900/40 text-emerald-400 border border-emerald-900/60 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-semibold transition-colors shadow-sm">
+								<label className="cursor-pointer bg-white/10 hover:bg-white/15 text-white border border-white/20 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-semibold transition-colors shadow-sm">
 									<Upload size={14} />
 									<span>Upload File</span>
 									<input
@@ -256,7 +256,7 @@ export const DiffCheckerTool = () => {
 									<Trash2 size={14} />
 									<span className="hidden sm:inline">Clear</span>
 								</button>
-								<label className="cursor-pointer bg-emerald-950/20 hover:bg-emerald-900/40 text-emerald-400 border border-emerald-900/60 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-semibold transition-colors shadow-sm">
+								<label className="cursor-pointer bg-white/10 hover:bg-white/15 text-white border border-white/20 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-semibold transition-colors shadow-sm">
 									<Upload size={14} />
 									<span>Upload File</span>
 									<input
@@ -307,9 +307,9 @@ export const DiffCheckerTool = () => {
 										key={idx}
 										className={`flex px-2 py-0.5 rounded ${
 											diff.type === "added"
-												? "bg-emerald-950/40 text-emerald-350 border-l-2 border-emerald-500"
+												? "bg-[#D4AF37]/15 text-[#D4AF37] border-l-2 border-[#D4AF37]"
 												: diff.type === "modified"
-													? "bg-emerald-950/30 text-emerald-350 border-l-2 border-emerald-500/50"
+													? "bg-[#D4AF37]/10 text-[#D4AF37]/90 border-l-2 border-[#D4AF37]/50"
 													: "text-slate-400"
 										}`}
 									>
@@ -328,7 +328,7 @@ export const DiffCheckerTool = () => {
 									return (
 										<div
 											key={idx}
-											className="bg-emerald-950/40 text-emerald-350 px-3 py-0.5 rounded border-l-2 border-emerald-500 flex"
+											className="bg-[#D4AF37]/15 text-[#D4AF37] px-3 py-0.5 rounded border-l-2 border-[#D4AF37] flex"
 										>
 											<span className="w-12 shrink-0 text-slate-600 select-none">
 												+{diff.modLineNum}
@@ -359,7 +359,7 @@ export const DiffCheckerTool = () => {
 												</span>
 												<span className="break-all">{diff.origContent}</span>
 											</div>
-											<div className="bg-emerald-950/20 text-emerald-400/80 px-3 py-0.5 rounded border-l-2 border-emerald-500/50 flex">
+											<div className="bg-[#D4AF37]/10 text-[#D4AF37]/90 px-3 py-0.5 rounded border-l-2 border-[#D4AF37]/50 flex">
 												<span className="w-12 shrink-0 text-slate-600 select-none">
 													+{diff.modLineNum}
 												</span>

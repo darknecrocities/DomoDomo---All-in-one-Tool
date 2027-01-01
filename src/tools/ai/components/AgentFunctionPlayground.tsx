@@ -107,7 +107,7 @@ export const AgentFunctionPlayground: React.FC<AgentFunctionPlaygroundProps> = (
           <div className="w-full min-h-[300px] bg-[#111213] border border-[#2A2D30] rounded-xl p-3 text-xs text-[#ECEBE9] font-mono space-y-1 overflow-x-auto">
             {executionLogs.length > 0 ? (
               executionLogs.map((log, idx) => (
-                <div key={idx} className={log.includes('Result') ? 'text-emerald-400 font-bold' : 'text-[#ECEBE9]'}>
+                <div key={idx} className={log.includes('Result') ? 'text-[#D4AF37] font-bold' : 'text-[#ECEBE9]'}>
                   {log}
                 </div>
               ))

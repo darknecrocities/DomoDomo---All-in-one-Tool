@@ -4,7 +4,7 @@ import { Upload, Download, Wand2, RefreshCw, FileCode, ZoomIn, ZoomOut, RotateCc
 export const AutoSegmentationTool: React.FC = () => {
   const [image, setImage] = useState<{ url: string; width: number; height: number; name: string } | null>(null);
   const [tolerance, setTolerance] = useState<number>(32);
-  const [maskColor, setMaskColor] = useState<string>('#10B981');
+  const [maskColor, setMaskColor] = useState<string>('#D4AF37');
   const [maskOpacity, setMaskOpacity] = useState<number>(0.5);
   const [segmentedPoints, setSegmentedPoints] = useState<Array<[number, number]>>([]);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -211,7 +211,7 @@ export const AutoSegmentationTool: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-3.5 bg-[#18191B] border-b border-[#2A2D30]">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-[#10B981]/20 text-[#10B981] rounded-xl border border-[#10B981]/30">
+          <div className="p-2 bg-white/10 text-[#D4AF37] rounded-xl border border-white/20">
             <Wand2 size={20} />
           </div>
           <div>
@@ -233,7 +233,7 @@ export const AutoSegmentationTool: React.FC = () => {
                 onClick={downloadBinaryMask}
                 className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1E2022] hover:bg-[#2A2D30] border border-[#2A2D30] text-xs font-semibold rounded-xl text-[#ECEBE9]"
               >
-                <Download size={14} className="text-[#10B981]" />
+                <Download size={14} className="text-[#D4AF37]" />
                 <span>Binary Mask PNG</span>
               </button>
               <button
@@ -284,7 +284,7 @@ export const AutoSegmentationTool: React.FC = () => {
           <div>
             <div className="flex justify-between items-center mb-1">
               <span className="text-xs font-semibold text-[#A3A09B]">Color Tolerance</span>
-              <span className="text-xs font-mono text-[#10B981]">{tolerance}</span>
+              <span className="text-xs font-mono text-[#D4AF37]">{tolerance}</span>
             </div>
             <input
               type="range"
@@ -299,7 +299,7 @@ export const AutoSegmentationTool: React.FC = () => {
           <div>
             <div className="flex justify-between items-center mb-1">
               <span className="text-xs font-semibold text-[#A3A09B]">Mask Opacity</span>
-              <span className="text-xs font-mono text-[#10B981]">{Math.round(maskOpacity * 100)}%</span>
+              <span className="text-xs font-mono text-[#D4AF37]">{Math.round(maskOpacity * 100)}%</span>
             </div>
             <input
               type="range"
@@ -377,14 +377,14 @@ export const AutoSegmentationTool: React.FC = () => {
               />
 
               {isProcessing && (
-                <div className="absolute inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center text-xs font-bold text-[#10B981] gap-2">
+                <div className="absolute inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center text-xs font-bold text-[#D4AF37] gap-2">
                   <RefreshCw size={16} className="animate-spin" /> Auto-Segmenting Region...
                 </div>
               )}
             </div>
           ) : (
             <div className="text-center p-12 max-w-md border-2 border-dashed border-[#2A2D30] rounded-3xl bg-[#141517]/50">
-              <div className="w-16 h-16 rounded-2xl bg-[#10B981]/10 text-[#10B981] flex items-center justify-center mx-auto mb-4 border border-[#10B981]/20">
+              <div className="w-16 h-16 rounded-2xl bg-white/10 text-[#D4AF37] flex items-center justify-center mx-auto mb-4 border border-white/20">
                 <Wand2 size={32} />
               </div>
               <h3 className="text-base font-bold text-[#ECEBE9] mb-1">Upload Image to Auto-Segment</h3>

@@ -28,7 +28,7 @@ interface ImageItem {
 }
 
 const DEFAULT_CLASSES: LabelClass[] = [
-  { id: '1', name: 'person', color: '#10B981' },
+  { id: '1', name: 'person', color: '#D4AF37' },
   { id: '2', name: 'car', color: '#3B82F6' },
   { id: '3', name: 'dog', color: '#F59E0B' },
   { id: '4', name: 'defect', color: '#EF4444' },
@@ -134,7 +134,7 @@ export const BoundingBoxAnnotatorTool: React.FC = () => {
     ctx.drawImage(imgRef.current, 0, 0, canvas.width, canvas.height);
 
       currentImage.annotations.forEach((anno) => {
-        const cls = classes.find((c) => c.id === anno.classId) || { color: '#10B981', name: 'label' };
+        const cls = classes.find((c) => c.id === anno.classId) || { color: '#D4AF37', name: 'label' };
         const isSelected = anno.id === selectedAnnoId;
 
         ctx.strokeStyle = cls.color;
@@ -179,7 +179,7 @@ export const BoundingBoxAnnotatorTool: React.FC = () => {
       });
 
       if (isDrawing && startPoint && currentPoint && drawMode === 'bbox') {
-        const cls = classes.find((c) => c.id === activeClassId) || { color: '#10B981' };
+        const cls = classes.find((c) => c.id === activeClassId) || { color: '#D4AF37' };
         const x = Math.min(startPoint.x, currentPoint.x) * canvas.width;
         const y = Math.min(startPoint.y, currentPoint.y) * canvas.height;
         const w = Math.abs(currentPoint.x - startPoint.x) * canvas.width;
@@ -192,7 +192,7 @@ export const BoundingBoxAnnotatorTool: React.FC = () => {
       }
 
       if (drawMode === 'polygon' && polyPoints.length > 0) {
-        const cls = classes.find((c) => c.id === activeClassId) || { color: '#10B981' };
+        const cls = classes.find((c) => c.id === activeClassId) || { color: '#D4AF37' };
         ctx.strokeStyle = cls.color;
         ctx.lineWidth = 2;
         ctx.beginPath();

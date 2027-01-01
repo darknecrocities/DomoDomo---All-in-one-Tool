@@ -444,7 +444,7 @@ export const DockerBuilderTool = () => {
               onClick={handleCopyYAML}
               className="flex-1 py-2.5 bg-slate-900 border border-slate-800 hover:bg-slate-850 rounded-xl text-slate-300 hover:text-white transition-all flex items-center justify-center gap-2 text-xs font-semibold"
             >
-              {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+              {copied ? <Check size={14} className="text-[#D4AF37]" /> : <Copy size={14} />}
               <span>{copied ? 'Copied Compose!' : 'Copy Code'}</span>
             </button>
             <button

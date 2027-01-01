@@ -217,7 +217,7 @@ export const LogPatternAnalyzerTool = () => {
             </div>
             <div className="glass-card p-4 flex flex-col gap-1">
               <span className="text-[10px] text-[#A3A09B] font-bold uppercase">Error Rate</span>
-              <span className={`text-2xl font-black ${Number(statistics.errorRate) > 10 ? 'text-rose-450' : 'text-emerald-450'}`}>{statistics.errorRate}%</span>
+              <span className={`text-2xl font-black ${Number(statistics.errorRate) > 10 ? 'text-rose-450' : 'text-[#D4AF37]'}`}>{statistics.errorRate}%</span>
             </div>
             <div className="glass-card p-4 flex flex-col gap-1">
               <span className="text-[10px] text-[#A3A09B] font-bold uppercase">Warnings</span>

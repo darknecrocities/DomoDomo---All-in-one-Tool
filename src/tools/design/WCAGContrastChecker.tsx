@@ -427,7 +427,7 @@ Format with clean markdown tables and bullet points.`;
             <div className="bg-[#111213] p-3 rounded-xl border border-[#2A2D30] flex flex-col justify-between">
               <p className="text-[10px] text-[#A3A09B]">WCAG 2.1 Ratio</p>
               <p className="text-base font-bold text-[#ECEBE9] font-mono mt-1">{contrastRatio} : 1</p>
-              <span className={`mt-1 text-[10px] font-bold ${passesAAASmall ? 'text-emerald-400' : passesAASmall ? 'text-amber-400' : 'text-rose-400'}`}>
+              <span className={`mt-1 text-[10px] font-bold ${passesAAASmall ? 'text-[#D4AF37]' : passesAASmall ? 'text-white' : 'text-rose-400'}`}>
                 {passesAAASmall ? 'AAA Pass' : passesAASmall ? 'AA Pass' : 'Fail'}
               </span>
             </div>
@@ -435,7 +435,7 @@ Format with clean markdown tables and bullet points.`;
             <div className="bg-[#111213] p-3 rounded-xl border border-[#2A2D30] flex flex-col justify-between">
               <p className="text-[10px] text-[#A3A09B]">APCA Contrast Score</p>
               <p className="text-base font-bold text-[#ECEBE9] font-mono mt-1">Lc {apcaScore}</p>
-              <span className={`mt-1 text-[10px] font-bold ${apcaScore >= 75 ? 'text-emerald-400' : apcaScore >= 60 ? 'text-amber-400' : 'text-rose-400'}`}>
+              <span className={`mt-1 text-[10px] font-bold ${apcaScore >= 75 ? 'text-[#D4AF37]' : apcaScore >= 60 ? 'text-white' : 'text-rose-400'}`}>
                 {apcaScore >= 75 ? 'Body Text OK' : apcaScore >= 60 ? 'Large Text' : 'Low Readability'}
               </span>
             </div>
@@ -446,7 +446,7 @@ Format with clean markdown tables and bullet points.`;
                 {passesAAASmall ? 'WCAG AAA' : passesAASmall ? 'WCAG AA' : 'Non-Compliant'}
               </p>
               <div className="mt-1 flex items-center gap-1">
-                {passesAASmall ? <CheckCircle2 className="text-emerald-400" size={14} /> : <ShieldAlert className="text-rose-400" size={14} />}
+                {passesAASmall ? <CheckCircle2 className="text-[#D4AF37]" size={14} /> : <ShieldAlert className="text-rose-400" size={14} />}
                 <span className="text-[10px] text-[#A3A09B]">{passesAALarge ? 'UI Pass' : 'UI Fail'}</span>
               </div>
             </div>
@@ -516,7 +516,7 @@ Format with clean markdown tables and bullet points.`;
                       <td key={colIdx} className="p-2">
                         <div
                           className={`p-2 rounded-lg text-center font-mono font-bold border ${
-                            passes ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-rose-500/10 border-rose-500/30 text-rose-400'
+                            passes ? 'bg-white/10 border-white/20 text-[#D4AF37]' : 'bg-rose-500/10 border-rose-500/30 text-rose-400'
                           }`}
                           style={{ backgroundColor: bg, color: fg }}
                         >

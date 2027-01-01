@@ -185,7 +185,7 @@ export const HuggingFaceModelHub = ({ ollamaModels, onModelPulled }: Props) => {
           </div>
           <div className="flex items-center gap-2">
             {hfStatus === 'connected' && (
-              <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full border border-emerald-500/20">
+              <span className="flex items-center gap-1 text-[10px] font-bold text-[#D4AF37] bg-[#D4AF37]/10 px-2 py-1 rounded-full border border-[#D4AF37]/30">
                 <CheckCircle size={11} /> Connected as {hfUsername}
               </span>
             )}

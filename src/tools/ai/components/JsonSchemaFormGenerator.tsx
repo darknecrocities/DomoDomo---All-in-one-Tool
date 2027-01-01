@@ -96,7 +96,7 @@ export const JsonSchemaFormGenerator: React.FC<JsonSchemaFormGeneratorProps> = (
         {/* JSON Response Output */}
         <div className="bg-[#18191B] border border-[#2A2D30] p-4 rounded-2xl space-y-2">
           <label className="text-xs font-bold text-[#72706C] uppercase">Extracted Structured Response</label>
-          <pre className="w-full min-h-[300px] bg-[#111213] border border-[#2A2D30] rounded-xl p-3 text-xs text-emerald-400 font-mono whitespace-pre-wrap overflow-x-auto">
+          <pre className="w-full min-h-[300px] bg-[#111213] border border-[#2A2D30] rounded-xl p-3 text-xs text-[#ECEBE9] font-mono whitespace-pre-wrap overflow-x-auto">
             {jsonResponse || '// Click "Execute Extraction" to view validated JSON payload response.'}
           </pre>
         </div>

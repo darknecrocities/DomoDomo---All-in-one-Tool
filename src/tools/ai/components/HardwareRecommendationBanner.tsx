@@ -67,13 +67,13 @@ export const HardwareRecommendationBanner: React.FC<HardwareRecommendationBanner
             <button
               onClick={handleApplyRecommended}
               disabled={isCurrentlySelected}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
                 isCurrentlySelected
-                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                  ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30'
                   : 'bg-[#3C6B4D] text-white hover:bg-[#2E533B]'
               }`}
             >
-              {isCurrentlySelected ? '✓ Active Model' : 'Use Model'}
+              {isCurrentlySelected ? <><Check size={11} /><span>Active Model</span></> : 'Use Model'}
             </button>
           ) : (
             <button
@@ -166,7 +166,7 @@ export const HardwareRecommendationBanner: React.FC<HardwareRecommendationBanner
               disabled={isCurrentlySelected}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 isCurrentlySelected
-                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 opacity-90'
+                  ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30 opacity-90'
                   : 'bg-[#3C6B4D] hover:bg-[#2E533B] text-white shadow-md'
               }`}
             >
@@ -214,7 +214,7 @@ export const HardwareRecommendationBanner: React.FC<HardwareRecommendationBanner
           <div className="p-3 bg-[#111213] border border-[#2A2D30] rounded-xl space-y-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#72706C] block">WebGPU Acceleration</span>
             <div className="text-sm font-extrabold text-[#ECEBE9] flex items-center gap-1.5">
-              <Layers size={14} className={specs.hasWebGPU ? 'text-emerald-400' : 'text-amber-400'} />
+              <Layers size={14} className={specs.hasWebGPU ? 'text-[#D4AF37]' : 'text-amber-400'} />
               <span>{specs.hasWebGPU ? 'WebGPU Enabled' : 'CPU Offload Mode'}</span>
             </div>
             <p className="text-[10px] text-[#72706C]">

@@ -90,7 +90,7 @@ export const PasswordAnalyzerTool: React.FC = () => {
     if (score === 1) return 'bg-orange-500';
     if (score === 2) return 'bg-amber-500';
     if (score === 3) return 'bg-[#3C6B4D]';
-    return 'bg-emerald-500';
+    return 'bg-[#D4AF37]';
   };
 
   const getScoreText = () => {

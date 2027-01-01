@@ -193,7 +193,7 @@ Text: "${textToRun}"`;
     return words.map((w, idx) => {
       const cleanWord = w.toLowerCase().replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, '');
       if (positiveWords.includes(cleanWord)) {
-        return <span key={idx} className="text-green-400 font-semibold underline">{w}</span>;
+        return <span key={idx} className="text-[#D4AF37] font-semibold underline">{w}</span>;
       }
       if (negativeWords.includes(cleanWord)) {
         return <span key={idx} className="text-red-400 font-semibold underline">{w}</span>;
@@ -240,7 +240,7 @@ Text: "${textToRun}"`;
         <div className="flex flex-col gap-1.5">
           <div className="flex justify-between text-xs font-semibold text-slate-400">
             <span>Input Text</span>
-            <span className="text-[10px] text-slate-500">Highlight: positive in green, negative in red</span>
+            <span className="text-[10px] text-slate-500">Highlight: positive in gold, negative in red</span>
           </div>
           <textarea
             value={inputText}
@@ -309,7 +309,7 @@ Text: "${textToRun}"`;
               {sentiment && (
                 <div className="bg-slate-900/50 border border-[#2A2D30] rounded-lg p-2.5 text-center flex flex-col justify-center">
                   <div className="text-[9px] text-slate-500 uppercase font-medium">Sentiment</div>
-                  <div className={`text-xs font-bold ${sentiment.label === 'POSITIVE' ? 'text-green-400' : sentiment.label === 'UNCERTAIN' ? 'text-amber-400' : 'text-red-400'}`}>
+                  <div className={`text-xs font-bold ${sentiment.label === 'POSITIVE' ? 'text-[#D4AF37]' : sentiment.label === 'UNCERTAIN' ? 'text-amber-400' : 'text-red-400'}`}>
                     {sentiment.label}
                   </div>
                   <div className="text-[9px] text-slate-500 font-mono mt-0.5">

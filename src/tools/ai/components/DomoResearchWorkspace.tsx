@@ -490,7 +490,7 @@ ${contextStr}
           <div className={`p-4 rounded-xl border flex items-start gap-3 text-xs ${
             alert.type === 'error' 
               ? 'bg-rose-500/10 border-rose-500/20 text-rose-400' 
-              : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
+              : 'bg-[#D4AF37]/10 border-[#D4AF37]/30 text-[#D4AF37]'
           }`}>
             <AlertCircle size={16} className="shrink-0 mt-0.5" />
             <div className="flex-1 flex justify-between items-center">
@@ -504,7 +504,7 @@ ${contextStr}
         <div className="glass-card bg-[#18191B] p-5 border border-[#2A2D30] space-y-4">
           <div className="flex items-center justify-between border-b border-[#2A2D30] pb-3">
             <h3 className="text-xs font-bold text-[#ECEBE9] flex items-center gap-2 uppercase tracking-wide">
-              <Brain size={15} className="text-emerald-500" />
+              <Brain size={15} className="text-[#D4AF37]" />
               <span>Local RAG Knowledge Store</span>
             </h3>
             <span className="text-[9px] bg-slate-800 text-slate-400 border border-slate-700 px-2 py-0.5 rounded-full font-mono font-bold">
@@ -522,7 +522,7 @@ ${contextStr}
                 placeholder="e.g. system_specs.txt"
                 value={sourceName}
                 onChange={e => setSourceName(e.target.value)}
-                className="w-full bg-[#18191B] border border-[#2A2D30] rounded-lg px-2.5 py-1.5 text-xs text-[#ECEBE9] focus:outline-none focus:border-emerald-500"
+                className="w-full bg-[#18191B] border border-[#2A2D30] rounded-lg px-2.5 py-1.5 text-xs text-[#ECEBE9] focus:outline-none focus:border-white/40"
               />
             </div>
             <div>
@@ -531,7 +531,7 @@ ${contextStr}
                 placeholder="Paste reference content, documentation details, or guidelines text here..."
                 value={sourceText}
                 onChange={e => setSourceText(e.target.value)}
-                className="w-full bg-[#18191B] border border-[#2A2D30] rounded-lg p-2.5 text-xs text-[#ECEBE9] h-20 resize-none focus:outline-none focus:border-emerald-500 font-mono"
+                className="w-full bg-[#18191B] border border-[#2A2D30] rounded-lg p-2.5 text-xs text-[#ECEBE9] h-20 resize-none focus:outline-none focus:border-white/40 font-mono"
               />
             </div>
             <div className="flex items-center justify-between gap-3">
@@ -552,7 +552,7 @@ ${contextStr}
               <button
                 disabled={isIndexing}
                 onClick={handleIndexSource}
-                className="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold flex items-center gap-1.5 transition-all text-[11px]"
+                className="px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-lg font-semibold flex items-center gap-1.5 transition-all text-[11px]"
               >
                 {isIndexing ? (
                   <>
@@ -576,7 +576,7 @@ ${contextStr}
                   <span className="font-mono">{indexProgress}%</span>
                 </div>
                 <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-emerald-500 h-full transition-all duration-300" style={{ width: `${indexProgress}%` }} />
+                  <div className="bg-[#D4AF37] h-full transition-all duration-300" style={{ width: `${indexProgress}%` }} />
                 </div>
               </div>
             )}
@@ -633,7 +633,7 @@ ${contextStr}
               onClick={() => setActiveTab(tab)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all border shrink-0 ${
                 activeTab === tab
-                  ? 'bg-[#3C6B4D]/10 border-[#3C6B4D] text-emerald-500'
+                  ? 'bg-white/10 border-white/30 text-[#D4AF37]'
                   : 'bg-transparent border-transparent text-[#72706C] hover:text-[#A3A09B]'
               }`}
             >
@@ -663,7 +663,7 @@ ${contextStr}
                       value={searchQuery}
                       onChange={e => setSearchQuery(e.target.value)}
                       onKeyDown={e => e.key === 'Enter' && handleSearch()}
-                      className="w-full pl-9 pr-4 py-2 bg-[#111213] border border-[#2A2D30] rounded-xl text-xs text-[#ECEBE9] focus:outline-none focus:border-emerald-500"
+                      className="w-full pl-9 pr-4 py-2 bg-[#111213] border border-[#2A2D30] rounded-xl text-xs text-[#ECEBE9] focus:outline-none focus:border-white/40"
                     />
                     <Search size={14} className="absolute left-3.5 top-3 text-[#72706C]" />
                   </div>
@@ -682,7 +682,7 @@ ${contextStr}
                       step="0.05"
                       value={similarityThreshold}
                       onChange={e => setSimilarityThreshold(parseFloat(e.target.value))}
-                      className="w-full accent-emerald-500"
+                      className="w-full accent-[#D4AF37]"
                     />
                   </div>
 
@@ -723,7 +723,7 @@ ${contextStr}
                     {searchResults.map((res, i) => (
                       <div key={i} className="p-4 rounded-xl bg-[#111213]/40 border border-[#2A2D30]/70 space-y-2 text-left relative overflow-hidden group">
                         {/* Match score badge */}
-                        <div className="absolute top-0 right-0 bg-[#3C6B4D]/15 text-emerald-400 border-l border-b border-[#3C6B4D]/35 px-3 py-1 font-mono text-[9px] font-bold">
+                        <div className="absolute top-0 right-0 bg-[#D4AF37]/15 text-[#D4AF37] border-l border-b border-[#D4AF37]/30 px-3 py-1 font-mono text-[9px] font-bold">
                           {Math.round(res.score * 100)}% Similarity
                         </div>
 
@@ -758,7 +758,7 @@ ${contextStr}
                   <button
                     disabled={isSynthesizing || searchResults.length === 0}
                     onClick={handleSynthesize}
-                    className="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold flex items-center gap-1.5 transition-all text-[11px]"
+                    className="px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-lg font-semibold flex items-center gap-1.5 transition-all text-[11px]"
                   >
                     {isSynthesizing ? <Loader2 size={11} className="animate-spin" /> : <Sparkles size={11} />}
                     <span>Synthesize Matches</span>
@@ -925,7 +925,7 @@ ${contextStr}
                     <tr className="bg-[#111213] border-b border-[#2A2D30]">
                       <th className="p-3 border-r border-[#2A2D30] text-[#72706C] uppercase font-bold text-[9px] w-32">Specification</th>
                       {uniqueSources.map(src => (
-                        <th key={src} className="p-3 border-r border-[#2A2D30] font-bold text-emerald-400 font-mono">{src}</th>
+                        <th key={src} className="p-3 border-r border-[#2A2D30] font-bold text-[#D4AF37] font-mono">{src}</th>
                       ))}
                     </tr>
                   </thead>
@@ -981,7 +981,7 @@ ${contextStr}
                 </div>
                 <button
                   onClick={handleAddCompareItem}
-                  className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold text-xs flex items-center gap-1 shrink-0"
+                  className="px-3.5 py-1.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-lg font-semibold text-xs flex items-center gap-1 shrink-0"
                 >
                   <Plus size={11} /> Add Fact
                 </button>
@@ -1028,7 +1028,7 @@ ${contextStr}
                 </div>
               ) : (
                 <div className="text-center py-20 text-[#72706C] italic border border-dashed border-[#2A2D30]/60 rounded-xl space-y-2">
-                  <Check size={24} className="mx-auto text-emerald-500 animate-bounce" />
+                  <Check size={24} className="mx-auto text-[#D4AF37] animate-bounce" />
                   <p>No contradictions detected. Check semantic query results and verify consistency.</p>
                 </div>
               )}
@@ -1047,7 +1047,7 @@ ${contextStr}
                         type="checkbox"
                         checked={webSearchEnabled}
                         onChange={e => setWebSearchEnabled(e.target.checked)}
-                        className="rounded accent-emerald-500 cursor-pointer"
+                        className="rounded accent-[#D4AF37] cursor-pointer"
                         id="webSearchToggle"
                       />
                       <label htmlFor="webSearchToggle" className="cursor-pointer">Enable Live Fetching</label>
@@ -1060,7 +1060,7 @@ ${contextStr}
                       value={webQuery}
                       onChange={e => setWebQuery(e.target.value)}
                       onKeyDown={e => e.key === 'Enter' && handleWebSearch()}
-                      className="w-full pl-9 pr-4 py-2 bg-[#111213] border border-[#2A2D30] rounded-xl text-xs text-[#ECEBE9] focus:outline-none focus:border-emerald-500"
+                      className="w-full pl-9 pr-4 py-2 bg-[#111213] border border-[#2A2D30] rounded-xl text-xs text-[#ECEBE9] focus:outline-none focus:border-white/40"
                     />
                     <Globe size={14} className="absolute left-3.5 top-3 text-[#72706C]" />
                   </div>
@@ -1088,7 +1088,7 @@ ${contextStr}
                     {webResults.map((item, idx) => (
                       <div key={idx} className="p-3.5 rounded-xl bg-[#111213]/40 border border-[#2A2D30]/75 space-y-1.5 text-left hover:border-[#3C6B4D]/50 transition-colors">
                         <div className="flex justify-between items-center text-[10px] text-[#A3A09B]">
-                          <span className="font-semibold text-emerald-400 hover:underline cursor-pointer">{item.url}</span>
+                          <span className="font-semibold text-[#D4AF37] hover:underline cursor-pointer">{item.url}</span>
                           <span>{item.date}</span>
                         </div>
                         <h4 className="text-xs font-bold text-[#ECEBE9]">{item.title}</h4>
@@ -1147,7 +1147,7 @@ ${contextStr}
                             setCurrentSessionTitle(s.title);
                             setSessionNotes(s.notes);
                           }}
-                          className="p-3 rounded-lg bg-[#111213]/40 border border-[#2A2D30]/65 text-left text-xs cursor-pointer hover:border-emerald-500/50 hover:bg-[#111213] transition-all space-y-1"
+                          className="p-3 rounded-lg bg-[#111213]/40 border border-[#2A2D30]/65 text-left text-xs cursor-pointer hover:border-white/30 hover:bg-[#111213] transition-all space-y-1"
                         >
                           <div className="flex justify-between items-center">
                             <span className="font-bold text-[#ECEBE9] truncate max-w-[120px]">{s.title}</span>

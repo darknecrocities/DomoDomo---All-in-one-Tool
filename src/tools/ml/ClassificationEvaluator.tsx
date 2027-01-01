@@ -197,7 +197,7 @@ export const ClassificationEvaluatorTool: React.FC = () => {
             <div className="grid grid-cols-2 gap-2">
               <div className="p-3 bg-[#18191B] border border-[#2A2D30] rounded-xl">
                 <span className="text-[10px] text-[#72706C] block">Accuracy</span>
-                <span className="text-base font-bold text-[#10B981] font-mono">{(metrics.accuracy * 100).toFixed(1)}%</span>
+                <span className="text-base font-bold text-[#D4AF37] font-mono">{(metrics.accuracy * 100).toFixed(1)}%</span>
               </div>
               <div className="p-3 bg-[#18191B] border border-[#2A2D30] rounded-xl">
                 <span className="text-[10px] text-[#72706C] block">F1 Score</span>
@@ -279,7 +279,7 @@ export const ClassificationEvaluatorTool: React.FC = () => {
                             <td
                               key={c}
                               className={`p-4 text-xs font-bold font-mono border border-[#2A2D30]/40 transition-all ${
-                                isDiagonal ? 'bg-[#3C6B4D]/30 text-[#10B981]' : val > 0 ? 'bg-[#EF4444]/20 text-[#EF4444]' : 'bg-[#18191B] text-[#72706C]'
+                                isDiagonal ? 'bg-[#D4AF37]/15 text-[#D4AF37]' : val > 0 ? 'bg-[#EF4444]/20 text-[#EF4444]' : 'bg-[#18191B] text-[#72706C]'
                               }`}
                             >
                               {showPercentage ? `${pct.toFixed(0)}%` : val}

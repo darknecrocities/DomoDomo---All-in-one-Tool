@@ -155,7 +155,7 @@ Provide heartbeats/ping-pong strategy, reconnection backoff algorithms, and WSS 
               {logs.map((l) => (
                 <div key={l.id} className="p-3 bg-[#111213] rounded-xl border border-[#2A2D30] flex flex-col gap-1 text-xs">
                   <div className="flex items-center justify-between text-[10px] font-mono">
-                    <span className={l.type === 'sent' ? 'text-cyan-400 font-bold' : l.type === 'received' ? 'text-emerald-400 font-bold' : 'text-[#A3A09B]'}>
+                    <span className={l.type === 'sent' ? 'text-cyan-400 font-bold' : l.type === 'received' ? 'text-[#D4AF37] font-bold' : 'text-[#A3A09B]'}>
                       [{l.type.toUpperCase()}]
                     </span>
                     <span className="text-[#A3A09B]">{l.timestamp}</span>
